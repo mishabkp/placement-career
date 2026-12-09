@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     # Gemini AI API Key
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
 
+    # Optional GitHub Personal Access Token (avoids shared-IP 60 req/hr rate limits on Render)
+    GITHUB_TOKEN: str = os.getenv("GITHUB_TOKEN", "")
+
     # ── Database ───────────────────────────────────────────────────────────────
     # SQLite by default — file stored at backend/placementpal.db
     DATABASE_URL: str = "sqlite:///./placementpal.db"

@@ -14,3 +14,5 @@ services:
         sync: false          # Set this manually in Render dashboard (Neon/Supabase URL)
       - key: JWT_SECRET_KEY
         generateValue: true  # Render auto-generates a secure random value
+      - key: GITHUB_TOKEN
+        sync: false          # Optional: set a GitHub PAT in Render for 5000 req/hr API limit
