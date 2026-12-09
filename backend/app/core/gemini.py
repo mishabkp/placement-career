@@ -8,18 +8,23 @@ import httpx
 
 logger = logging.getLogger("placementpal.gemini")
 
-# Initialize client with API key from settings
-client = genai.Client(api_key=settings.GEMINI_API_KEY)
+# Initialize client with API key from settings (pin v1beta so preview & -latest models remain accessible)
+client = genai.Client(
+    api_key=settings.GEMINI_API_KEY,
+    http_options=types.HttpOptions(api_version="v1beta"),
+)
 
-# Priority list — confirmed available via client.models.list() for this API key
+# Priority list — verified working models first, with fallbacks
 CANDIDATE_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-3.1-flash-lite-preview",
     "gemini-flash-latest",
     "gemini-flash-lite-latest",
+    "gemini-2.5-flash",
 ]
 
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.1-flash-lite"
 
 # Per-request timeout (seconds) — prevents infinite hanging on slow API responses
 _TIMEOUT_SECONDS = 30
@@ -81,8 +86,8 @@ def safe_generate(prompt: str, retries_per_model: int = 2) -> str:
                 if "404" in err_msg or "NOT_FOUND" in err_msg:
                     break
 
-                # Rate limit / overload — skip to next model
-                if any(k in err_msg for k in ["429", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE"]):
+                # Rate limit / overload / timeout — skip to next model quickly
+                if any(k in err_msg for k in ["429", "503", "504", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "DEADLINE_EXCEEDED", "timed out"]):
                     break
 
     if last_error:
