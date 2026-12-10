@@ -204,7 +204,6 @@ export default function InterviewPage() {
   const [isSessionActive, setIsSessionActive] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswer, setUserAnswer] = useState('');
-  const [isRecording, setIsRecording] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [feedback, setFeedback] = useState<QuestionFeedback | null>(null);
   const [isEvaluating, setIsEvaluating] = useState(false);
@@ -232,23 +231,6 @@ export default function InterviewPage() {
     setSessionCompleted(false);
     setShowHint(false);
     setIsSessionActive(true);
-  };
-
-  const handleSpeechToggle = () => {
-    if (!isRecording) {
-      setIsRecording(true);
-      // Simulate real-time dictation after 1.5 seconds if speech is empty
-      setTimeout(() => {
-        setUserAnswer((prev) =>
-          prev
-            ? prev + ' In addition, I consider the scalability trade-offs and edge cases early in the design.'
-            : 'To approach this problem, I would first break it down into the core data models and requirements. For example, ensuring proper indexing and caching strategies to minimize latency...'
-        );
-        setIsRecording(false);
-      }, 2000);
-    } else {
-      setIsRecording(false);
-    }
   };
 
   const handleSubmitAnswer = async () => {
@@ -460,30 +442,16 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
 
               {/* User Answer Textarea */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-[#1E1C10]">
-                    Your Response:
-                  </label>
-                  <button
-                    type="button"
-                    onClick={handleSpeechToggle}
-                    className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                      isRecording
-                        ? 'bg-[#FF6B6B] text-white animate-pulse'
-                        : 'bg-white border border-[#CDC7AA]/50 text-[#1E1C10] hover:bg-[#FAF3DF]'
-                    }`}
-                  >
-                    <Mic className="w-3.5 h-3.5" />
-                    {isRecording ? 'Listening...' : 'Voice Dictate'}
-                  </button>
-                </div>
+                <label className="text-xs font-bold text-[#1E1C10] block">
+                  Your Response:
+                </label>
 
                 <textarea
                   value={userAnswer}
                   onChange={(e) => setUserAnswer(e.target.value)}
                   disabled={feedback !== null}
                   rows={4}
-                  placeholder="Type or voice-dictate your response here..."
+                  placeholder="Type your response here..."
                   className="w-full bg-white border border-[#CDC7AA]/60 rounded-2xl p-4 text-xs sm:text-sm text-[#1E1C10] focus:outline-none focus:border-[#6A5F00] transition-colors leading-relaxed placeholder-[#7C775F] disabled:bg-[#FAF3DF]/60"
                 />
               </div>
