@@ -14,7 +14,8 @@ class Message(BaseModel):
 class ChatRequest(BaseModel):
     message: str
     history: List[Message] = []
-    context: Optional[str] = "interview"  # "interview", "resume", "career"
+    context: Optional[str] = "interview"  # "interview", "resume", "career", "learning"
+    branch: Optional[str] = None
 
 
 class ChatResponse(BaseModel):
@@ -25,9 +26,10 @@ class ChatResponse(BaseModel):
 @router.post("/chat", response_model=ChatResponse)
 async def ai_chat(req: ChatRequest):
     """
-    General AI chat — Interview coach, Resume advisor, Career guide.
-    Context: "interview" | "resume" | "career"
+    General AI chat — Interview coach, Resume advisor, Career guide, Learning tutor.
+    Context: "interview" | "resume" | "career" | "learning"
     """
+    branch_label = f"{req.branch} engineering" if req.branch else "engineering"
     system_prompts = {
         "interview": (
             "You are an expert technical interview coach for Indian engineering students. "
@@ -43,6 +45,12 @@ async def ai_chat(req: ChatRequest):
             "You are a career guidance counselor for Indian CS students. "
             "Give practical advice about placements, skill-building, and career growth. "
             "Be encouraging and specific (under 150 words)."
+        ),
+        "learning": (
+            f"You are a clear, practical AI Learning Assistant for Indian {branch_label} students. "
+            "Answer the student's exact question directly—explain the core concept simply, give key bullet points, "
+            "and include a concise real-world, code, or design example when helpful. "
+            "Keep the answer structured and easy to read (under 220 words) with no generic filler, no markdown # headings, and no LaTeX $ symbols."
         ),
     }
 
@@ -74,6 +82,11 @@ async def ai_chat(req: ChatRequest):
                 "What companies should I target?",
                 "How do I prepare for campus placements?",
                 "What skills are in demand now?",
+            ],
+            "learning": [
+                "Explain with a simple analogy",
+                "Show a practical example",
+                "How is this tested in placements?",
             ],
         }
 

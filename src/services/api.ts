@@ -170,11 +170,16 @@ export const apiService = {
 
   // ── AI Chat ─────────────────────────────────────────────────────────────────
 
-  async chat(message: string, history: ChatMessage[] = [], context: 'interview' | 'resume' | 'career' = 'interview'): Promise<ChatResponse> {
+  async chat(
+    message: string,
+    history: ChatMessage[] = [],
+    context: 'interview' | 'resume' | 'career' | 'learning' = 'interview',
+    branch?: string,
+  ): Promise<ChatResponse> {
     const res = await fetch(`${API_BASE_URL}/ai/chat`, {
       method: 'POST',
       headers: authHeaders(),
-      body: JSON.stringify({ message, history, context }),
+      body: JSON.stringify({ message, history, context, ...(branch ? { branch } : {}) }),
     });
     if (!res.ok) throw new Error(`AI Chat failed: ${res.statusText}`);
     return res.json();
