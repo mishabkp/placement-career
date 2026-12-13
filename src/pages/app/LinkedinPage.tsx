@@ -1,587 +1,737 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useRef } from 'react';
 import {
-  SmartToy,
-  AutoAwesome,
-  Verified,
-  TrendingUp,
-  Linkedin,
-} from '../../components/icons/StitchIcons';
-import {
-  Copy,
+  ArrowUpRight,
   Check,
-  ExternalLink,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  FileText,
+  Layers,
+  Loader2,
+  Search,
+  SlidersHorizontal,
   Sparkles,
-  Eye,
-  Zap,
-  TrendingUp as TrendingUpIcon,
-  ShieldCheck,
-  Award,
+  Target,
+  AlertTriangle,
 } from 'lucide-react';
+import { Linkedin } from '../../components/icons/StitchIcons';
 import { useAuth } from '../../context/AuthContext';
+import { apiService, type LinkedinAnalysisResult } from '../../services/api';
 
-interface HeadlineVariation {
-  type: string;
-  text: string;
-  tag: string;
-  impact: string;
+type StudioTab = 'audit' | 'rewrites' | 'keywords';
+
+function ScoreRing({ score }: { score: number }) {
+  const clamped = Math.max(0, Math.min(100, score));
+  const radius = 44;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (clamped / 100) * circumference;
+  const strokeColor =
+    clamped >= 80 ? '#00F5D4' : clamped >= 60 ? '#FFE600' : '#FF6B6B';
+
+  return (
+    <div className="relative w-28 h-28 flex items-center justify-center shrink-0">
+      <svg className="w-28 h-28 -rotate-90" viewBox="0 0 104 104">
+        <circle
+          cx="52"
+          cy="52"
+          r={radius}
+          fill="none"
+          stroke="rgba(255,255,255,0.1)"
+          strokeWidth="8"
+        />
+        <circle
+          cx="52"
+          cy="52"
+          r={radius}
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth="8"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          strokeLinecap="round"
+          className="transition-all duration-700 ease-out"
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="font-stat text-2xl font-black text-white leading-none">
+          {clamped}
+        </span>
+        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">
+          / 100
+        </span>
+      </div>
+    </div>
+  );
 }
 
-interface BranchLinkedinConfig {
-  branchTitle: string;
-  keywords: string;
-  headlineVariations: HeadlineVariation[];
-  autoTweakHeadline: string;
-  networkReach: string;
-  auditTips: { title: string; desc: string; iconBg: string }[];
+function getPriorityStyle(priority: string) {
+  const p = priority.toLowerCase();
+  if (p.includes('critical')) return 'bg-rose-500/15 text-rose-700 border-rose-300';
+  if (p.includes('high')) return 'bg-amber-400/25 text-[#6A5F00] border-amber-400/50';
+  if (p.includes('quick')) return 'bg-[#00F5D4]/25 text-[#006B5B] border-[#00F5D4]/50';
+  return 'bg-slate-100 text-slate-700 border-slate-200';
 }
-
-const BRANCH_LINKEDIN_DATA: Record<string, BranchLinkedinConfig> = {
-  CSE: {
-    branchTitle: 'Computer Science & Software Engineering',
-    keywords: 'React, TypeScript, Node.js, CSE \'26, SDE Intern, Cloud',
-    networkReach: '1.4k alumni & tech recruiters',
-    headlineVariations: [
-      {
-        type: 'sde',
-        text: "Aspiring Full-Stack Software Engineer | React, TypeScript, Node.js, Python | CSE @ MGM '26 | Open to SDE Internships & Full-Time Roles",
-        tag: 'Role Specific (SDE)',
-        impact: 'High Technical Impact',
-      },
-      {
-        type: 'cloud',
-        text: "Cloud & Distributed Systems Enthusiast | Docker, AWS, Go, Microservices | Top 1% Hackathon Winner | MGM '26",
-        tag: 'Cloud & Systems',
-        impact: 'Scale & Architecture Driven',
-      },
-      {
-        type: 'dsa',
-        text: "Passionate Problem Solver | 400+ LeetCode (Knight) | Full-Stack Developer (MERN) | Seeking SDE '26 Opportunities",
-        tag: 'DSA & Algorithms',
-        impact: 'Competitive Coding Proof',
-      },
-    ],
-    autoTweakHeadline:
-      "High-Performance Full-Stack Engineer | React, TypeScript, Microservices | CSE @ MGM '26 | Building Scalable Cloud Systems",
-    auditTips: [
-      {
-        title: 'Featured GitHub Project Links',
-        desc: 'Pin your top 2 full-stack projects with live demo URLs and Clean Architecture READMEs.',
-        iconBg: 'bg-[#FFE600]',
-      },
-      {
-        title: 'Technical Skills Endorsements',
-        desc: 'Rearrange top 3 endorsed skills to: Data Structures, React, and System Design.',
-        iconBg: 'bg-[#00F5D4]',
-      },
-    ],
-  },
-
-  ECE: {
-    branchTitle: 'Electronics & Communication Engineering',
-    keywords: 'Embedded C, ARM Cortex, Verilog, FreeRTOS, ECE \'26, STM32, VLSI',
-    networkReach: '1.1k semiconductor & core electronics recruiters',
-    headlineVariations: [
-      {
-        type: 'embedded',
-        text: "Embedded Systems & Firmware Engineer | Embedded C/C++, ARM Cortex, STM32, FreeRTOS | ECE @ MGM '26 | Seeking Core Electronics Roles",
-        tag: 'Embedded Systems',
-        impact: 'Core Hardware & Firmware',
-      },
-      {
-        type: 'vlsi',
-        text: "VLSI & Digital ASIC Design Enthusiast | Verilog HDL, FPGA (Vivado), RTL Synthesis, STA | ECE @ MGM '26",
-        tag: 'VLSI & Chip Design',
-        impact: 'Silicon & Architecture Focus',
-      },
-      {
-        type: 'iot',
-        text: "IoT & Wireless Hardware Developer | KiCad PCB Design, ESP32, MQTT, BLE | Building Smart Connected Devices | MGM '26",
-        tag: 'IoT & Hardware',
-        impact: 'Hands-on Prototype Driven',
-      },
-    ],
-    autoTweakHeadline:
-      "Embedded Systems & Firmware Engineer | C/C++, ARM Cortex, FreeRTOS, KiCad PCB | ECE @ MGM '26 | Building Reliable Hardware Solutions",
-    auditTips: [
-      {
-        title: 'Hardware Portfolio & Schematics',
-        desc: 'Feature your KiCad PCB schematics, oscillogram captures, and STM32 firmware repositories.',
-        iconBg: 'bg-[#FFE600]',
-      },
-      {
-        title: 'Core ECE Skill Endorsements',
-        desc: 'Prioritize top 3 skills: Embedded C, Microcontrollers (ARM), and Digital Electronics.',
-        iconBg: 'bg-[#00F5D4]',
-      },
-    ],
-  },
-
-  EEE: {
-    branchTitle: 'Electrical & Electronics Engineering',
-    keywords: 'Power Systems, MATLAB, Simulink, EV BMS, PLC, EEE \'26, Inverters',
-    networkReach: '950+ core energy, power & EV engineering recruiters',
-    headlineVariations: [
-      {
-        type: 'ev',
-        text: "Aspiring Electrical & EV Systems Engineer | MATLAB, Simulink, Battery Management (BMS), Power Electronics | EEE @ MGM '26",
-        tag: 'EV & Battery Tech',
-        impact: 'CleanTech & E-Mobility',
-      },
-      {
-        type: 'automation',
-        text: "Industrial Automation & Power Engineer | PLC, SCADA, Switchgear & Relay Protection | EEE @ MGM '26 | Open to GET Roles",
-        tag: 'Power & Automation',
-        impact: 'Grid & Industrial Control',
-      },
-      {
-        type: 'motors',
-        text: "Electrical Engineering Graduate | Motor Drives (BLDC/PMSM), High Voltage Safety, ETAP Simulation | Seeking Core Placements",
-        tag: 'Core Machines & Drives',
-        impact: 'Simulation & Power Design',
-      },
-    ],
-    autoTweakHeadline:
-      "High-Impact Electrical Systems Engineer | MATLAB, Simulink, Power Electronics, BMS | EEE @ MGM '26 | Designing Smart Grid & EV Powertrains",
-    auditTips: [
-      {
-        title: 'Simulink Models & Project Media',
-        desc: 'Add video demos or block diagrams of your EV Powertrain simulation or PLC ladder logic projects.',
-        iconBg: 'bg-[#FFE600]',
-      },
-      {
-        title: 'Core EEE Skill Endorsements',
-        desc: 'Arrange top 3 skills: MATLAB/Simulink, Power Electronics, and PLC/SCADA Automation.',
-        iconBg: 'bg-[#00F5D4]',
-      },
-    ],
-  },
-
-  MECH: {
-    branchTitle: 'Mechanical Engineering',
-    keywords: 'SolidWorks, AutoCAD 3D, GD&T, ANSYS FEA, DFM, MECH \'26, Robotics',
-    networkReach: '1.2k automotive, manufacturing & aerospace recruiters',
-    headlineVariations: [
-      {
-        type: 'cad',
-        text: "Mechanical Design & Product Development Engineer | SolidWorks, AutoCAD, GD&T, FEA/ANSYS | MECH @ MGM '26 | Seeking Core GET Roles",
-        tag: 'CAD & Product Design',
-        impact: 'Design for Manufacturing (DFM)',
-      },
-      {
-        type: 'robotics',
-        text: "Robotics & Industrial Mechatronics Enthusiast | Kinematics, ROS, Actuators, SolidWorks | MECH @ MGM '26",
-        tag: 'Robotics & Automation',
-        impact: 'Mechatronics & Dynamics',
-      },
-      {
-        type: 'auto',
-        text: "Automotive & Thermal Systems Engineer | Powertrain Analysis, Manufacturing Tech, Materials Science | Seeking Core Placements",
-        tag: 'Automotive & Thermal',
-        impact: 'Fabrication & Prototyping',
-      },
-    ],
-    autoTweakHeadline:
-      "Mechanical Design Engineer | SolidWorks, ANSYS FEA, GD&T, DFM | MECH @ MGM '26 | Delivering Precision Engineered Hardware",
-    auditTips: [
-      {
-        title: 'CAD 3D Model Portfolio',
-        desc: 'Include GrabCAD or PDF render links of complex mechanical assemblies and CSWA certifications.',
-        iconBg: 'bg-[#FFE600]',
-      },
-      {
-        title: 'Core Mech Skill Endorsements',
-        desc: 'Pin top 3 skills: SolidWorks (CAD), GD&T (ASME Y14.5), and Finite Element Analysis (FEA).',
-        iconBg: 'bg-[#00F5D4]',
-      },
-    ],
-  },
-
-  CIVIL: {
-    branchTitle: 'Civil Engineering',
-    keywords: 'STAAD.Pro, Revit BIM, AutoCAD Civil, BOQ, CIVIL \'26, Construction',
-    networkReach: '850+ infrastructure, structural & construction recruiters',
-    headlineVariations: [
-      {
-        type: 'bim',
-        text: "Structural BIM & Design Engineer | STAAD.Pro, ETABS, Autodesk Revit, AutoCAD Civil | CIVIL @ MGM '26 | Open to Structural Engineering Roles",
-        tag: 'Structural BIM & Design',
-        impact: 'IS Codes & RCC Modeling',
-      },
-      {
-        type: 'site',
-        text: "Civil Site Planning & Quantity Surveying Engineer | Total Station, Primavera P6, BOQ Estimation | MGM '26",
-        tag: 'Site & Project Planning',
-        impact: 'Costing & Timeline Execution',
-      },
-      {
-        type: 'geo',
-        text: "Geotechnical & Construction Quality Engineer | IS 456 RCC Design, Quality Testing (QA/QC), Concrete Tech | Seeking Core Placements",
-        tag: 'Construction QA/QC',
-        impact: 'Quality & Material Testing',
-      },
-    ],
-    autoTweakHeadline:
-      "Structural BIM Engineer | STAAD.Pro, ETABS, Autodesk Revit | CIVIL @ MGM '26 | Engineering Safe & Sustainable Infrastructure",
-    auditTips: [
-      {
-        title: 'Structural BIM Drawings & Submission Sheets',
-        desc: 'Feature Revit 3D renders, elevation drawings, and structural load analysis reports.',
-        iconBg: 'bg-[#FFE600]',
-      },
-      {
-        title: 'Core Civil Skill Endorsements',
-        desc: 'Highlight top 3 skills: STAAD.Pro / ETABS, AutoCAD Civil 3D, and Quantity Estimation.',
-        iconBg: 'bg-[#00F5D4]',
-      },
-    ],
-  },
-};
 
 export default function LinkedinPage() {
   const { user, studentBranch } = useAuth();
 
-  const config = useMemo(() => {
-    return BRANCH_LINKEDIN_DATA[studentBranch] || BRANCH_LINKEDIN_DATA['CSE'];
-  }, [studentBranch]);
+  const [query, setQuery] = useState(user.linkedin_url || user.name || '');
+  const [targetRole, setTargetRole] = useState(
+    user.target_role || (studentBranch === 'CSE' ? 'Full Stack Software Engineer' : `${studentBranch} Engineer`)
+  );
+  const [showOptionalContext, setShowOptionalContext] = useState(false);
+  const [currentHeadline, setCurrentHeadline] = useState('');
+  const [currentAbout, setCurrentAbout] = useState('');
 
-  const [activeTab, setActiveTab] = useState<string>(config.headlineVariations[0].type);
-  const [headline, setHeadline] = useState<string>(config.headlineVariations[0].text);
-  const [copied, setCopied] = useState(false);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [result, setResult] = useState<LinkedinAnalysisResult | null>(null);
 
-  // Sync headline when student changes branch in header
-  useEffect(() => {
-    setActiveTab(config.headlineVariations[0].type);
-    setHeadline(config.headlineVariations[0].text);
-  }, [config]);
+  const [activeTab, setActiveTab] = useState<StudioTab>('audit');
+  const [editableHeadline, setEditableHeadline] = useState('');
+  const [checkedTasks, setCheckedTasks] = useState<Record<string, boolean>>({});
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
+  const copyTimerRef = useRef<number | null>(null);
+
+  const copyText = async (text: string, key: string) => {
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedKey(null), 2000);
+    } catch {
+      // Fallback ignored if clipboard permission blocked
+    }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(headline);
-    setCopied(true);
-    showToast('Headline copied to clipboard! Ready to paste into LinkedIn.');
-    setTimeout(() => setCopied(false), 2000);
+  const runAnalysis = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!query.trim()) {
+      setErrorMsg('Enter a LinkedIn ID, profile URL, or full name to analyze.');
+      return;
+    }
+
+    setLoading(true);
+    setErrorMsg(null);
+
+    try {
+      const data = await apiService.analyzeLinkedin({
+        query: query.trim(),
+        target_role: targetRole.trim() || 'Software Engineer',
+        branch: studentBranch,
+        current_headline: currentHeadline.trim(),
+        current_about: currentAbout.trim(),
+        skills: user.skills || [],
+      });
+
+      setResult(data);
+      setEditableHeadline(data.headline_options?.[0]?.text || '');
+      setCheckedTasks({});
+      setActiveTab('audit');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unable to analyze LinkedIn profile right now.';
+      setErrorMsg(msg);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleAutoTweak = () => {
-    setHeadline(config.autoTweakHeadline);
-    showToast('✨ Pal-Bot tweaked headline for maximum core recruiter visibility!');
+  const toggleChecklist = (id: string) => {
+    setCheckedTasks((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleApplyVariation = (item: HeadlineVariation) => {
-    setActiveTab(item.type);
-    setHeadline(item.text);
-    showToast(`Applied "${item.tag}" headline format!`);
+  const copyFullReport = () => {
+    if (!result) return;
+    const report = [
+      `LinkedIn Optimization Report — ${result.display_name} (${result.target_role})`,
+      `Readiness Score: ${result.readiness_score}/100 (${result.grade})`,
+      `Profile: ${result.profile_url}`,
+      '',
+      `Summary: ${result.summary}`,
+      '',
+      'Top Optimizations:',
+      ...result.what_to_optimize.map(
+        (item, i) => `${i + 1}. [${item.section} · ${item.priority}] ${item.issue} -> Fix: ${item.action}`
+      ),
+      '',
+      'Recommended Headlines:',
+      ...result.headline_options.map((h) => `- (${h.style}) ${h.text}`),
+      '',
+      'Optimized About Draft:',
+      result.about_draft,
+      '',
+      `Keywords to Add: ${result.keywords_to_add.join(', ')}`,
+    ].join('\n');
+    copyText(report, 'full-report');
   };
+
+  const completedChecklistCount = result
+    ? result.checklist.filter((c) => checkedTasks[c.id]).length
+    : 0;
 
   return (
-    <div className="space-y-8 pb-16 w-full font-sans text-[#1E1C10]">
-      {/* Toast Notification */}
-      {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#1A1A1A] text-[#FFE600] px-5 py-3 rounded-2xl shadow-2xl border border-[#FFE600]/40 flex items-center gap-3 animate-bounce">
-          <SmartToy className="h-5 w-5 text-[#FFE600]" />
-          <span className="text-xs font-bold text-white">{toastMessage}</span>
+    <div className="space-y-6 pb-16 w-full font-sans text-[#1E1C10]">
+      {/* ─── 1. EXECUTIVE COMMAND HEADER & SEARCH BAR ─── */}
+      <section className="relative rounded-3xl bg-[#141820] text-white p-6 sm:p-8 shadow-xl border border-white/10 overflow-hidden">
+        <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#0A66C2]/25 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 left-1/3 w-64 h-64 rounded-full bg-[#FFE600]/10 blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 space-y-6">
+          {/* Header Row */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-2xl bg-[#0A66C2] flex items-center justify-center shadow-lg shadow-[#0A66C2]/30 shrink-0">
+                <Linkedin className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h1 className="font-heading text-xl sm:text-2xl font-black text-white tracking-tight">
+                    LinkedIn Profile Analyzer
+                  </h1>
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold uppercase tracking-wider text-[#00F5D4]">
+                    AI Recruiter Audit
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+                  Enter any LinkedIn ID, profile URL, or name to audit recruiter visibility and get exact fixes.
+                </p>
+              </div>
+            </div>
+
+            {result && (
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={copyFullReport}
+                  className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  {copiedKey === 'full-report' ? (
+                    <Check className="h-3.5 w-3.5 text-[#00F5D4]" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  <span>{copiedKey === 'full-report' ? 'Report Copied' : 'Copy Full Plan'}</span>
+                </button>
+                <a
+                  href={result.profile_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-xs font-bold text-white flex items-center gap-1.5 transition-colors"
+                >
+                  <span>Open Profile</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            )}
+          </div>
+
+          {/* Main Input Form */}
+          <form onSubmit={runAnalysis} className="space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+              {/* LinkedIn ID / URL / Name */}
+              <div className="md:col-span-6 relative">
+                <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="LinkedIn ID, URL, or Name (e.g. mishab-kp or Mishab KP)"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 border border-white/15 text-sm font-medium text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FFE600] focus:bg-white/15 transition-all"
+                />
+              </div>
+
+              {/* Target Role */}
+              <div className="md:col-span-4 relative">
+                <Target className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={targetRole}
+                  onChange={(e) => setTargetRole(e.target.value)}
+                  placeholder="Target role (e.g. Full Stack SDE)"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 border border-white/15 text-sm font-medium text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00F5D4] focus:bg-white/15 transition-all"
+                />
+              </div>
+
+              {/* Analyze Button */}
+              <div className="md:col-span-2">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full h-full min-h-[46px] px-5 py-3 rounded-xl bg-[#FFE600] hover:bg-[#DEC800] text-[#141820] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-60 cursor-pointer shadow-md"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Auditing</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-4 w-4" />
+                      <span>Analyze</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Optional Deep Context Toggle */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setShowOptionalContext((v) => !v)}
+                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-300 hover:text-[#FFE600] transition-colors cursor-pointer"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                <span>Add current headline or About bio (optional — improves accuracy)</span>
+                {showOptionalContext ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                )}
+              </button>
+
+              {showOptionalContext && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                      Current Headline
+                    </label>
+                    <input
+                      type="text"
+                      value={currentHeadline}
+                      onChange={(e) => setCurrentHeadline(e.target.value)}
+                      placeholder="Paste your existing LinkedIn headline..."
+                      className="w-full px-3 py-2 rounded-lg bg-[#0D1017] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#FFE600]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                      Current About / Bio Snippet
+                    </label>
+                    <input
+                      type="text"
+                      value={currentAbout}
+                      onChange={(e) => setCurrentAbout(e.target.value)}
+                      placeholder="Paste a summary of your About section..."
+                      className="w-full px-3 py-2 rounded-lg bg-[#0D1017] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#FFE600]"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </form>
+
+          {errorMsg && (
+            <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-xs font-semibold text-rose-200 flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-rose-400" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ─── 2. INITIAL STATE (BEFORE FIRST AUDIT) ─── */}
+      {!result && !loading && (
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[
+            {
+              step: '01',
+              title: 'Profile & URL Audit',
+              desc: 'Parses your LinkedIn handle or name, checks custom URL hygiene, and evaluates profile readiness against your target role.',
+              icon: Search,
+              accent: 'bg-[#0A66C2]/10 text-[#0A66C2]',
+            },
+            {
+              step: '02',
+              title: 'Exact Optimization Fixes',
+              desc: 'Pinpoints missing recruiter signals across Headline, About, Skills, and Featured projects — zero generic fluff.',
+              icon: Layers,
+              accent: 'bg-[#FFE600]/30 text-[#6A5F00]',
+            },
+            {
+              step: '03',
+              title: 'Copy-Ready Rewrites',
+              desc: 'Generates 3 tailored headlines, a structured About bio, and high-signal keywords you can paste straight into LinkedIn.',
+              icon: FileText,
+              accent: 'bg-[#00F5D4]/25 text-[#006B5B]',
+            },
+          ].map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.step}
+                className="bg-white rounded-3xl p-6 border border-[#CDC7AA]/40 shadow-sm flex flex-col justify-between gap-4"
+              >
+                <div className="flex items-center justify-between">
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${card.accent}`}>
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <span className="font-stat text-xs font-black text-[#7C775F]">
+                    STEP {card.step}
+                  </span>
+                </div>
+                <div>
+                  <h2 className="font-heading text-base font-black text-[#1E1C10]">
+                    {card.title}
+                  </h2>
+                  <p className="text-xs text-[#4B4731] mt-1.5 leading-relaxed">
+                    {card.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </section>
+      )}
+
+      {/* ─── 3. LOADING SKELETON ─── */}
+      {loading && (
+        <div className="bg-white rounded-3xl p-10 border border-[#CDC7AA]/40 shadow-sm flex flex-col items-center justify-center text-center space-y-3">
+          <Loader2 className="h-8 w-8 animate-spin text-[#0A66C2]" />
+          <p className="font-heading text-sm font-black text-[#1E1C10]">
+            Auditing profile signals for "{query}"...
+          </p>
+          <p className="text-xs text-[#7C775F]">
+            Evaluating keyword match, headline structure, and role alignment for {targetRole}.
+          </p>
         </div>
       )}
 
-      {/* ─── Top Bar / Status Pill ─── */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-bold text-[#7C775F]">
-          <span>Dashboard</span>
-          <span>&gt;</span>
-          <span className="text-[#1E1C10]">LinkedIn Profile Optimizer</span>
-          <span className="px-2 py-0.5 rounded-full bg-[#FFE600] text-[#726600] text-[10px] font-black">
-            {studentBranch} Discipline
-          </span>
-        </div>
-        <div className="flex items-center gap-2 bg-[#FAF3DF] px-3.5 py-1 rounded-full border border-[#CDC7AA]/30 text-xs font-bold text-[#006B5B]">
-          <span className="w-2 h-2 rounded-full bg-[#006B5B] animate-pulse" />
-          <span>LinkedIn Sync Status: Active for {studentBranch}</span>
-        </div>
-      </div>
-
-      {/* ─── Header & Title Area ─── */}
-      <div className="relative bg-[#F4EEDA] rounded-3xl p-6 sm:p-8 shadow-sm border border-[#CDC7AA]/40 overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div className="absolute -right-16 -top-16 w-64 h-64 bg-[#FFE600]/25 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="flex items-start gap-4 relative z-10">
-          <div className="w-14 h-14 rounded-2xl bg-[#0077B5] flex items-center justify-center text-white shadow-md shrink-0">
-            <Linkedin className="h-8 w-8 text-white" />
-          </div>
-          <div className="space-y-1">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#1E1C10] tracking-tight">
-                LinkedIn Profile Optimizer
-              </h1>
-              <span className="px-3 py-1 rounded-full bg-[#FFE600] text-[#726600] font-black text-xs uppercase tracking-wider shadow-sm">
-                Recruiter Magnet 🧲
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-[#4B4731] max-w-2xl font-medium leading-relaxed">
-              Tailored for <strong>{config.branchTitle}</strong> placements. Optimize your headline, keyword density, and technical project visibility to attract core recruiters.
-            </p>
-          </div>
-        </div>
-
-        {/* CTA Action Group */}
-        <div className="flex flex-wrap items-center gap-2.5 relative z-10 shrink-0">
-          <button
-            onClick={() =>
-              document.getElementById('headline-studio')?.scrollIntoView({ behavior: 'smooth' })
-            }
-            className="flex items-center gap-2 bg-[#FFE600] text-[#1A1A1A] font-bold text-xs px-5 py-3 rounded-full shadow-md hover:scale-105 active:scale-95 transition-transform border border-[#CDC7AA]/40 cursor-pointer"
-          >
-            <AutoAwesome className="h-4 w-4 text-[#6A5F00]" />
-            <span>AI Headline Generator</span>
-          </button>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-white text-[#1E1C10] font-bold text-xs px-4 py-3 rounded-full hover:bg-[#FAF3DF] transition-colors shadow-sm border border-[#CDC7AA]/30"
-          >
-            <ExternalLink className="h-4 w-4" />
-            <span>Open LinkedIn</span>
-          </a>
-        </div>
-      </div>
-
-      {/* ─── Top Metric Bento Grid (4 Cards) ─── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-        {/* Card 1: Completeness */}
-        <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#CDC7AA]/40 flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#7C775F] uppercase tracking-wider">
-              Profile Completeness
-            </span>
-            <Verified className="h-4 w-4 text-[#006B5B]" />
-          </div>
-          <div className="my-2 flex items-baseline gap-2">
-            <span className="font-heading text-4xl font-black text-[#1E1C10]">92%</span>
-            <span className="text-xs font-bold text-[#006B5B]">Top 5% Tier</span>
-          </div>
-          <div className="space-y-1.5">
-            <div className="w-full bg-[#FAF3DF] rounded-full h-2.5 overflow-hidden">
-              <div className="bg-[#00F5D4] h-full rounded-full" style={{ width: '92%' }} />
-            </div>
-            <p className="text-[11px] text-[#4B4731] font-semibold">
-              All-Star Badge Active 🏆 ({user.college.split(' ')[0]} Verified)
-            </p>
-          </div>
-        </div>
-
-        {/* Card 2: Search Appearances with Branch Keywords */}
-        <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#CDC7AA]/40 flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#7C775F] uppercase tracking-wider">
-              Search Appearances
-            </span>
-            <Eye className="h-4 w-4 text-[#6A5F00]" />
-          </div>
-          <div className="my-2 flex items-baseline gap-2">
-            <span className="font-heading text-4xl font-black text-[#1E1C10]">
-              54 <span className="text-xs font-bold text-[#7C775F]">/ wk</span>
-            </span>
-            <span className="text-xs font-bold text-[#006B5B] bg-[#00F5D4]/20 px-2 py-0.5 rounded-full">
-              +24%
-            </span>
-          </div>
-          <p className="text-[11px] text-[#4B4731] font-semibold line-clamp-2">
-            Keywords: {config.keywords}
-          </p>
-        </div>
-
-        {/* Card 3: Headline Impact */}
-        <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#CDC7AA]/40 flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#7C775F] uppercase tracking-wider">
-              Headline Impact
-            </span>
-            <Zap className="h-4 w-4 text-[#6A5F00]" />
-          </div>
-          <div className="my-2 flex items-baseline gap-2">
-            <span className="font-heading text-4xl font-black text-[#1E1C10]">Strong</span>
-            <span className="text-lg">⚡</span>
-          </div>
-          <div className="space-y-1.5">
-            <div className="flex gap-1 h-2">
-              <div className="flex-1 bg-[#FFE600] rounded-full" />
-              <div className="flex-1 bg-[#FFE600] rounded-full" />
-              <div className="flex-1 bg-[#FFE600] rounded-full" />
-              <div className="flex-1 bg-[#FAF3DF] rounded-full" />
-            </div>
-            <p className="text-[11px] text-[#4B4731] font-semibold truncate">
-              {studentBranch} role target & core competencies
-            </p>
-          </div>
-        </div>
-
-        {/* Card 4: SSI Score */}
-        <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#CDC7AA]/40 flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#7C775F] uppercase tracking-wider">
-              Social Selling Index
-            </span>
-            <TrendingUpIcon className="h-4 w-4 text-[#006B5B]" />
-          </div>
-          <div className="my-2 flex items-baseline gap-2">
-            <span className="font-heading text-4xl font-black text-[#1E1C10]">81</span>
-            <span className="text-xs font-bold text-[#7C775F]">/ 100</span>
-            <span className="text-xs font-bold text-[#6A5F00] ml-auto">Top 6%</span>
-          </div>
-          <p className="text-[11px] text-[#4B4731] font-semibold truncate">
-            {config.networkReach}
-          </p>
-        </div>
-      </div>
-
-      {/* ─── Interactive AI Headline & Pitch Studio ─── */}
-      <div
-        id="headline-studio"
-        className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#CDC7AA]/40 flex flex-col gap-5"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-[#FFE600]" />
-            <h2 className="font-heading text-xl font-black text-[#1E1C10]">
-              AI Headline & Pitch Studio ({studentBranch})
-            </h2>
-            <span className="bg-[#6A5F00] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-              Branch Optimized
-            </span>
-          </div>
-
-          {/* Mode Tabs */}
-          <div className="flex items-center bg-[#FAF3DF] p-1 rounded-full border border-[#CDC7AA]/30 text-xs font-bold flex-wrap gap-1">
-            {config.headlineVariations.map((item) => (
-              <button
-                key={item.type}
-                onClick={() => handleApplyVariation(item)}
-                className={`px-3.5 py-1 rounded-full transition-all cursor-pointer ${
-                  activeTab === item.type
-                    ? 'bg-white text-[#1E1C10] shadow-sm font-black'
-                    : 'text-[#4B4731] hover:text-[#1E1C10]'
-                }`}
-              >
-                {item.tag}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Active Terminal Box */}
-        <div className="relative bg-[#1A1A1A] text-white rounded-2xl p-5 shadow-md flex flex-col gap-3">
-          <div className="flex items-center justify-between text-gray-400 text-xs font-mono">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF6B6B]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FFE600]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#00F5D4]" />
-              <span className="ml-2">headline_{studentBranch.toLowerCase()}.txt</span>
-            </div>
-            <span>{headline.length} / 220 chars</span>
-          </div>
-
-          <textarea
-            value={headline}
-            onChange={(e) => setHeadline(e.target.value)}
-            rows={3}
-            className="w-full bg-transparent text-white font-mono text-xs sm:text-sm font-medium focus:outline-none resize-none leading-relaxed"
-          />
-
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-700">
-            <div className="flex items-center gap-1.5 text-[#00F5D4] text-xs font-semibold">
-              <TrendingUp className="h-4 w-4" />
-              <span>Predicted Recruiter Click-Through: <strong>+4.5x higher for {studentBranch} campus hiring</strong></span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={handleCopy}
-                className="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2 rounded-full transition-colors cursor-pointer"
-              >
-                {copied ? <Check className="h-3.5 w-3.5 text-[#00F5D4]" /> : <Copy className="h-3.5 w-3.5" />}
-                <span>{copied ? 'Copied!' : 'Copy to Clipboard'}</span>
-              </button>
-
-              <button
-                onClick={handleAutoTweak}
-                className="flex items-center gap-1.5 bg-[#FFE600] text-[#1A1A1A] text-xs font-bold px-4 py-2 rounded-full hover:scale-105 active:scale-95 transition-transform cursor-pointer"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Pal-Bot Auto-Tweak</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Alternative Variations */}
-        <div className="flex flex-col gap-2 pt-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#7C775F]">
-            Recommended Variations for {studentBranch} Placement Season:
-          </span>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {config.headlineVariations.map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-[#FAF3DF]/60 p-4 rounded-2xl flex flex-col justify-between gap-3 border border-[#CDC7AA]/30 hover:bg-[#FAF3DF] transition-colors"
-              >
-                <p className="text-xs text-[#1E1C10] font-medium leading-relaxed">
-                  "{item.text}"
-                </p>
-                <div className="flex items-center justify-between pt-2 border-t border-[#CDC7AA]/20">
-                  <span className="text-[11px] font-bold text-[#006B5B]">{item.impact}</span>
-                  <button
-                    onClick={() => handleApplyVariation(item)}
-                    className="bg-white hover:bg-[#FFE600] text-[#1A1A1A] px-3 py-1 rounded-full text-xs font-bold transition-colors border border-[#CDC7AA]/30 cursor-pointer"
-                  >
-                    Apply
-                  </button>
+      {/* ─── 4. ANALYSIS WORKSPACE (2-COLUMN EDITORIAL LAYOUT) ─── */}
+      {result && !loading && (
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* LEFT RAIL: SCORECARD + INTERACTIVE CHECKLIST */}
+          <div className="lg:col-span-4 space-y-5">
+            {/* Dark Scorecard */}
+            <div className="rounded-3xl bg-[#141820] text-white p-6 shadow-lg border border-white/10 space-y-5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    {result.data_source === 'public_meta' ? 'Public Profile Parsed' : 'AI Profile Audit'}
+                  </span>
+                  <h2 className="font-heading text-lg font-black text-white truncate">
+                    {result.display_name}
+                  </h2>
+                  <p className="text-xs text-slate-400 font-mono truncate">
+                    in/{result.handle}
+                  </p>
+                  <p className="text-xs font-bold text-[#00F5D4] mt-1 truncate">
+                    Target: {result.target_role}
+                  </p>
                 </div>
+                <ScoreRing score={result.readiness_score} />
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      {/* ─── Profile Sections Audit & Branch Tips ─── */}
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-[#6A5F00]" />
-            <h2 className="font-heading text-xl font-black text-[#1E1C10]">
-              {studentBranch} Recruiter Audit Checklist
-            </h2>
-          </div>
-          <span className="text-xs font-bold text-[#006B5B] bg-[#00F5D4]/20 px-3 py-1 rounded-full">
-            Role Alignment Verified
-          </span>
-        </div>
+              <div className="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
+                <span className="text-slate-400 font-semibold">Audit Rating</span>
+                <span className="font-black text-[#FFE600]">{result.grade}</span>
+              </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {config.auditTips.map((tip, idx) => (
-            <div key={idx} className="bg-white rounded-3xl p-5 shadow-sm border border-[#CDC7AA]/40 flex flex-col gap-2">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className={`w-8 h-8 rounded-xl ${tip.iconBg} flex items-center justify-center text-[#1E1C10] font-bold text-xs shadow-xs`}>
-                    <Award className="h-4 w-4" />
+              {/* 5 Section Score Bars */}
+              <div className="space-y-3 pt-1">
+                {Object.entries(result.section_scores).map(([section, val]) => (
+                  <div key={section} className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-bold">
+                      <span className="capitalize text-slate-300">{section}</span>
+                      <span className="font-stat text-white">{val}%</span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-700 ${
+                          val >= 80
+                            ? 'bg-[#00F5D4]'
+                            : val >= 60
+                            ? 'bg-[#FFE600]'
+                            : 'bg-[#FF6B6B]'
+                        }`}
+                        style={{ width: `${Math.max(4, Math.min(100, val))}%` }}
+                      />
+                    </div>
                   </div>
-                  <h3 className="text-sm font-bold text-[#1E1C10]">{tip.title}</h3>
-                </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#00F5D4]/20 text-[#006B5B]">
-                  High Impact
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive Checklist */}
+            <div className="bg-white rounded-3xl p-5 border border-[#CDC7AA]/40 shadow-sm space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="font-heading text-sm font-black text-[#1E1C10]">
+                  Action Checklist
+                </h3>
+                <span className="font-stat text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF3DF] text-[#6A5F00]">
+                  {completedChecklistCount}/{result.checklist.length} Done
                 </span>
               </div>
-              <p className="text-xs text-[#4B4731] leading-relaxed mt-1">
-                {tip.desc}
-              </p>
+
+              <div className="space-y-2">
+                {result.checklist.map((item) => {
+                  const done = Boolean(checkedTasks[item.id]);
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => toggleChecklist(item.id)}
+                      className={`w-full text-left p-3 rounded-2xl border transition-all flex items-start gap-2.5 cursor-pointer ${
+                        done
+                          ? 'bg-[#00F5D4]/10 border-[#006B5B]/30'
+                          : 'bg-[#FAF3DF]/50 border-[#CDC7AA]/30 hover:bg-[#FAF3DF]'
+                      }`}
+                    >
+                      <CheckCircle2
+                        className={`h-4 w-4 mt-0.5 shrink-0 ${
+                          done ? 'text-[#006B5B]' : 'text-[#CDC7AA]'
+                        }`}
+                      />
+                      <div className="flex-1 min-w-0">
+                        <p
+                          className={`text-xs font-semibold leading-snug ${
+                            done ? 'line-through text-[#7C775F]' : 'text-[#1E1C10]'
+                          }`}
+                        >
+                          {item.task}
+                        </p>
+                        <span
+                          className={`inline-block mt-1.5 text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${getPriorityStyle(
+                            item.impact
+                          )}`}
+                        >
+                          {item.impact}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          ))}
-        </div>
-      </div>
+          </div>
+
+          {/* RIGHT STUDIO: TABBED OPTIMIZATION WORKSPACE */}
+          <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-7 border border-[#CDC7AA]/40 shadow-sm space-y-6">
+            {/* Clean Tab Switcher */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#CDC7AA]/30">
+              <div className="flex items-center gap-1.5 bg-[#FAF3DF] p-1 rounded-2xl border border-[#CDC7AA]/30">
+                {[
+                  { id: 'audit' as const, label: 'What to Optimize' },
+                  { id: 'rewrites' as const, label: 'Headline & About Rewrites' },
+                  { id: 'keywords' as const, label: 'Keywords & Featured' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      activeTab === tab.id
+                        ? 'bg-[#141820] text-white shadow-xs'
+                        : 'text-[#4B4731] hover:text-[#1E1C10]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* TAB 1: WHAT TO OPTIMIZE */}
+            {activeTab === 'audit' && (
+              <div className="space-y-5">
+                <div className="p-4 rounded-2xl bg-[#FAF3DF]/80 border border-[#CDC7AA]/40">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#6A5F00] block mb-1">
+                    Recruiter Visibility Diagnosis
+                  </span>
+                  <p className="text-xs sm:text-sm text-[#1E1C10] font-medium leading-relaxed">
+                    {result.summary}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  {result.what_to_optimize.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="p-4 rounded-2xl border border-[#CDC7AA]/40 bg-white hover:border-[#1E1C10]/30 transition-colors space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-black text-[#1E1C10] uppercase tracking-wide">
+                          {item.section}
+                        </span>
+                        <span
+                          className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${getPriorityStyle(
+                            item.priority
+                          )}`}
+                        >
+                          {item.priority}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#7C775F] font-semibold">
+                        <strong className="text-[#1E1C10]">Gap:</strong> {item.issue}
+                      </p>
+                      <div className="p-3 rounded-xl bg-[#00F5D4]/10 border border-[#006B5B]/20 text-xs text-[#004D40] font-semibold">
+                        <strong>Recommended Fix:</strong> {item.action}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* TAB 2: HEADLINE & ABOUT REWRITES */}
+            {activeTab === 'rewrites' && (
+              <div className="space-y-6">
+                {/* Editable Headline Workbench */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-heading text-sm font-black text-[#1E1C10]">
+                      Ready-to-Use Headline Studio
+                    </h3>
+                    <span className="font-stat text-[11px] font-bold text-[#7C775F]">
+                      {editableHeadline.length} / 220 chars
+                    </span>
+                  </div>
+
+                  <div className="rounded-2xl bg-[#141820] p-4 space-y-3">
+                    <textarea
+                      value={editableHeadline}
+                      onChange={(e) => setEditableHeadline(e.target.value)}
+                      rows={2}
+                      maxLength={220}
+                      className="w-full bg-transparent text-white font-mono text-xs sm:text-sm focus:outline-none resize-none leading-relaxed"
+                    />
+                    <div className="flex items-center justify-between pt-2 border-t border-white/10">
+                      <span className="text-[11px] text-slate-400">
+                        Click any generated style below to load & customize
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => copyText(editableHeadline, 'headline')}
+                        className="px-3.5 py-1.5 rounded-lg bg-[#FFE600] hover:bg-[#DEC800] text-[#141820] text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                      >
+                        {copiedKey === 'headline' ? (
+                          <Check className="h-3.5 w-3.5" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5" />
+                        )}
+                        <span>{copiedKey === 'headline' ? 'Copied' : 'Copy Headline'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {result.headline_options.map((opt, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setEditableHeadline(opt.text)}
+                        className={`text-left p-3.5 rounded-2xl border transition-all flex flex-col justify-between gap-2 cursor-pointer ${
+                          editableHeadline === opt.text
+                            ? 'bg-[#FFE600]/20 border-[#6A5F00]'
+                            : 'bg-[#FAF3DF]/50 border-[#CDC7AA]/40 hover:bg-[#FAF3DF]'
+                        }`}
+                      >
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#0A66C2]">
+                          {opt.style}
+                        </span>
+                        <p className="text-xs text-[#1E1C10] font-medium leading-relaxed">
+                          {opt.text}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* About Bio Rewrite */}
+                <div className="space-y-2.5 pt-2 border-t border-[#CDC7AA]/30">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-heading text-sm font-black text-[#1E1C10]">
+                      Optimized "About" Summary Draft
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => copyText(result.about_draft, 'about')}
+                      className="px-3 py-1.5 rounded-xl bg-[#FAF3DF] hover:bg-[#FFE600] border border-[#CDC7AA]/40 text-xs font-bold text-[#1E1C10] flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      {copiedKey === 'about' ? (
+                        <Check className="h-3.5 w-3.5 text-[#006B5B]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                      <span>{copiedKey === 'about' ? 'Copied' : 'Copy Bio'}</span>
+                    </button>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-[#FAF3DF]/70 border border-[#CDC7AA]/40 text-xs sm:text-sm text-[#1E1C10] leading-relaxed whitespace-pre-line font-medium">
+                    {result.about_draft}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 3: KEYWORDS & FEATURED */}
+            {activeTab === 'keywords' && (
+              <div className="space-y-6">
+                {/* Missing Keywords */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="font-heading text-sm font-black text-[#1E1C10]">
+                        High-Signal Keywords to Add
+                      </h3>
+                      <p className="text-xs text-[#7C775F]">
+                        Add these exact terms to your Skills, Headline, and Experience bullets for {result.target_role}.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => copyText(result.keywords_to_add.join(', '), 'keywords')}
+                      className="px-3 py-1.5 rounded-xl bg-[#FAF3DF] hover:bg-[#FFE600] border border-[#CDC7AA]/40 text-xs font-bold text-[#1E1C10] flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                    >
+                      {copiedKey === 'keywords' ? (
+                        <Check className="h-3.5 w-3.5 text-[#006B5B]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                      <span>{copiedKey === 'keywords' ? 'Copied' : 'Copy All'}</span>
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {result.keywords_to_add.map((kw) => (
+                      <span
+                        key={kw}
+                        className="px-3 py-1.5 rounded-full bg-[#0A66C2]/10 border border-[#0A66C2]/25 text-xs font-bold text-[#0A66C2]"
+                      >
+                        + {kw}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Featured Section Plan */}
+                <div className="space-y-3 pt-4 border-t border-[#CDC7AA]/30">
+                  <h3 className="font-heading text-sm font-black text-[#1E1C10]">
+                    What to Pin in LinkedIn "Featured" Section
+                  </h3>
+                  <div className="space-y-2.5">
+                    {result.featured_ideas.map((idea, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3.5 rounded-2xl bg-[#FAF3DF]/60 border border-[#CDC7AA]/40 flex items-start gap-3"
+                      >
+                        <span className="w-6 h-6 rounded-lg bg-[#141820] text-[#FFE600] font-stat text-xs font-black flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <p className="text-xs sm:text-sm text-[#1E1C10] font-medium leading-relaxed">
+                          {idea}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

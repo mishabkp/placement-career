@@ -121,6 +121,48 @@ export interface CodeEvalResponse {
   console_output?: string;
 }
 
+export interface LinkedinOptimizationItem {
+  section: string;
+  priority: 'Critical' | 'High' | 'Medium' | 'Quick Win' | string;
+  issue: string;
+  action: string;
+}
+
+export interface LinkedinHeadlineOption {
+  style: string;
+  text: string;
+}
+
+export interface LinkedinChecklistItem {
+  id: string;
+  task: string;
+  impact: string;
+}
+
+export interface LinkedinAnalysisResult {
+  display_name: string;
+  handle: string;
+  profile_url: string;
+  target_role: string;
+  data_source: 'public_meta' | 'ai_audit';
+  readiness_score: number;
+  grade: string;
+  summary: string;
+  section_scores: {
+    headline: number;
+    keywords: number;
+    about: number;
+    featured: number;
+    skills: number;
+  };
+  what_to_optimize: LinkedinOptimizationItem[];
+  headline_options: LinkedinHeadlineOption[];
+  about_draft: string;
+  keywords_to_add: string[];
+  featured_ideas: string[];
+  checklist: LinkedinChecklistItem[];
+}
+
 export const apiService = {
   /** Health check */
   async checkHealth(): Promise<boolean> {
@@ -263,5 +305,95 @@ export const apiService = {
     });
     if (!res.ok) throw new Error(`GitHub analysis failed: ${res.statusText}`);
     return res.json();
+  },
+
+  // ── LinkedIn ────────────────────────────────────────────────────────────────
+
+  async analyzeLinkedin(payload: {
+    query: string;
+    target_role?: string;
+    branch?: string;
+    current_headline?: string;
+    current_about?: string;
+    skills?: string[];
+  }): Promise<LinkedinAnalysisResult> {
+    const res = await fetch(`${API_BASE_URL}/linkedin/analyze`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify(payload),
+    });
+
+    if (res.ok) {
+      return res.json();
+    }
+
+    // If remote Render backend hasn't deployed /linkedin/analyze yet (404/405), use live /ai/chat Gemini endpoint
+    if (res.status === 404 || res.status === 405) {
+      const cleaned = payload.query.trim();
+      const urlMatch = cleaned.match(/linkedin\.com\/in\/([A-Za-z0-9\-_%]+)/i);
+      const slug = urlMatch
+        ? urlMatch[1]
+        : !cleaned.includes(' ')
+        ? cleaned.replace(/^in\//i, '').replace(/^@/, '')
+        : cleaned.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const displayName = urlMatch || !cleaned.includes(' ')
+        ? slug.split(/[-_]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')
+        : cleaned;
+      const profileUrl =
+        urlMatch || !cleaned.includes(' ')
+          ? `https://www.linkedin.com/in/${slug}`
+          : `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(cleaned)}`;
+      const targetRole = payload.target_role || 'Software Engineer';
+
+      const aiPrompt = `Return ONLY valid raw JSON (no markdown fences, no extra prose) auditing a LinkedIn profile.
+Input: "${cleaned}"
+Display Name: "${displayName}"
+Handle: "${slug}"
+Target Role: "${targetRole}"
+Branch: "${payload.branch || 'CSE'}"
+Current Headline: "${payload.current_headline || 'Not provided'}"
+Current About: "${payload.current_about || 'Not provided'}"
+Skills: "${(payload.skills || []).join(', ') || 'Not specified'}"
+
+JSON schema:
+{
+  "display_name": "${displayName}",
+  "handle": "${slug}",
+  "profile_url": "${profileUrl}",
+  "target_role": "${targetRole}",
+  "data_source": "ai_audit",
+  "readiness_score": <integer 0-100>,
+  "grade": "<Needs Optimization | Good | Strong | Recruiter Ready>",
+  "summary": "<2-sentence realistic audit summary>",
+  "section_scores": { "headline": <0-100>, "keywords": <0-100>, "about": <0-100>, "featured": <0-100>, "skills": <0-100> },
+  "what_to_optimize": [
+    { "section": "<Headline|About|Featured|Skills|URL>", "priority": "<Critical|High|Medium>", "issue": "<specific gap>", "action": "<exact concrete fix>" }
+  ],
+  "headline_options": [
+    { "style": "Recruiter Search", "text": "<under 220 chars>" },
+    { "style": "Project Builder", "text": "<under 220 chars>" },
+    { "style": "Concise Executive", "text": "<under 220 chars>" }
+  ],
+  "about_draft": "<2-3 short paragraphs tailored to ${displayName} for ${targetRole}>",
+  "keywords_to_add": ["<kw1>", "<kw2>", "<kw3>", "<kw4>", "<kw5>", "<kw6>"],
+  "featured_ideas": ["<idea1>", "<idea2>", "<idea3>"],
+  "checklist": [
+    { "id": "url", "task": "<actionable task>", "impact": "Quick Win" },
+    { "id": "headline", "task": "<actionable task>", "impact": "Critical" },
+    { "id": "about", "task": "<actionable task>", "impact": "High" },
+    { "id": "featured", "task": "<actionable task>", "impact": "High" },
+    { "id": "skills", "task": "<actionable task>", "impact": "Medium" }
+  ]
+}`;
+
+      const chatRes = await this.chat(aiPrompt, [], 'career', payload.branch);
+      const cleanedJson = chatRes.reply.replace(/^```(?:json)?/i, '').replace(/```$/i, '').trim();
+      const jsonMatch = cleanedJson.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) throw new Error('Could not parse AI LinkedIn audit response.');
+      return JSON.parse(jsonMatch[0]) as LinkedinAnalysisResult;
+    }
+
+    const errBody = await res.json().catch(() => ({}));
+    throw new Error(errBody.detail || `LinkedIn analysis failed: ${res.statusText}`);
   },
 };
