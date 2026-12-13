@@ -43,17 +43,17 @@ function getStudentNavGroups(branch: string): NavGroup[] {
       group: 'CAREER',
       items: [
         { label: 'Career Roadmap', path: '/career-roadmap', icon: <Map className="h-[18px] w-[18px]" /> },
-        { label: 'Skill Gap', path: '/skill-gap', icon: <TrendingUp className="h-[18px] w-[18px]" /> },
+        { label: 'Skill Gap', path: '/skill-gap', icon: <TrendingUp className="h-[18px] w-[18px]" />, badge: 'AI' },
       ],
     },
     {
       group: 'PREPARATION',
       items: [
         { label: 'Company Prep Kits', path: '/company-prep', icon: <Building2 className="h-[18px] w-[18px]" />, badge: 'NEW' },
-        { label: 'Resume Analyzer', path: '/resume', icon: <FileText className="h-[18px] w-[18px]" /> },
+        { label: 'Resume Analyzer', path: '/resume', icon: <FileText className="h-[18px] w-[18px]" />, badge: 'AI' },
         { label: 'AI Interview', path: '/interview', icon: <Mic className="h-[18px] w-[18px]" />, badge: 'AI' },
         ...(isCSE || isECE
-          ? [{ label: 'Coding Practice', path: '/coding', icon: <Code2 className="h-[18px] w-[18px]" /> }]
+          ? [{ label: 'Coding Practice', path: '/coding', icon: <Code2 className="h-[18px] w-[18px]" />, badge: 'AI' }]
           : []),
         { label: 'Learning Assistant', path: '/learning', icon: <BookOpen className="h-[18px] w-[18px]" />, badge: 'AI' },
       ],
@@ -62,9 +62,9 @@ function getStudentNavGroups(branch: string): NavGroup[] {
       group: 'ANALYSIS',
       items: [
         ...(isCSE
-          ? [{ label: 'GitHub Analyzer', path: '/github', icon: <GitBranch className="h-[18px] w-[18px]" /> }]
+          ? [{ label: 'GitHub Analyzer', path: '/github', icon: <GitBranch className="h-[18px] w-[18px]" />, badge: 'AI' }]
           : []),
-        { label: 'LinkedIn Analyzer', path: '/linkedin', icon: <Globe className="h-[18px] w-[18px]" /> },
+        { label: 'LinkedIn Analyzer', path: '/linkedin', icon: <Globe className="h-[18px] w-[18px]" />, badge: 'AI' },
       ],
     },
     {
