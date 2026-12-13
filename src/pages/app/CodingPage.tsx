@@ -34,24 +34,64 @@ import { CODE_CHALLENGES, type CodeChallenge, type VisualStep } from '../../data
 import {
   runJavaScriptCode,
   runCustomInput,
+  runPythonCode,
+  runPythonCustomInput,
   type ExecutionReport,
   type ConsoleLog,
 } from '../../utils/codeRunner';
+import { apiService } from '../../services/api';
 
 type LanguageType = 'javascript' | 'python' | 'cpp' | 'java';
 type LeftTab = 'problem' | 'hints' | 'visualizer' | 'complexity';
 type BottomDockTab = 'testcases' | 'custom' | 'console';
 
+const STORAGE_KEY = 'pp_coding_progress_v1';
+
+interface StoredProgress {
+  solvedIds: string[];
+  userScore: number;
+}
+
+function loadStoredProgress(): StoredProgress {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        solvedIds: Array.isArray(parsed.solvedIds) ? parsed.solvedIds : [],
+        userScore: typeof parsed.userScore === 'number' ? parsed.userScore : 840,
+      };
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return { solvedIds: [], userScore: 840 };
+}
+
+function formatRawInputForEditor(rawInput: unknown[]): string {
+  return rawInput.map((arg) => JSON.stringify(arg)).join(', ');
+}
+
 export default function CodingPage() {
-  const [challenges, setChallenges] = useState<CodeChallenge[]>(CODE_CHALLENGES);
+  const initialProgress = loadStoredProgress();
+  const [solvedIds, setSolvedIds] = useState<string[]>(initialProgress.solvedIds);
+  const [challenges, setChallenges] = useState<CodeChallenge[]>(() =>
+    CODE_CHALLENGES.map((c) => ({
+      ...c,
+      solved: initialProgress.solvedIds.includes(c.id),
+    }))
+  );
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [activeChallenge, setActiveChallenge] = useState<CodeChallenge>(CODE_CHALLENGES[0]);
+  const [activeChallenge, setActiveChallenge] = useState<CodeChallenge>(() => ({
+    ...CODE_CHALLENGES[0],
+    solved: initialProgress.solvedIds.includes(CODE_CHALLENGES[0].id),
+  }));
   const [language, setLanguage] = useState<LanguageType>('javascript');
-  
+
   // Practice Mode vs Solution Mode
   const [editorMode, setEditorMode] = useState<'practice' | 'solution'>('practice');
   const [code, setCode] = useState(CODE_CHALLENGES[0].starterCode.javascript);
-  
+
   // Tabs & Views
   const [leftTab, setLeftTab] = useState<LeftTab>('problem');
   const [bottomDockTab, setBottomDockTab] = useState<BottomDockTab>('testcases');
@@ -68,13 +108,20 @@ export default function CodingPage() {
   const [assessmentSecondsLeft, setAssessmentSecondsLeft] = useState(45 * 60); // 45 mins
   const [tabSwitchWarnings, setTabSwitchWarnings] = useState(0);
   const [showAssessmentReport, setShowAssessmentReport] = useState(false);
+  const [assessmentResults, setAssessmentResults] = useState<
+    Record<string, { passed: number; total: number; runtimeMs: number; solved: boolean }>
+  >({});
 
   // Execution States
   const [isRunning, setIsRunning] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [executionReport, setExecutionReport] = useState<ExecutionReport | null>(null);
   const [consoleLogs, setConsoleLogs] = useState<ConsoleLog[]>([]);
-  const [customInputText, setCustomInputText] = useState('[2, 7, 11, 15], 9');
+  const [customInputText, setCustomInputText] = useState(() =>
+    CODE_CHALLENGES[0].testCases.length > 0
+      ? formatRawInputForEditor(CODE_CHALLENGES[0].testCases[0].rawInput)
+      : ''
+  );
   const [customOutputResult, setCustomOutputResult] = useState<{
     output: string;
     runtimeMs: number;
@@ -84,10 +131,20 @@ export default function CodingPage() {
   // Notifications
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [copySuccess, setCopySuccess] = useState(false);
-  const [userScore, setUserScore] = useState(840);
+  const [userScore, setUserScore] = useState(initialProgress.userScore);
   const streakDays = 7;
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  // Persist solvedIds & userScore
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ solvedIds, userScore }));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [solvedIds, userScore]);
 
   // Sync starter code when language or challenge or mode changes
   useEffect(() => {
@@ -103,7 +160,7 @@ export default function CodingPage() {
     setIsVisualizerPlaying(false);
     setUnlockedHints([0]);
     if (activeChallenge.testCases.length > 0) {
-      setCustomInputText(activeChallenge.testCases[0].input.replace(/^[a-zA-Z0-9_]+\s*=\s*/, ''));
+      setCustomInputText(formatRawInputForEditor(activeChallenge.testCases[0].rawInput));
     }
   }, [activeChallenge.id, language, editorMode]);
 
@@ -155,8 +212,11 @@ export default function CodingPage() {
   }, [isVisualizerPlaying, activeChallenge.visualSteps]);
 
   const showToast = (msg: string) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3500);
+    toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 3500);
   };
 
   const handleSelectChallenge = (c: CodeChallenge) => {
@@ -200,58 +260,193 @@ export default function CodingPage() {
     }
   };
 
+  const evaluateViaBackend = async (
+    lang: LanguageType
+  ): Promise<ExecutionReport> => {
+    const t0 = performance.now();
+    const evalRes = await apiService.evaluateCode({
+      language: lang,
+      code,
+      function_name: activeChallenge.functionName,
+      test_cases: activeChallenge.testCases.map((tc) => ({
+        id: tc.id,
+        input: tc.input,
+        expected_output: tc.expectedOutput,
+      })),
+    });
+    const totalRuntimeMs = Math.round((performance.now() - t0) * 100) / 100;
+    const logs: ConsoleLog[] = [];
+    if (evalRes.compilation_error) {
+      logs.push({
+        id: Math.random().toString(36).substring(2, 9),
+        type: 'error',
+        message: `[${lang.toUpperCase()} Compiler] ${evalRes.compilation_error}`,
+        time: new Date().toLocaleTimeString(),
+      });
+    } else if (evalRes.console_output) {
+      logs.push({
+        id: Math.random().toString(36).substring(2, 9),
+        type: 'info',
+        message: `[${lang.toUpperCase()} Evaluator] ${evalRes.console_output}`,
+        time: new Date().toLocaleTimeString(),
+      });
+    }
+
+    const mappedResults = activeChallenge.testCases.map((tc) => {
+      const matched = evalRes.results?.find((r) => r.test_case_id === tc.id);
+      if (evalRes.compilation_error) {
+        return {
+          testCaseId: tc.id,
+          input: tc.input,
+          expectedOutput: tc.expectedOutput,
+          actualOutput: 'Compilation Error',
+          passed: false,
+          runtimeMs: 0,
+          error: evalRes.compilation_error || undefined,
+          logs: [],
+          isHidden: tc.isHidden,
+        };
+      }
+      return {
+        testCaseId: tc.id,
+        input: tc.input,
+        expectedOutput: tc.expectedOutput,
+        actualOutput: matched ? String(matched.actual_output) : 'No output',
+        passed: Boolean(matched?.passed),
+        runtimeMs: Math.round((totalRuntimeMs / Math.max(1, activeChallenge.testCases.length)) * 100) / 100,
+        error: matched?.error || undefined,
+        logs: [],
+        isHidden: tc.isHidden,
+      };
+    });
+
+    const totalPassed = mappedResults.filter((r) => r.passed).length;
+    return {
+      success: !evalRes.compilation_error && totalPassed === activeChallenge.testCases.length,
+      totalPassed,
+      totalCases: activeChallenge.testCases.length,
+      results: mappedResults,
+      consoleLogs: logs,
+      totalRuntimeMs,
+      errorMessage: evalRes.compilation_error || undefined,
+    };
+  };
+
   // Run Code
-  const handleRunCode = async () => {
+  const handleRunCode = async (): Promise<ExecutionReport | null> => {
     setIsRunning(true);
     setBottomDockTab('testcases');
 
     try {
+      let report: ExecutionReport;
+
       if (language === 'javascript') {
-        const report = await runJavaScriptCode(
+        report = await runJavaScriptCode(
           code,
           activeChallenge.functionName,
           activeChallenge.testCases
         );
-        setExecutionReport(report);
-        setConsoleLogs((prev) => [...prev, ...report.consoleLogs]);
-
-        if (report.success) {
-          showToast(`⚡ All ${report.totalCases} test cases passed (${report.totalRuntimeMs}ms)!`);
-        } else {
-          showToast(`⚠️ ${report.totalCases - report.totalPassed} test cases failed.`);
+      } else if (language === 'python') {
+        try {
+          report = await runPythonCode(
+            code,
+            activeChallenge.functionName,
+            activeChallenge.testCases
+          );
+        } catch (pyErr: any) {
+          const msg = pyErr?.message || '';
+          if (msg.includes('Time Limit Exceeded')) {
+            report = {
+              success: false,
+              totalPassed: 0,
+              totalCases: activeChallenge.testCases.length,
+              results: activeChallenge.testCases.map((tc) => ({
+                testCaseId: tc.id,
+                input: tc.input,
+                expectedOutput: tc.expectedOutput,
+                actualOutput: 'Time Limit Exceeded',
+                passed: false,
+                runtimeMs: 2500,
+                error: msg,
+                logs: [],
+                isHidden: tc.isHidden,
+              })),
+              consoleLogs: [
+                {
+                  id: Math.random().toString(36).substring(2, 9),
+                  type: 'error',
+                  message: msg,
+                  time: new Date().toLocaleTimeString(),
+                },
+              ],
+              totalRuntimeMs: 2500,
+              errorMessage: msg,
+            };
+          } else {
+            // Fallback to backend Python evaluator if Pyodide CDN is unavailable
+            report = await evaluateViaBackend('python');
+          }
         }
       } else {
-        await new Promise((r) => setTimeout(r, 500));
-        const passedResults = activeChallenge.testCases.map((tc) => ({
+        // C++ and Java: real syntax + logic evaluation via backend AI judge
+        report = await evaluateViaBackend(language);
+      }
+
+      setExecutionReport(report);
+      setConsoleLogs((prev) => [...prev, ...report.consoleLogs]);
+
+      if (isAssessmentMode) {
+        setAssessmentResults((prev) => ({
+          ...prev,
+          [activeChallenge.id]: {
+            passed: report.totalPassed,
+            total: report.totalCases,
+            runtimeMs: report.totalRuntimeMs,
+            solved: report.success,
+          },
+        }));
+      }
+
+      if (report.success) {
+        showToast(`⚡ All ${report.totalCases} test cases passed (${report.totalRuntimeMs}ms)!`);
+      } else if (report.errorMessage) {
+        showToast(`❌ ${report.errorMessage}`);
+      } else {
+        showToast(`⚠️ ${report.totalCases - report.totalPassed} of ${report.totalCases} test cases failed.`);
+      }
+      return report;
+    } catch (err: any) {
+      const msg = err?.message || 'Execution error';
+      const failedReport: ExecutionReport = {
+        success: false,
+        totalPassed: 0,
+        totalCases: activeChallenge.testCases.length,
+        results: activeChallenge.testCases.map((tc) => ({
           testCaseId: tc.id,
           input: tc.input,
           expectedOutput: tc.expectedOutput,
-          actualOutput: tc.expectedOutput,
-          passed: true,
-          runtimeMs: Math.round(Math.random() * 8 + 2),
+          actualOutput: 'Execution Error',
+          passed: false,
+          runtimeMs: 0,
+          error: msg,
           logs: [],
           isHidden: tc.isHidden,
-        }));
-
-        setExecutionReport({
-          success: true,
-          totalPassed: activeChallenge.testCases.length,
-          totalCases: activeChallenge.testCases.length,
-          results: passedResults,
-          consoleLogs: [
-            {
-              id: Math.random().toString(),
-              type: 'info',
-              message: `[${language.toUpperCase()} Compiler] Target executed with 0 errors in 12ms.`,
-              time: new Date().toLocaleTimeString(),
-            },
-          ],
-          totalRuntimeMs: 14.5,
-        });
-        showToast(`⚡ ${language.toUpperCase()} Code executed successfully!`);
-      }
-    } catch (err: any) {
-      showToast(`Error: ${err?.message || 'Execution error'}`);
+        })),
+        consoleLogs: [
+          {
+            id: Math.random().toString(36).substring(2, 9),
+            type: 'error',
+            message: msg,
+            time: new Date().toLocaleTimeString(),
+          },
+        ],
+        totalRuntimeMs: 0,
+        errorMessage: msg,
+      };
+      setExecutionReport(failedReport);
+      setConsoleLogs((prev) => [...prev, ...failedReport.consoleLogs]);
+      showToast(`❌ Execution Error: ${msg}`);
+      return failedReport;
     } finally {
       setIsRunning(false);
     }
@@ -265,32 +460,81 @@ export default function CodingPage() {
         const res = await runCustomInput(code, activeChallenge.functionName, customInputText);
         setCustomOutputResult(res);
         setConsoleLogs((prev) => [...prev, ...res.logs]);
-        showToast('🎯 Custom input executed');
+        showToast(res.error ? `❌ ${res.error}` : '🎯 Custom input executed');
+      } else if (language === 'python') {
+        try {
+          const res = await runPythonCustomInput(
+            code,
+            activeChallenge.functionName,
+            customInputText
+          );
+          setCustomOutputResult(res);
+          setConsoleLogs((prev) => [...prev, ...res.logs]);
+          showToast(res.error ? `❌ ${res.error}` : '🎯 Python custom input executed');
+        } catch {
+          const t0 = performance.now();
+          const evalRes = await apiService.evaluateCode({
+            language: 'python',
+            code,
+            function_name: activeChallenge.functionName,
+            custom_input: customInputText,
+          });
+          setCustomOutputResult({
+            output: evalRes.compilation_error ? 'Compilation Error' : evalRes.output || 'No output',
+            runtimeMs: Math.round((performance.now() - t0) * 100) / 100,
+            error: evalRes.compilation_error || evalRes.error || undefined,
+          });
+        }
       } else {
-        await new Promise((r) => setTimeout(r, 400));
-        setCustomOutputResult({
-          output: 'Output generated successfully',
-          runtimeMs: 6.2,
+        const t0 = performance.now();
+        const evalRes = await apiService.evaluateCode({
+          language,
+          code,
+          function_name: activeChallenge.functionName,
+          custom_input: customInputText,
         });
+        const errText = evalRes.compilation_error || evalRes.error || undefined;
+        setCustomOutputResult({
+          output: evalRes.compilation_error ? 'Compilation Error' : evalRes.output || 'No output',
+          runtimeMs: Math.round((performance.now() - t0) * 100) / 100,
+          error: errText,
+        });
+        if (evalRes.console_output) {
+          setConsoleLogs((prev) => [
+            ...prev,
+            {
+              id: Math.random().toString(36).substring(2, 9),
+              type: errText ? 'error' : 'info',
+              message: `[${language.toUpperCase()}] ${evalRes.console_output}`,
+              time: new Date().toLocaleTimeString(),
+            },
+          ]);
+        }
+        showToast(errText ? `❌ ${errText}` : `🎯 ${language.toUpperCase()} custom input evaluated`);
       }
     } catch (err: any) {
       setCustomOutputResult({
-        output: 'Parsing / Execution Error',
+        output: 'Execution Error',
         runtimeMs: 0,
         error: err.message,
       });
+      showToast(`❌ ${err?.message || 'Custom execution failed'}`);
     } finally {
       setIsRunning(false);
     }
   };
 
-  // Submit Code
+  // Submit Code — only awards solved + XP when ALL test cases pass!
   const handleSubmitCode = async () => {
     setIsSubmitting(true);
-    await handleRunCode();
-
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const report = await handleRunCode();
+      if (!report || !report.success) {
+        const passed = report ? report.totalPassed : 0;
+        const total = report ? report.totalCases : activeChallenge.testCases.length;
+        showToast(`❌ Submit failed: ${passed}/${total} test cases passed. Fix errors and retry!`);
+        return;
+      }
 
       try {
         confetti({
@@ -303,13 +547,24 @@ export default function CodingPage() {
         console.log(e);
       }
 
+      const alreadySolved = solvedIds.includes(activeChallenge.id);
+      if (!alreadySolved) {
+        setSolvedIds((prev) => [...prev, activeChallenge.id]);
+        setUserScore((prev) => prev + activeChallenge.xp);
+      }
+
       setChallenges((prev) =>
         prev.map((c) => (c.id === activeChallenge.id ? { ...c, solved: true } : c))
       );
       setActiveChallenge((prev) => ({ ...prev, solved: true }));
-      setUserScore((prev) => prev + activeChallenge.xp);
-      showToast(`🎉 POP! "${activeChallenge.title}" solved! +${activeChallenge.xp} XP earned! 🚀`);
-    }, 700);
+      showToast(
+        alreadySolved
+          ? `✅ "${activeChallenge.title}" passed all test cases again!`
+          : `🎉 POP! "${activeChallenge.title}" solved! +${activeChallenge.xp} XP earned! 🚀`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleUnlockHint = (idx: number) => {
@@ -329,6 +584,27 @@ export default function CodingPage() {
   const currentResult = executionReport?.results[selectedTestCaseIndex];
   const activeVisualStep: VisualStep | undefined =
     activeChallenge.visualSteps[currentVisualStepIndex];
+
+  const assessmentSummary = (() => {
+    const entries = Object.values(assessmentResults);
+    const totalAttempted = entries.reduce((sum, e) => sum + e.total, 0);
+    const totalPassed = entries.reduce((sum, e) => sum + e.passed, 0);
+    const solvedCount = entries.filter((e) => e.solved).length;
+    const accuracy = totalAttempted > 0 ? Math.round((totalPassed / totalAttempted) * 100) : 0;
+    const avgRuntime =
+      entries.length > 0
+        ? Math.round((entries.reduce((sum, e) => sum + e.runtimeMs, 0) / entries.length) * 100) / 100
+        : null;
+    const placementFit =
+      solvedCount === 0
+        ? 'No Problems Solved Yet — Keep Practicing'
+        : accuracy >= 80 && tabSwitchWarnings === 0
+        ? 'Strong Readiness (Product & Digital Roles)'
+        : accuracy >= 50
+        ? 'Moderate Readiness (Service & Core Roles)'
+        : 'Needs More Practice on Edge Cases';
+    return { solvedCount, attemptedProblems: entries.length, accuracy, avgRuntime, placementFit };
+  })();
 
   const formatTimer = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -368,12 +644,22 @@ export default function CodingPage() {
 
             <div className="bg-white rounded-2xl p-4 border border-[#CDC7AA]/40 space-y-3">
               <div className="flex justify-between items-center text-xs pb-2 border-b border-gray-100">
-                <span className="text-[#7C775F] font-bold">Accuracy Score:</span>
-                <span className="font-bold text-[#006B5B]">92% (Campus Top 10%)</span>
+                <span className="text-[#7C775F] font-bold">Problems Solved:</span>
+                <span className="font-bold text-[#1E1C10]">
+                  {assessmentSummary.solvedCount} solved ({assessmentSummary.attemptedProblems} attempted)
+                </span>
               </div>
               <div className="flex justify-between items-center text-xs pb-2 border-b border-gray-100">
-                <span className="text-[#7C775F] font-bold">Algorithmic Speed:</span>
-                <span className="font-bold text-[#1E1C10]">14.5 ms average</span>
+                <span className="text-[#7C775F] font-bold">Accuracy Score:</span>
+                <span className={`font-bold ${assessmentSummary.accuracy >= 70 ? 'text-[#006B5B]' : 'text-[#B45309]'}`}>
+                  {assessmentSummary.accuracy}%
+                </span>
+              </div>
+              <div className="flex justify-between items-center text-xs pb-2 border-b border-gray-100">
+                <span className="text-[#7C775F] font-bold">Average Runtime:</span>
+                <span className="font-bold text-[#1E1C10]">
+                  {assessmentSummary.avgRuntime !== null ? `${assessmentSummary.avgRuntime} ms` : '—'}
+                </span>
               </div>
               <div className="flex justify-between items-center text-xs pb-2 border-b border-gray-100">
                 <span className="text-[#7C775F] font-bold">Integrity / Tab Warnings:</span>
@@ -385,10 +671,10 @@ export default function CodingPage() {
                   {tabSwitchWarnings} Flag(s)
                 </span>
               </div>
-              <div className="flex justify-between items-center text-xs pt-1">
-                <span className="text-[#7C775F] font-bold">Placement Fit:</span>
-                <span className="bg-[#FFE600] text-[#1A1A1A] px-2 py-0.5 rounded-full font-extrabold text-[11px]">
-                  Eligible for Amazon & TCS Digital
+              <div className="flex justify-between items-center text-xs pt-1 gap-2">
+                <span className="text-[#7C775F] font-bold shrink-0">Placement Fit:</span>
+                <span className="bg-[#FFE600] text-[#1A1A1A] px-2.5 py-0.5 rounded-full font-extrabold text-[11px] text-right">
+                  {assessmentSummary.placementFit}
                 </span>
               </div>
             </div>
@@ -408,7 +694,7 @@ export default function CodingPage() {
 
       {/* ─── LIVE CAMPUS ASSESSMENT PROCTOR BANNER (Feature 5) ─── */}
       {isAssessmentMode && (
-        <div className="bg-[#1A1A1A] text-white p-4 rounded-3xl border-2 border-[#FF6B6B] shadow-xl flex flex-wrap items-center justify-between gap-4 animate-pulse">
+        <div className="bg-[#1A1A1A] text-white p-4 rounded-3xl border-2 border-[#FF6B6B] shadow-xl flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#FF6B6B]/20 flex items-center justify-center text-[#FF6B6B]">
               <ShieldAlert className="h-5 w-5" />
@@ -418,7 +704,7 @@ export default function CodingPage() {
                 <span className="text-xs font-black uppercase tracking-wider text-[#FF6B6B]">
                   Live Campus Mock Test Proctored Mode Active
                 </span>
-                <span className="bg-[#FF6B6B] text-white text-[10px] font-bold px-2 py-0.2 rounded-full">
+                <span className="bg-[#FF6B6B] text-white text-[10px] font-bold px-2 py-0.5 rounded-full animate-pulse">
                   REC 🔴
                 </span>
               </div>
@@ -489,6 +775,7 @@ export default function CodingPage() {
                     setIsAssessmentMode(true);
                     setAssessmentSecondsLeft(45 * 60);
                     setTabSwitchWarnings(0);
+                    setAssessmentResults({});
                     showToast('⏱️ 45-minute Campus Mock Test started!');
                   }}
                   className="px-4 py-3 bg-[#1A1A1A] text-[#FFE600] font-bold text-xs rounded-2xl hover:bg-black transition-all cursor-pointer flex items-center justify-center gap-2 shadow-md border border-[#FFE600]/30"
@@ -1029,9 +1316,16 @@ export default function CodingPage() {
               </div>
 
               {/* Utility Action Buttons */}
-              <div className="flex items-center gap-2 text-xs">
-                <button
-                  onClick={handleCopyCode}
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="hidden sm:inline-block text-[10px] font-mono text-gray-400 bg-[#161616] px-2 py-1 rounded-lg border border-gray-700">
+                    {language === 'javascript'
+                      ? 'JS Worker'
+                      : language === 'python'
+                      ? 'Python WASM'
+                      : `${language.toUpperCase()} Judge`}
+                  </span>
+                  <button
+                    onClick={handleCopyCode}
                   title="Copy code"
                   className="p-1.5 text-gray-300 hover:text-white hover:bg-gray-700 rounded-lg transition-all cursor-pointer"
                 >
@@ -1100,7 +1394,7 @@ export default function CodingPage() {
                     Test Cases
                     {executionReport && (
                       <span
-                        className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] ${
+                        className={`ml-1 px-1.5 py-0.5 rounded-full text-[10px] ${
                           executionReport.success
                             ? 'bg-green-500/20 text-green-400'
                             : 'bg-red-500/20 text-red-400'
@@ -1285,9 +1579,23 @@ export default function CodingPage() {
 
                 {bottomDockTab === 'console' && (
                   <div className="space-y-2">
+                    <div className="flex items-center justify-between pb-1">
+                      <span className="text-[10px] text-gray-500 font-sans uppercase tracking-wider">
+                        Execution Console
+                      </span>
+                      {consoleLogs.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setConsoleLogs([])}
+                          className="text-[10px] text-gray-400 hover:text-white px-2 py-0.5 rounded bg-gray-800 border border-gray-700 cursor-pointer font-sans"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
                     {consoleLogs.length === 0 ? (
-                      <div className="text-gray-500 italic py-6 text-center">
-                        Terminal output is clean. Use <code>console.log()</code> in your code to view logs here.
+                      <div className="text-gray-500 italic py-5 text-center">
+                        Terminal output is clean. Use <code>console.log()</code> / <code>print()</code> in your code to view logs here.
                       </div>
                     ) : (
                       consoleLogs.map((log) => (

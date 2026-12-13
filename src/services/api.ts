@@ -106,6 +106,21 @@ export interface GithubAnalysisResult {
   };
 }
 
+export interface CodeEvalResultItem {
+  test_case_id: number;
+  actual_output: string;
+  passed: boolean;
+  error?: string | null;
+}
+
+export interface CodeEvalResponse {
+  compilation_error?: string | null;
+  results?: CodeEvalResultItem[];
+  output?: string;
+  error?: string | null;
+  console_output?: string;
+}
+
 export const apiService = {
   /** Health check */
   async checkHealth(): Promise<boolean> {
@@ -182,6 +197,22 @@ export const apiService = {
       body: JSON.stringify({ message, history, context, ...(branch ? { branch } : {}) }),
     });
     if (!res.ok) throw new Error(`AI Chat failed: ${res.statusText}`);
+    return res.json();
+  },
+
+  async evaluateCode(payload: {
+    language: 'cpp' | 'java' | 'python' | 'javascript';
+    code: string;
+    function_name: string;
+    test_cases?: Array<{ id: number; input: string; expected_output: string }>;
+    custom_input?: string;
+  }): Promise<CodeEvalResponse> {
+    const res = await fetch(`${API_BASE_URL}/ai/evaluate-code`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error(`Code evaluation failed: ${res.statusText}`);
     return res.json();
   },
 
