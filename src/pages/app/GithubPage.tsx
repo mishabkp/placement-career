@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   SmartToy,
   AutoAwesome,
@@ -18,6 +18,9 @@ import {
   Loader2,
   Search,
   Sparkles,
+  Copy,
+  Check,
+  Lightbulb,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { apiService, type GithubAnalysisResult } from '../../services/api';
@@ -29,25 +32,73 @@ export default function GithubPage() {
   const [syncing, setSyncing] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [analysisData, setAnalysisData] = useState<GithubAnalysisResult | null>(null);
+  const [aiToolMode, setAiToolMode] = useState<'bio' | 'readme' | null>(null);
+  const [aiToolOutput, setAiToolOutput] = useState<string>('');
+  const [aiToolLoading, setAiToolLoading] = useState(false);
+  const [copiedOutput, setCopiedOutput] = useState(false);
+  const toastTimerRef = useRef<number | null>(null);
 
   const showToast = (msg: string) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
+    toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 3000);
   };
 
   const runGithubAnalysis = async (userToQuery: string) => {
     if (!userToQuery.trim()) return;
     setSyncing(true);
+    setAiToolOutput('');
+    setAiToolMode(null);
     try {
       const data = await apiService.analyzeGithub(userToQuery.trim());
       setAnalysisData(data);
-      setActiveUsername(userToQuery.trim());
-      showToast(`GitHub profile @${userToQuery} successfully analyzed by AI!`);
+      setActiveUsername(data.username || userToQuery.trim());
+      showToast(`GitHub profile @${data.username || userToQuery} analyzed by Gemini AI!`);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Failed to fetch GitHub profile';
       showToast(`Error: ${msg}`);
     } finally {
       setSyncing(false);
+    }
+  };
+
+  const handleGenerateAiToolkit = async (mode: 'bio' | 'readme') => {
+    if (aiToolLoading) return;
+    setAiToolMode(mode);
+    setAiToolLoading(true);
+    setCopiedOutput(false);
+
+    const langList = (analysisData?.github_data?.top_languages || []).join(', ') || 'General Software';
+    const actionsText = (analysisData?.ai_analysis?.recommended_actions || []).join('; ');
+    const prompt =
+      mode === 'readme'
+        ? `Create a clean, recruiter-ready GitHub Project README.md template tailored for @${activeUsername} (tech stack: ${langList}, ${analysisData?.github_data?.public_repos ?? 0} public repos). Include sections: Project Overview, Tech Stack, Architecture/Features, Setup Steps, and Live Demo placeholder. Return clean markdown text only.`
+        : `Give 4 practical, concise GitHub profile tips & a ready-to-use GitHub Profile Bio for @${activeUsername} (tech stack: ${langList}, current AI recruiter notes: ${actionsText || 'needs stronger portfolio presentation'}). Cover: 1) Ready-to-copy 1-line Bio, 2) Which repos to pin & why, 3) Quick commit/profile polish tip. Keep under 160 words.`;
+
+    try {
+      const res = await apiService.chat(prompt, [], 'career');
+      setAiToolOutput(res.reply);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Failed to generate AI suggestions';
+      setAiToolOutput('');
+      setAiToolMode(null);
+      showToast(`Error: ${msg}`);
+    } finally {
+      setAiToolLoading(false);
+    }
+  };
+
+  const handleCopyOutput = async () => {
+    if (!aiToolOutput) return;
+    try {
+      await navigator.clipboard.writeText(aiToolOutput);
+      setCopiedOutput(true);
+      showToast('Copied to clipboard!');
+      window.setTimeout(() => setCopiedOutput(false), 2000);
+    } catch {
+      showToast('Unable to copy automatically — please copy from the box.');
     }
   };
 
@@ -61,15 +112,15 @@ export default function GithubPage() {
     runGithubAnalysis(usernameInput);
   };
 
-  // Derive stats
+  // Derive real stats from backend response (show 0 / placeholder until loaded)
   const gh = analysisData?.github_data;
   const ai = analysisData?.ai_analysis;
-  const profileScore = ai?.profile_score || 84;
-  const repoCount = gh?.public_repos ?? 12;
-  const followerCount = gh?.followers ?? 248;
-  const followingCount = gh?.following ?? 91;
-  const topLanguages = gh?.top_languages || ['TypeScript', 'Python', 'React'];
-  const totalStars = gh?.total_stars ?? 42;
+  const profileScore = ai?.profile_score ?? 0;
+  const repoCount = gh?.public_repos ?? 0;
+  const followerCount = gh?.followers ?? 0;
+  const followingCount = gh?.following ?? 0;
+  const topLanguages = gh?.top_languages ?? [];
+  const totalStars = gh?.total_stars ?? 0;
 
   return (
     <div className="space-y-8 pb-16 w-full font-sans text-[#1E1C10]">
@@ -362,28 +413,137 @@ export default function GithubPage() {
         </div>
       </div>
 
-      {/* ─── Pal-Bot AI Action Banner ─── */}
-      <div className="bg-[#EEE8D4] p-6 rounded-3xl border border-[#CDC7AA]/50 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-full bg-[#FFE600] flex items-center justify-center text-[#1A1A1A] shrink-0 border border-[#CDC7AA]/40 shadow-sm">
-            <Sparkles className="h-6 w-6 text-[#6A5F00]" />
+      {/* ─── AI Recruiter Action Plan & Real GitHub Toolkit ─── */}
+      <div className="bg-[#FAF3DF] p-6 sm:p-7 rounded-3xl border border-[#CDC7AA]/60 shadow-sm space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div className="w-11 h-11 rounded-2xl bg-[#FFE600] flex items-center justify-center text-[#1A1A1A] shrink-0 border border-[#CDC7AA]/40 shadow-xs">
+              <Sparkles className="h-5 w-5 text-[#6A5F00]" />
+            </div>
+            <div>
+              <span className="text-[11px] font-extrabold text-[#6A5F00] uppercase tracking-wider">
+                Gemini AI Action Plan & GitHub Toolkit
+              </span>
+              <h3 className="font-heading text-lg font-black text-[#1E1C10]">
+                Next Steps for @{activeUsername}
+              </h3>
+            </div>
           </div>
-          <div>
-            <span className="text-xs font-extrabold text-[#6A5F00] uppercase tracking-wider">
-              Gemini AI Recruiter Recommendation
-            </span>
-            <p className="text-xs sm:text-sm text-[#1E1C10] font-medium leading-relaxed mt-0.5">
-              {ai?.recommended_actions?.[0] ||
-                `Adding live demo URLs and clear architecture diagrams to @${activeUsername}'s repositories will maximize recruiter interview shortlisting.`}
-            </p>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleGenerateAiToolkit('bio')}
+              disabled={aiToolLoading}
+              className="px-4 py-2 rounded-full bg-white text-[#1E1C10] border border-[#CDC7AA]/60 font-bold text-xs hover:bg-[#EEE8D4] transition-all cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+            >
+              {aiToolLoading && aiToolMode === 'bio' ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Lightbulb className="h-3.5 w-3.5 text-[#6A5F00]" />
+              )}
+              <span>AI Bio & Pinning Tips</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleGenerateAiToolkit('readme')}
+              disabled={aiToolLoading}
+              className="px-4 py-2 rounded-full bg-[#1A1A1A] text-white font-bold text-xs hover:bg-black transition-all cursor-pointer disabled:opacity-50 flex items-center gap-1.5 shadow-xs"
+            >
+              {aiToolLoading && aiToolMode === 'readme' ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Sparkles className="h-3.5 w-3.5 text-[#FFE600]" />
+              )}
+              <span>Generate Real README.md</span>
+            </button>
           </div>
         </div>
-        <button
-          onClick={() => showToast('✨ Generated README architecture template ready to copy!')}
-          className="px-5 py-2.5 rounded-full bg-[#1A1A1A] text-white font-bold text-xs hover:bg-black transition-all active:scale-95 shadow-sm shrink-0 self-end sm:self-center cursor-pointer"
-        >
-          Generate README Template ✨
-        </button>
+
+        {/* All 3 AI Recommended Actions */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {(ai?.recommended_actions && ai.recommended_actions.length > 0
+            ? ai.recommended_actions
+            : [
+                'Pin your top 4 original projects with live demo URLs on your GitHub profile.',
+                'Add clear READMEs with tech stack, setup instructions, and screenshots.',
+                'Keep commit history consistent and showcase your strongest language.',
+              ]
+          ).map((action, idx) => (
+            <div
+              key={idx}
+              className="bg-white p-4 rounded-2xl border border-[#CDC7AA]/50 space-y-1.5"
+            >
+              <span className="inline-block text-[10px] font-black text-[#6A5F00] bg-[#FFE600]/40 px-2 py-0.5 rounded-full">
+                Action 0{idx + 1}
+              </span>
+              <p className="text-xs text-[#1E1C10] font-medium leading-relaxed">{action}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Quick Recruiter Checklist Strip */}
+        <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[#4B4731]">
+          <span className="font-bold text-[#1E1C10]">Recruiter Tips:</span>
+          {[
+            'Pin 4–6 flagship repos',
+            'Include live demo links',
+            'Write clean setup steps in README',
+            'Keep profile bio specific to target role',
+          ].map((tip) => (
+            <span
+              key={tip}
+              className="px-2.5 py-1 rounded-full bg-white/80 border border-[#CDC7AA]/40 font-semibold"
+            >
+              ✓ {tip}
+            </span>
+          ))}
+        </div>
+
+        {/* Live Gemini Generated Output Box */}
+        {(aiToolLoading || aiToolOutput) && (
+          <div className="bg-white rounded-2xl border border-[#CDC7AA]/60 p-4 sm:p-5 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#CDC7AA]/30 pb-2.5">
+              <span className="text-xs font-bold text-[#1E1C10] flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-[#6A5F00]" />
+                {aiToolMode === 'readme'
+                  ? `AI-Generated README.md Template for @${activeUsername}`
+                  : `AI Profile Bio & Pinning Tips for @${activeUsername}`}
+              </span>
+              {aiToolOutput && !aiToolLoading && (
+                <button
+                  type="button"
+                  onClick={handleCopyOutput}
+                  className="px-3 py-1 rounded-full bg-[#FAF3DF] hover:bg-[#EEE8D4] text-[#1E1C10] text-[11px] font-bold flex items-center gap-1 border border-[#CDC7AA]/50 cursor-pointer"
+                >
+                  {copiedOutput ? (
+                    <>
+                      <Check className="h-3 w-3 text-[#006B5B]" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" />
+                      Copy
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+
+            {aiToolLoading ? (
+              <div className="flex items-center gap-2 text-xs text-[#4B4731] py-4">
+                <Loader2 className="h-4 w-4 animate-spin text-[#6A5F00]" />
+                <span>Generating with Gemini AI...</span>
+              </div>
+            ) : (
+              <pre className="text-xs text-[#1E1C10] whitespace-pre-wrap font-mono bg-[#FAF3DF]/50 p-4 rounded-xl border border-[#CDC7AA]/30 overflow-x-auto max-h-80 leading-relaxed">
+                {aiToolOutput}
+              </pre>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
