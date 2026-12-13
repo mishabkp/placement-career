@@ -103,15 +103,30 @@ const QUICK_CONTACTS = [
   },
 ];
 
+const WHATSAPP_NUMBER = '918075790266';
+
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sent, setSent] = useState(false);
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const lines = [
+      'Hello Placement Pal Team,',
+      '',
+      `Name: ${form.name.trim()}`,
+      `Email: ${form.email.trim()}`,
+      ...(form.subject.trim() ? [`Subject: ${form.subject.trim()}`] : []),
+      '',
+      'Message:',
+      form.message.trim(),
+    ];
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    setLastWhatsappUrl(whatsappUrl);
     setSent(true);
     setForm({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setSent(false), 5000);
   };
 
   return (
@@ -378,16 +393,36 @@ export default function ContactPage() {
                   </div>
 
                   {sent ? (
-                    <div className="py-14 flex flex-col items-center justify-center text-center space-y-4">
-                      <div className="w-16 h-16 rounded-3xl bg-[#00F5D4]/30 border-2 border-[#00F5D4] text-[#006B5B] flex items-center justify-center shadow-lg animate-bounce">
+                    <div className="py-10 flex flex-col items-center justify-center text-center space-y-4">
+                      <div className="w-16 h-16 rounded-3xl bg-[#25D366]/20 border-2 border-[#25D366] text-[#006B5B] flex items-center justify-center shadow-lg">
                         <CheckCircle2 className="h-8 w-8" />
                       </div>
                       <h4 className="font-heading text-2xl font-black text-[#1E1C10]">
-                        Message Delivered Successfully! 🎉
+                        Ready in WhatsApp!
                       </h4>
                       <p className="text-sm text-[#4B4731] max-w-md font-medium">
-                        Thank you for contacting Placement Pal. One of our team members (Mishab, Shareef, Fina, or Vimal) will get back to you shortly!
+                        Your message has been prepared for WhatsApp (<strong>+91 8075 790 266</strong>). If WhatsApp did not open automatically, tap the button below.
                       </p>
+                      <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                        {lastWhatsappUrl && (
+                          <a
+                            href={lastWhatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-black text-xs shadow-sm flex items-center gap-1.5"
+                          >
+                            <MessageCircle className="h-4 w-4" />
+                            <span>Open WhatsApp Chat</span>
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setSent(false)}
+                          className="px-5 py-2.5 rounded-full bg-[#FAF3DF] hover:bg-[#EEE8D4] text-[#1E1C10] font-bold text-xs border border-[#CDC7AA]/50 cursor-pointer"
+                        >
+                          Send Another Message
+                        </button>
+                      </div>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-4">
@@ -450,17 +485,17 @@ export default function ContactPage() {
 
                       <button
                         type="submit"
-                        className="w-full py-4 px-6 rounded-2xl bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] font-black text-sm shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 border border-[#CDC7AA]/40"
+                        className="w-full py-4 px-6 rounded-2xl bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] font-black text-sm shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 border border-[#CDC7AA]/40 cursor-pointer"
                       >
-                        <Send className="h-4 w-4 text-[#1A1A1A]" />
-                        <span>Send Message to Team</span>
+                        <MessageCircle className="h-4 w-4 text-[#1A1A1A]" />
+                        <span>Send via WhatsApp</span>
                       </button>
                     </form>
                   )}
                 </div>
 
                 <div className="relative z-10 pt-4 mt-6 border-t border-[#CDC7AA]/30 flex flex-wrap items-center justify-between text-xs text-[#7C775F] font-semibold gap-2">
-                  <span>🔒 End-to-end direct team delivery</span>
+                  <span>🔒 Direct WhatsApp delivery (+91 8075 790 266)</span>
                   <span>Average response time: &lt; 2 hours</span>
                 </div>
               </div>
