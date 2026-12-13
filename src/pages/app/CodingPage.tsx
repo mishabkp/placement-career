@@ -29,6 +29,7 @@ import {
   SkipForward,
   RotateCcw,
   ShieldAlert,
+  Search,
 } from 'lucide-react';
 import { CODE_CHALLENGES, type CodeChallenge, type VisualStep } from '../../data/codeChallenges';
 import {
@@ -82,6 +83,8 @@ export default function CodingPage() {
     }))
   );
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedDifficulty, setSelectedDifficulty] = useState<'All' | 'Easy' | 'Medium' | 'Hard'>('All');
+  const [searchQuery, setSearchQuery] = useState('');
   const [activeChallenge, setActiveChallenge] = useState<CodeChallenge>(() => ({
     ...CODE_CHALLENGES[0],
     solved: initialProgress.solvedIds.includes(CODE_CHALLENGES[0].id),
@@ -135,6 +138,7 @@ export default function CodingPage() {
   const streakDays = 7;
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const leftPanelRef = useRef<HTMLDivElement>(null);
   const toastTimerRef = useRef<number | null>(null);
 
   // Persist solvedIds & userScore
@@ -221,6 +225,24 @@ export default function CodingPage() {
 
   const handleSelectChallenge = (c: CodeChallenge) => {
     setActiveChallenge(c);
+  };
+
+  const handleToggleVisualizerPlay = () => {
+    if (!isVisualizerPlaying && currentVisualStepIndex >= activeChallenge.visualSteps.length - 1) {
+      setCurrentVisualStepIndex(0);
+    }
+    setIsVisualizerPlaying((prev) => !prev);
+  };
+
+  const handleVisualizeStep = () => {
+    setLeftTab('visualizer');
+    if (currentVisualStepIndex >= activeChallenge.visualSteps.length - 1) {
+      setCurrentVisualStepIndex(0);
+    }
+    if (activeChallenge.visualSteps.length > 1) {
+      setIsVisualizerPlaying(true);
+    }
+    leftPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
   const handleCopyCode = () => {
@@ -575,10 +597,26 @@ export default function CodingPage() {
 
   const categories = ['All', ...Array.from(new Set(challenges.map((c) => c.category)))];
 
+  const challengeIndexMap = new Map(challenges.map((c, idx) => [c.id, idx + 1]));
+
   const filteredChallenges = challenges.filter((c) => {
-    if (selectedCategory === 'All') return true;
-    return c.category === selectedCategory;
+    const matchesCategory = selectedCategory === 'All' || c.category === selectedCategory;
+    const matchesDifficulty = selectedDifficulty === 'All' || c.difficulty === selectedDifficulty;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      c.title.toLowerCase().includes(q) ||
+      c.category.toLowerCase().includes(q) ||
+      c.companies.some((comp) => comp.toLowerCase().includes(q));
+    return matchesCategory && matchesDifficulty && matchesSearch;
   });
+
+  const getDifficultyBadgeClass = (diff: CodeChallenge['difficulty']) =>
+    diff === 'Easy'
+      ? 'bg-[#00F5D4]/25 text-[#006B5B]'
+      : diff === 'Medium'
+      ? 'bg-[#FFE600]/35 text-[#6A5F00]'
+      : 'bg-[#FF6B6B]/20 text-[#BA1A1A]';
 
   const lineCount = code.split('\n').length;
   const currentResult = executionReport?.results[selectedTestCaseIndex];
@@ -815,77 +853,139 @@ export default function CodingPage() {
         </div>
       )}
 
-      {/* ─── 2. CATEGORY PILLS BAR ─── */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap active:scale-95 cursor-pointer ${
-              selectedCategory === cat
-                ? 'bg-[#1A1A1A] text-white shadow-sm'
-                : 'bg-[#F4EEDA] hover:bg-[#EEE8D4] text-[#1E1C10] border border-[#CDC7AA]/30'
-            }`}
-          >
-            {cat} {cat === 'All' ? `(${challenges.length})` : `(${challenges.filter((c) => c.category === cat).length})`}
-          </button>
-        ))}
-      </div>
-
-      {/* ─── 3. PROBLEM SELECTOR CAROUSEL STRIP ─── */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {filteredChallenges.map((c) => {
-          const isSelected = activeChallenge.id === c.id;
-          return (
-            <button
-              key={c.id}
-              onClick={() => handleSelectChallenge(c)}
-              className={`p-3.5 rounded-2xl border text-left transition-all relative overflow-hidden flex flex-col justify-between ${
-                isSelected
-                  ? 'bg-[#FFE600]/20 border-[#6A5F00] shadow-md ring-2 ring-[#FFE600]'
-                  : c.solved
-                  ? 'bg-white border-[#006B5B]/30 hover:border-[#006B5B]'
-                  : 'bg-white border-[#CDC7AA]/40 hover:border-[#CDC7AA] hover:bg-[#FAF3DF]/40'
-              }`}
-            >
-              <div className="flex items-center justify-between mb-1.5">
-                <span
-                  className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
-                    c.difficulty === 'Easy'
-                      ? 'bg-[#00F5D4]/25 text-[#006B5B]'
-                      : 'bg-[#FF6B6B]/20 text-[#BA1A1A]'
+      {/* ─── 2. DIFFICULTY TABS, SEARCH & CATEGORY PILLS BAR ─── */}
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          {/* Difficulty Tabs */}
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {(['All', 'Easy', 'Medium', 'Hard'] as const).map((diff) => {
+              const totalForDiff =
+                diff === 'All'
+                  ? challenges.length
+                  : challenges.filter((c) => c.difficulty === diff).length;
+              const solvedForDiff =
+                diff === 'All'
+                  ? challenges.filter((c) => c.solved).length
+                  : challenges.filter((c) => c.difficulty === diff && c.solved).length;
+              const activeColors =
+                diff === 'All'
+                  ? 'bg-[#1A1A1A] text-white border-[#1A1A1A]'
+                  : diff === 'Easy'
+                  ? 'bg-[#006B5B] text-white border-[#006B5B]'
+                  : diff === 'Medium'
+                  ? 'bg-[#FFE600] text-[#1A1A1A] border-[#6A5F00]'
+                  : 'bg-[#BA1A1A] text-white border-[#BA1A1A]';
+              return (
+                <button
+                  key={diff}
+                  onClick={() => setSelectedDifficulty(diff)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition-all cursor-pointer active:scale-95 ${
+                    selectedDifficulty === diff
+                      ? `${activeColors} shadow-sm`
+                      : 'bg-white hover:bg-[#FAF3DF] text-[#1E1C10] border-[#CDC7AA]/50'
                   }`}
                 >
-                  {c.difficulty}
-                </span>
-                {c.solved ? (
-                  <Check className="h-3.5 w-3.5 text-[#006B5B] stroke-[3]" />
-                ) : (
-                  <span className="text-[10px] font-bold text-[#6A5F00]">+{c.xp} XP</span>
-                )}
-              </div>
-              <h4 className="font-heading text-xs font-bold text-[#1E1C10] line-clamp-1">
-                {c.title}
-              </h4>
-              <div className="flex items-center gap-1 mt-2 flex-wrap">
-                {c.companies.slice(0, 2).map((comp) => (
-                  <span
-                    key={comp}
-                    className="text-[8.5px] font-bold bg-[#FAF3DF] text-[#7C775F] px-1.5 py-0.5 rounded-md border border-[#CDC7AA]/30"
-                  >
-                    🏢 {comp}
-                  </span>
-                ))}
-              </div>
+                  {diff} ({solvedForDiff}/{totalForDiff})
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Search Input */}
+          <div className="relative w-full sm:w-72">
+            <Search className="h-3.5 w-3.5 text-[#7C775F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`Search ${challenges.length} problems, topics, companies...`}
+              className="w-full pl-9 pr-3 py-2 rounded-full bg-white border border-[#CDC7AA]/50 text-xs font-semibold text-[#1E1C10] placeholder:text-[#7C775F] focus:outline-none focus:ring-2 focus:ring-[#FFE600]"
+            />
+          </div>
+        </div>
+
+        {/* Category Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full scrollbar-thin">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap active:scale-95 cursor-pointer ${
+                selectedCategory === cat
+                  ? 'bg-[#1A1A1A] text-white shadow-sm'
+                  : 'bg-[#F4EEDA] hover:bg-[#EEE8D4] text-[#1E1C10] border border-[#CDC7AA]/30'
+              }`}
+            >
+              {cat} {cat === 'All' ? `(${challenges.length})` : `(${challenges.filter((c) => c.category === cat).length})`}
             </button>
-          );
-        })}
+          ))}
+        </div>
+      </div>
+
+      {/* ─── 3. PROBLEM SELECTOR SCROLLABLE GRID ─── */}
+      <div className="max-h-[240px] overflow-y-auto pr-1 scrollbar-thin">
+        {filteredChallenges.length === 0 ? (
+          <div className="p-6 rounded-2xl bg-white border border-[#CDC7AA]/40 text-center text-xs font-bold text-[#7C775F]">
+            No problems match your current difficulty, category, or search filter.
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            {filteredChallenges.map((c) => {
+              const isSelected = activeChallenge.id === c.id;
+              const num = challengeIndexMap.get(c.id) ?? 0;
+              return (
+                <button
+                  key={c.id}
+                  onClick={() => handleSelectChallenge(c)}
+                  className={`p-3.5 rounded-2xl border text-left transition-all relative overflow-hidden flex flex-col justify-between cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#FFE600]/20 border-[#6A5F00] shadow-md ring-2 ring-[#FFE600]'
+                      : c.solved
+                      ? 'bg-white border-[#006B5B]/30 hover:border-[#006B5B]'
+                      : 'bg-white border-[#CDC7AA]/40 hover:border-[#CDC7AA] hover:bg-[#FAF3DF]/40'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1.5 gap-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[9px] font-mono font-bold text-[#7C775F]">
+                        #{num}
+                      </span>
+                      <span
+                        className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${getDifficultyBadgeClass(c.difficulty)}`}
+                      >
+                        {c.difficulty}
+                      </span>
+                    </div>
+                    {c.solved ? (
+                      <Check className="h-3.5 w-3.5 text-[#006B5B] stroke-[3]" />
+                    ) : (
+                      <span className="text-[10px] font-bold text-[#6A5F00]">+{c.xp} XP</span>
+                    )}
+                  </div>
+                  <h4 className="font-heading text-xs font-bold text-[#1E1C10] line-clamp-1">
+                    {c.title}
+                  </h4>
+                  <div className="flex items-center gap-1 mt-2 flex-wrap">
+                    {c.companies.slice(0, 2).map((comp) => (
+                      <span
+                        key={comp}
+                        className="text-[8.5px] font-bold bg-[#FAF3DF] text-[#7C775F] px-1.5 py-0.5 rounded-md border border-[#CDC7AA]/30"
+                      >
+                        🏢 {comp}
+                      </span>
+                    ))}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* ─── 4. MAIN DUAL-PANE WORKSPACE ─── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN: PROBLEM DESCRIPTION, VISUALIZER, & AI TABS (5 Cols) */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
+        <div ref={leftPanelRef} className="lg:col-span-5 flex flex-col gap-4">
           <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#CDC7AA]/40 flex flex-col h-[780px] overflow-hidden">
             {/* Problem Title & Category Header */}
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#CDC7AA]/30">
@@ -895,11 +995,7 @@ export default function CodingPage() {
                     {activeChallenge.category}
                   </span>
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                      activeChallenge.difficulty === 'Easy'
-                        ? 'bg-[#00F5D4]/25 text-[#006B5B]'
-                        : 'bg-[#FF6B6B]/20 text-[#BA1A1A]'
-                    }`}
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${getDifficultyBadgeClass(activeChallenge.difficulty)}`}
                   >
                     {activeChallenge.difficulty}
                   </span>
@@ -1060,8 +1156,9 @@ export default function CodingPage() {
                         </button>
 
                         <button
-                          onClick={() => setIsVisualizerPlaying(!isVisualizerPlaying)}
-                          className="px-3 py-1 bg-[#00F5D4] text-[#00201A] rounded-lg font-bold text-xs flex items-center gap-1 shadow-sm hover:bg-[#00D9BC] transition-all cursor-pointer"
+                          onClick={handleToggleVisualizerPlay}
+                          disabled={activeChallenge.visualSteps.length <= 1}
+                          className="px-3 py-1 bg-[#00F5D4] text-[#00201A] rounded-lg font-bold text-xs flex items-center gap-1 shadow-sm hover:bg-[#00D9BC] transition-all cursor-pointer disabled:opacity-40"
                         >
                           {isVisualizerPlaying ? (
                             <>
@@ -1090,6 +1187,30 @@ export default function CodingPage() {
                         </button>
                       </div>
                     </div>
+
+                    {/* Interactive Step Progress Dots */}
+                    {activeChallenge.visualSteps.length > 1 && (
+                      <div className="flex items-center gap-1.5">
+                        {activeChallenge.visualSteps.map((s, idx) => (
+                          <button
+                            key={s.stepNumber}
+                            type="button"
+                            onClick={() => {
+                              setIsVisualizerPlaying(false);
+                              setCurrentVisualStepIndex(idx);
+                            }}
+                            title={`Jump to Step ${idx + 1}`}
+                            className={`h-1.5 flex-1 rounded-full transition-all cursor-pointer ${
+                              idx === currentVisualStepIndex
+                                ? 'bg-[#FFE600]'
+                                : idx < currentVisualStepIndex
+                                ? 'bg-[#00F5D4]/70'
+                                : 'bg-gray-700 hover:bg-gray-600'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
 
                     {/* Step Description Banner */}
                     {activeVisualStep && (
@@ -1152,6 +1273,21 @@ export default function CodingPage() {
                                 </span>
                               ))}
                           </div>
+                        </div>
+                      )}
+
+                    {/* Pointers Inspection */}
+                    {activeVisualStep?.pointers &&
+                      Object.keys(activeVisualStep.pointers).length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {Object.entries(activeVisualStep.pointers).map(([ptr, pos]) => (
+                            <span
+                              key={ptr}
+                              className="px-2.5 py-1 rounded-lg bg-[#FFE600]/15 border border-[#FFE600]/40 text-[10px] font-mono font-bold text-[#FFE600]"
+                            >
+                              {ptr} → {String(pos)}
+                            </span>
+                          ))}
                         </div>
                       )}
 
@@ -1626,7 +1762,7 @@ export default function CodingPage() {
               {/* ─── 6. ACTION CONTROLS FOOTER ─── */}
               <div className="px-4 py-3 bg-[#181818] border-t border-gray-800 flex items-center justify-between gap-3">
                 <button
-                  onClick={() => setLeftTab('visualizer')}
+                  onClick={handleVisualizeStep}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-800 text-[#00F5D4] font-bold text-xs hover:bg-gray-700 transition-all cursor-pointer"
                 >
                   <Activity className="h-3.5 w-3.5 text-[#00F5D4]" />

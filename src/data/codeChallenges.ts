@@ -1,3 +1,7 @@
+import { EASY_EXTRA_CHALLENGES } from './challengesEasy';
+import { MEDIUM_EXTRA_CHALLENGES } from './challengesMedium';
+import { HARD_EXTRA_CHALLENGES } from './challengesHard';
+
 export interface TestCase {
   id: number;
   input: string;
@@ -57,7 +61,7 @@ export interface CodeChallenge {
   };
 }
 
-export const CODE_CHALLENGES: CodeChallenge[] = [
+export const ORIGINAL_CHALLENGES: CodeChallenge[] = [
   // 1. Two Sum
   {
     id: 'two-sum',
@@ -92,8 +96,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 3, input: 'nums = [3, 3], target = 6', expectedOutput: '[0, 1]', rawInput: [[3, 3], 6], rawExpected: [0, 1] },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Init Map {}. Inspect index 0 (val: 2). Complement = 7.', arrayState: [2, 7, 11, 15], activeIndices: [0], variables: { target: 9, complement: 7 } },
-      { stepNumber: 2, description: 'Match! Index 1 has 7. Map contains 2 -> [0, 1].', arrayState: [2, 7, 11, 15], activeIndices: [0, 1], variables: { result: '[0, 1]' } },
+      { stepNumber: 1, description: 'Init Map {}. Inspect index 0 (val: 2). Need complement 9 - 2 = 7.', arrayState: [2, 7, 11, 15], activeIndices: [0], pointers: { i: 0 }, stackOrMapState: [], variables: { target: 9, complement: 7 } },
+      { stepNumber: 2, description: '7 not in Map -> store { 2: 0 } and advance to index 1 (val: 7).', arrayState: [2, 7, 11, 15], activeIndices: [1], secondaryIndices: [0], pointers: { i: 1 }, stackOrMapState: [{ key: '2', value: 'idx 0' }], variables: { complement: 2 } },
+      { stepNumber: 3, description: 'Match! Complement 2 exists in Map at index 0 -> return [0, 1].', arrayState: [2, 7, 11, 15], activeIndices: [0, 1], pointers: { i: 1 }, stackOrMapState: [{ key: '2', value: 'idx 0' }], variables: { result: '[0, 1]' } },
     ],
     aiHints: ['Use a hash map for O(1) complement lookups.'],
     complexity: { time: 'O(N)', space: 'O(N)', approach: 'One-pass Hash Map complement matching.' },
@@ -133,8 +138,10 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 3, input: 's = "([{}])"', expectedOutput: 'true', rawInput: ['([{}])'], rawExpected: true },
     ],
     visualSteps: [
-      { stepNumber: 1, description: "Push opening brackets into LIFO Stack.", arrayState: ['(', '{', '}', ')'], stackOrMapState: ['(', '{'] },
-      { stepNumber: 2, description: "Closing bracket '}' pops '{'. Stack empty = true.", arrayState: ['(', '{', '}', ')'], stackOrMapState: [] },
+      { stepNumber: 1, description: "Push opening '(' at index 0 onto LIFO Stack.", arrayState: ['(', '{', '}', ')'], activeIndices: [0], pointers: { i: 0 }, stackOrMapState: ['('] },
+      { stepNumber: 2, description: "Push opening '{' at index 1 onto Stack.", arrayState: ['(', '{', '}', ')'], activeIndices: [1], pointers: { i: 1 }, stackOrMapState: ['(', '{'] },
+      { stepNumber: 3, description: "Closing '}' matches & pops '{' from top of Stack.", arrayState: ['(', '{', '}', ')'], activeIndices: [2], secondaryIndices: [1], pointers: { i: 2 }, stackOrMapState: ['('] },
+      { stepNumber: 4, description: "Closing ')' pops '('. Stack is empty -> Valid (true)!", arrayState: ['(', '{', '}', ')'], activeIndices: [3], secondaryIndices: [0], pointers: { i: 3 }, stackOrMapState: [], variables: { isValid: true } },
     ],
     aiHints: ['Use a LIFO Stack.'],
     complexity: { time: 'O(N)', space: 'O(N)', approach: 'Stack bracket pairing.' },
@@ -172,8 +179,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 2, input: 's = ["H","a","n","n","a","h"]', expectedOutput: '["h","a","n","n","a","H"]', rawInput: [['H', 'a', 'n', 'n', 'a', 'h']], rawExpected: ['h', 'a', 'n', 'n', 'a', 'H'] },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Swap leftmost and rightmost characters.', arrayState: ['h', 'e', 'l', 'l', 'o'], activeIndices: [0, 4] },
-      { stepNumber: 2, description: 'Converge inward: Swap index 1 and 3.', arrayState: ['o', 'e', 'l', 'l', 'h'], activeIndices: [1, 3] },
+      { stepNumber: 1, description: 'Init two pointers l=0 ("h") and r=4 ("o"). Swap ends.', arrayState: ['h', 'e', 'l', 'l', 'o'], activeIndices: [0, 4], pointers: { l: 0, r: 4 } },
+      { stepNumber: 2, description: 'Advance inward: l=1 ("e"), r=3 ("l"). Swap them.', arrayState: ['o', 'e', 'l', 'l', 'h'], activeIndices: [1, 3], pointers: { l: 1, r: 3 } },
+      { stepNumber: 3, description: 'l == r == 2 ("l"): stop! Array reversed in O(1) space.', arrayState: ['o', 'l', 'l', 'e', 'h'], activeIndices: [2], pointers: { l: 2, r: 2 }, variables: { result: '["o","l","l","e","h"]' } },
     ],
     aiHints: ['Use two pointers converging from both ends.'],
     complexity: { time: 'O(N)', space: 'O(1)', approach: 'Two-pointer swap.' },
@@ -213,7 +221,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 3, input: 'x = 10', expectedOutput: 'false', rawInput: [10], rawExpected: false },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Extract rightmost digits using % 10 and construct reversed integer.', variables: { x: 121, rev: 121, match: 'true' } },
+      { stepNumber: 1, description: 'Inspect x = 121. Extract last digit (121 % 10 = 1) -> rev = 1, x = 12.', arrayState: [1, 2, 1], activeIndices: [2], variables: { x: 12, rev: 1 } },
+      { stepNumber: 2, description: 'Extract next digit (12 % 10 = 2) -> rev = 12, x = 1.', arrayState: [1, 2, 1], activeIndices: [1, 2], variables: { x: 1, rev: 12 } },
+      { stepNumber: 3, description: 'Extract final digit -> rev = 121 == orig (121) -> Palindrome (true)!', arrayState: [1, 2, 1], activeIndices: [0, 1, 2], variables: { orig: 121, rev: 121, match: true } },
     ],
     aiHints: ['Negative numbers cannot be palindromes.'],
     complexity: { time: 'O(log10(N))', space: 'O(1)', approach: 'Mathematical digit reversal.' },
@@ -251,7 +261,10 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 2, input: 'nums = [5, 4, -1, 7, 8]', expectedOutput: '23', rawInput: [[5, 4, -1, 7, 8]], rawExpected: 23 },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Kadane algorithm greedily drops negative prefixes.', arrayState: [4, -1, 2, 1], activeIndices: [0, 1, 2, 3], variables: { maxSum: 6 } },
+      { stepNumber: 1, description: 'Start at index 0: curr = -2, maxSum = -2.', arrayState: [-2, 1, -3, 4, -1, 2, 1, -5, 4], activeIndices: [0], pointers: { i: 0 }, variables: { curr: -2, maxSum: -2 } },
+      { stepNumber: 2, description: 'At index 3 (val 4): curr + 4 < 4, so Kadane resets subarray start at 4!', arrayState: [-2, 1, -3, 4, -1, 2, 1, -5, 4], activeIndices: [3], pointers: { start: 3, i: 3 }, variables: { curr: 4, maxSum: 4 } },
+      { stepNumber: 3, description: 'Extend [4, -1, 2, 1] through index 6 -> curr = 6, maxSum = 6.', arrayState: [-2, 1, -3, 4, -1, 2, 1, -5, 4], activeIndices: [3, 4, 5, 6], pointers: { start: 3, i: 6 }, variables: { curr: 6, maxSum: 6 } },
+      { stepNumber: 4, description: 'Scan ends; optimal contiguous subarray [4,-1,2,1] sums to 6!', arrayState: [-2, 1, -3, 4, -1, 2, 1, -5, 4], activeIndices: [3, 4, 5, 6], variables: { maxSum: 6 } },
     ],
     aiHints: ['curr = Math.max(nums[i], curr + nums[i]).'],
     complexity: { time: 'O(N)', space: 'O(1)', approach: "Kadane's DP algorithm." },
@@ -289,7 +302,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 2, input: 'n = 3', expectedOutput: '["1","2","Fizz"]', rawInput: [3], rawExpected: ["1","2","Fizz"] },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Loop 1 to n. Modulo 15 triggers FizzBuzz.', variables: { current: 15, tag: 'FizzBuzz' } },
+      { stepNumber: 1, description: 'i=1, 2: neither divisible by 3 or 5 -> emit "1", "2".', arrayState: ['1', '2', '?', '?', '?'], activeIndices: [0, 1], pointers: { i: 2 } },
+      { stepNumber: 2, description: 'i=3 (% 3 == 0) -> "Fizz"; i=4 -> "4".', arrayState: ['1', '2', 'Fizz', '4', '?'], activeIndices: [2, 3], pointers: { i: 4 } },
+      { stepNumber: 3, description: 'i=5 (% 5 == 0) -> "Buzz". (And multiples of 15 emit "FizzBuzz").', arrayState: ['1', '2', 'Fizz', '4', 'Buzz'], activeIndices: [4], pointers: { i: 5 }, variables: { done: true } },
     ],
     aiHints: ['Check % 15 before % 3 and % 5.'],
     complexity: { time: 'O(N)', space: 'O(N)', approach: 'Sequential Modulo Testing.' },
@@ -328,7 +343,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 2, input: 'nums = [1, 2, 3, 4]', expectedOutput: 'false', rawInput: [[1, 2, 3, 4]], rawExpected: false },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Store elements in a Set. Return true upon seeing existing value.', arrayState: [1, 2, 3, 1], activeIndices: [0, 3] },
+      { stepNumber: 1, description: 'Inspect index 0 (1): not in Set -> add 1.', arrayState: [1, 2, 3, 1], activeIndices: [0], pointers: { i: 0 }, stackOrMapState: [1] },
+      { stepNumber: 2, description: 'Inspect indices 1 & 2 (values 2, 3): add both to Set.', arrayState: [1, 2, 3, 1], activeIndices: [1, 2], pointers: { i: 2 }, stackOrMapState: [1, 2, 3] },
+      { stepNumber: 3, description: 'Index 3 has 1 which is ALREADY in Set -> return true!', arrayState: [1, 2, 3, 1], activeIndices: [3], secondaryIndices: [0], pointers: { i: 3 }, stackOrMapState: [1, 2, 3], variables: { duplicate: true } },
     ],
     aiHints: ['Use a Set to achieve O(N) lookup.'],
     complexity: { time: 'O(N)', space: 'O(N)', approach: 'HashSet lookups.' },
@@ -367,7 +384,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 2, input: 'nums = [4, 1, 2, 1, 2]', expectedOutput: '4', rawInput: [[4, 1, 2, 1, 2]], rawExpected: 4 },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Bitwise XOR cancels duplicates (A ^ A = 0). Remaining value is the single number.', variables: { finalXOR: 4 } },
+      { stepNumber: 1, description: 'Init xor = 0. XOR nums[0] = 4 -> xor = 4.', arrayState: [4, 1, 2, 1, 2], activeIndices: [0], pointers: { i: 0 }, variables: { xor: 4 } },
+      { stepNumber: 2, description: 'XOR 1, 2, then 1 again -> 1 ^ 1 cancels to 0 (xor = 4 ^ 2 = 6).', arrayState: [4, 1, 2, 1, 2], activeIndices: [1, 2, 3], pointers: { i: 3 }, variables: { xor: 6 } },
+      { stepNumber: 3, description: 'XOR final 2 -> 2 ^ 2 cancels to 0, leaving single number 4!', arrayState: [4, 1, 2, 1, 2], activeIndices: [0], secondaryIndices: [2, 4], pointers: { i: 4 }, variables: { finalXOR: 4 } },
     ],
     aiHints: ['XOR of any number with itself is 0.'],
     complexity: { time: 'O(N)', space: 'O(1)', approach: 'Bitwise XOR Accumulator.' },
@@ -406,7 +425,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 2, input: 'prices = [7, 6, 4, 3, 1]', expectedOutput: '0', rawInput: [[7, 6, 4, 3, 1]], rawExpected: 0 },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Track minimum price so far (1) and max profit difference (6 - 1 = 5).', arrayState: [7, 1, 5, 3, 6, 4], activeIndices: [1, 4], variables: { minPrice: 1, maxProfit: 5 } },
+      { stepNumber: 1, description: 'Day 0 (price 7): minPrice = 7. Day 1 (price 1 < 7): new minPrice = 1.', arrayState: [7, 1, 5, 3, 6, 4], activeIndices: [1], pointers: { minDay: 1, i: 1 }, variables: { minPrice: 1, maxProfit: 0 } },
+      { stepNumber: 2, description: 'Day 2 (price 5): profit = 5 - 1 = 4 -> maxProfit = 4.', arrayState: [7, 1, 5, 3, 6, 4], activeIndices: [2], secondaryIndices: [1], pointers: { minDay: 1, i: 2 }, variables: { minPrice: 1, maxProfit: 4 } },
+      { stepNumber: 3, description: 'Day 4 (price 6): profit = 6 - 1 = 5 -> maxProfit = 5!', arrayState: [7, 1, 5, 3, 6, 4], activeIndices: [1, 4], pointers: { buy: 1, sell: 4 }, variables: { minPrice: 1, maxProfit: 5 } },
     ],
     aiHints: ['Track minimum buying price as you iterate.'],
     complexity: { time: 'O(N)', space: 'O(1)', approach: 'One-pass Greedy minimum tracker.' },
@@ -445,7 +466,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 2, input: 's = "rat", t = "car"', expectedOutput: 'false', rawInput: ['rat', 'car'], rawExpected: false },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Frequency map tallies counts of characters from both strings.', variables: { match: 'true' } },
+      { stepNumber: 1, description: 'Compare lengths ("anagram" vs "nagaram"): both length 7.', arrayState: ['a', 'n', 'a', 'g', 'r', 'a', 'm'], activeIndices: [0, 1, 2, 3, 4, 5, 6], variables: { lenS: 7, lenT: 7 } },
+      { stepNumber: 2, description: 'Increment counts for s -> {a:3, n:1, g:1, r:1, m:1}.', arrayState: ['a', 'n', 'a', 'g', 'r', 'a', 'm'], stackOrMapState: [{ key: 'a', value: '3' }, { key: 'n', value: '1' }, { key: 'g', value: '1' }, { key: 'r', value: '1' }, { key: 'm', value: '1' }] },
+      { stepNumber: 3, description: 'Decrement counts while scanning t = "nagaram": all reach 0 -> Valid Anagram (true)!', arrayState: ['n', 'a', 'g', 'a', 'r', 'a', 'm'], activeIndices: [0, 1, 2, 3, 4, 5, 6], stackOrMapState: [{ key: 'a', value: '0' }, { key: 'n', value: '0' }, { key: 'g', value: '0' }, { key: 'r', value: '0' }, { key: 'm', value: '0' }], variables: { match: true } },
     ],
     aiHints: ['Count character frequencies using an array or map.'],
     complexity: { time: 'O(N)', space: 'O(1) (26 alphabet chars)', approach: 'Character Frequency Array.' },
@@ -485,7 +508,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 3, input: 'n = 5', expectedOutput: '8', rawInput: [5], rawExpected: 8 },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Ways(N) = Ways(N-1) + Ways(N-2). Exactly follows Fibonacci recurrence.', variables: { n: 5, ways: 8 } },
+      { stepNumber: 1, description: 'Base cases: 1 way to reach step 1, 2 ways to reach step 2.', arrayState: [1, 2, 0, 0, 0], activeIndices: [0, 1], variables: { prev2: 1, prev1: 2 } },
+      { stepNumber: 2, description: 'Step 3 = ways(2) + ways(1) = 2 + 1 = 3; Step 4 = 3 + 2 = 5.', arrayState: [1, 2, 3, 5, 0], activeIndices: [2, 3], variables: { prev2: 3, prev1: 5 } },
+      { stepNumber: 3, description: 'Step 5 = ways(4) + ways(3) = 5 + 3 = 8 distinct ways!', arrayState: [1, 2, 3, 5, 8], activeIndices: [4], secondaryIndices: [2, 3], variables: { n: 5, ways: 8 } },
     ],
     aiHints: ['Ways(n) is the sum of ways to step from (n-1) and (n-2).'],
     complexity: { time: 'O(N)', space: 'O(1)', approach: 'Bottom-up DP with constant space.' },
@@ -523,7 +548,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 2, input: 'nums = [0]', expectedOutput: '[0]', rawInput: [[0]], rawExpected: [0] },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Shift non-zero items forward using insert index pointer.', arrayState: [1, 3, 12, 0, 0] },
+      { stepNumber: 1, description: 'Start with insertPos = 0. Index 0 is 0 -> skip.', arrayState: [0, 1, 0, 3, 12], secondaryIndices: [0], pointers: { insertPos: 0, i: 0 } },
+      { stepNumber: 2, description: 'Index 1 is 1 (!=0) -> swap with insertPos=0 -> [1, 0, 0, 3, 12], insertPos=1.', arrayState: [1, 0, 0, 3, 12], activeIndices: [0], pointers: { insertPos: 1, i: 1 } },
+      { stepNumber: 3, description: 'Swap 3 into idx 1 and 12 into idx 2 -> [1, 3, 12, 0, 0]!', arrayState: [1, 3, 12, 0, 0], activeIndices: [0, 1, 2], pointers: { insertPos: 3, i: 4 } },
     ],
     aiHints: ['Use a pointer to track the next index for non-zero elements.'],
     complexity: { time: 'O(N)', space: 'O(1)', approach: 'Two-pointer partition swap.' },
@@ -563,7 +590,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 3, input: 'nums = [9,6,4,2,3,5,7,0,1]', expectedOutput: '8', rawInput: [[9,6,4,2,3,5,7,0,1]], rawExpected: 8 },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Sum of 0..n is n*(n+1)/2. ExpectedSum - ActualSum = Missing value.', variables: { missing: 2 } },
+      { stepNumber: 1, description: 'n = 3. Compute expected sum of 0..3 = 3 * 4 / 2 = 6.', arrayState: [3, 0, 1], variables: { n: 3, expectedSum: 6 } },
+      { stepNumber: 2, description: 'Compute actual array sum: 3 + 0 + 1 = 4.', arrayState: [3, 0, 1], activeIndices: [0, 1, 2], variables: { expectedSum: 6, actualSum: 4 } },
+      { stepNumber: 3, description: 'Missing number = expectedSum - actualSum = 6 - 4 = 2!', arrayState: [3, 0, 1], variables: { missing: 2 } },
     ],
     aiHints: ['Use Gauss formula: n * (n + 1) / 2.'],
     complexity: { time: 'O(N)', space: 'O(1)', approach: "Gauss arithmetic summation difference." },
@@ -602,7 +631,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 2, input: 'nums = [-1, 0, 3, 5, 9, 12], target = 2', expectedOutput: '-1', rawInput: [[-1, 0, 3, 5, 9, 12], 2], rawExpected: -1 },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Halve the search space repeatedly using middle index pivot.', arrayState: [-1, 0, 3, 5, 9, 12], activeIndices: [4], variables: { target: 9, foundAt: 4 } },
+      { stepNumber: 1, description: 'Search target=9 in [-1,0,3,5,9,12]. Check mid=2 (val 3 < 9) -> move l = 3.', arrayState: [-1, 0, 3, 5, 9, 12], activeIndices: [2], pointers: { l: 0, mid: 2, r: 5 }, variables: { target: 9 } },
+      { stepNumber: 2, description: 'Next range [3..5]: check mid=4 (val 9 == 9) -> Match!', arrayState: [-1, 0, 3, 5, 9, 12], activeIndices: [4], pointers: { l: 3, mid: 4, r: 5 }, variables: { target: 9, foundAt: 4 } },
+      { stepNumber: 3, description: 'Return index 4 in O(log N) steps.', arrayState: [-1, 0, 3, 5, 9, 12], activeIndices: [4], variables: { result: 4 } },
     ],
     aiHints: ['mid = Math.floor((l + r) / 2).'],
     complexity: { time: 'O(log N)', space: 'O(1)', approach: 'Divide and conquer binary search.' },
@@ -639,7 +670,9 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 1, input: 'nums1 = [1, 2, 3, 0, 0, 0], m = 3, nums2 = [2, 5, 6], n = 3', expectedOutput: '[1, 2, 2, 3, 5, 6]', rawInput: [[1, 2, 3, 0, 0, 0], 3, [2, 5, 6], 3], rawExpected: [1, 2, 2, 3, 5, 6] },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Merge backwards from the end of nums1 to prevent overwriting existing elements.', arrayState: [1, 2, 2, 3, 5, 6] },
+      { stepNumber: 1, description: 'Set p1=2 (val 3), p2=2 (val 6), write p=5. 6 > 3 -> write 6 at idx 5.', arrayState: [1, 2, 3, 0, 0, 6], activeIndices: [5], pointers: { p1: 2, p2: 1, p: 4 } },
+      { stepNumber: 2, description: 'Compare 3 vs 5 -> write 5 at idx 4; then 3 > 2 -> write 3 at idx 3.', arrayState: [1, 2, 3, 3, 5, 6], activeIndices: [3, 4], pointers: { p1: 1, p2: 0, p: 2 } },
+      { stepNumber: 3, description: 'Write remaining 2 from nums2 at idx 2 -> [1, 2, 2, 3, 5, 6]!', arrayState: [1, 2, 2, 3, 5, 6], activeIndices: [0, 1, 2, 3, 4, 5] },
     ],
     aiHints: ['Fill from the back (largest elements first).'],
     complexity: { time: 'O(M + N)', space: 'O(1)', approach: 'Three-pointer backward placement.' },
@@ -679,9 +712,18 @@ export const CODE_CHALLENGES: CodeChallenge[] = [
       { id: 3, input: 's = "pwwkew"', expectedOutput: '3', rawInput: ['pwwkew'], rawExpected: 3 },
     ],
     visualSteps: [
-      { stepNumber: 1, description: 'Sliding window expands on right and contracts on left upon duplicate collision.', variables: { maxLen: 3 } },
+      { stepNumber: 1, description: 'Expand window right on "abc": all distinct -> window "abc" (len 3).', arrayState: ['a', 'b', 'c', 'a', 'b', 'c', 'b', 'b'], activeIndices: [0, 1, 2], pointers: { l: 0, r: 2 }, stackOrMapState: ['a', 'b', 'c'], variables: { maxLen: 3 } },
+      { stepNumber: 2, description: 'Index 3 has duplicate "a" -> evict left "a" (l=1), add right "a" -> "bca" (len 3).', arrayState: ['a', 'b', 'c', 'a', 'b', 'c', 'b', 'b'], activeIndices: [1, 2, 3], secondaryIndices: [0], pointers: { l: 1, r: 3 }, stackOrMapState: ['b', 'c', 'a'], variables: { maxLen: 3 } },
+      { stepNumber: 3, description: 'Continue sliding; duplicates shrink window, longest unique substring length = 3!', arrayState: ['a', 'b', 'c', 'a', 'b', 'c', 'b', 'b'], activeIndices: [0, 1, 2], variables: { maxLen: 3 } },
     ],
     aiHints: ['Use a Set to maintain distinct window elements.'],
     complexity: { time: 'O(N)', space: 'O(min(N, M))', approach: 'Sliding window with dynamic set eviction.' },
   },
+];
+
+export const CODE_CHALLENGES: CodeChallenge[] = [
+  ...ORIGINAL_CHALLENGES,
+  ...EASY_EXTRA_CHALLENGES,
+  ...MEDIUM_EXTRA_CHALLENGES,
+  ...HARD_EXTRA_CHALLENGES,
 ];
