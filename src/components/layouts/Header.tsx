@@ -27,9 +27,10 @@ export function Header({ onMenuClick }: HeaderProps) {
   const currentBranchObj = BRANCH_OPTIONS.find((b) => b.id === studentBranch) || BRANCH_OPTIONS[0];
 
   const handleLogout = () => {
+    const wasFaculty = isFaculty;
     logout();
     setShowProfileMenu(false);
-    navigate('/login');
+    navigate(wasFaculty ? '/tpo-login' : '/login');
   };
 
   return (

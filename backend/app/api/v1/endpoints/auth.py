@@ -31,7 +31,13 @@ def _user_to_public(user: User) -> UserPublic:
 # ── POST /auth/register ────────────────────────────────────────────────────────
 @router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 def register(body: UserRegister, db: Session = Depends(get_db)):
-    """Register a new student or faculty account."""
+    """Register a new student account. Public self-registration is restricted to students."""
+    if body.role != "student":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Faculty / TPO accounts cannot be self-registered. Please contact your institution administrator.",
+        )
+
     # Check duplicate email
     existing = db.query(User).filter(User.email == body.email).first()
     if existing:
@@ -42,7 +48,7 @@ def register(body: UserRegister, db: Session = Depends(get_db)):
         email=body.email,
         hashed_password=hash_password(body.password),
         name=body.name,
-        role=body.role,
+        role="student",
         college=body.college,
         branch=body.branch,
         department=f"B.Tech {body.branch} '26",

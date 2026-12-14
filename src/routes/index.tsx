@@ -9,6 +9,7 @@ import AboutPage from '../pages/public/AboutPage';
 import FeaturesPage from '../pages/public/FeaturesPage';
 import ContactPage from '../pages/public/ContactPage';
 import LoginPage from '../pages/public/LoginPage';
+import FacultyLoginPage from '../pages/public/FacultyLoginPage';
 import RegisterPage from '../pages/public/RegisterPage';
 import AssessmentPortalPage from '../pages/public/AssessmentPortalPage';
 
@@ -64,6 +65,8 @@ export default function AppRouter() {
       {/* Public Auth routes wrapped by centered AuthLayout */}
       <Route element={<AuthLayout />}>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/tpo-login" element={<FacultyLoginPage />} />
+        <Route path="/admin-login" element={<Navigate to="/tpo-login" replace />} />
         <Route path="/register" element={<RegisterPage />} />
       </Route>
 

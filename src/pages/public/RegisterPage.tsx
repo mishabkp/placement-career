@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
-import { Eye, EyeOff, GraduationCap, Users, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, GraduationCap, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -10,7 +10,6 @@ const BRANCHES = ['CSE', 'ECE', 'EEE', 'MECH', 'CIVIL'];
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [role, setRole] = useState<'student' | 'faculty'>('student');
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -38,8 +37,8 @@ export default function RegisterPage() {
     }
 
     try {
-      const registeredUser = await register(name, email, password, role, college, branch);
-      navigate(registeredUser.role === 'faculty' ? '/faculty-portal' : '/dashboard');
+      await register(name, email, password, 'student', college, branch);
+      navigate('/dashboard');
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Registration failed.';
       setLocalError(msg);
@@ -54,22 +53,10 @@ export default function RegisterPage() {
         {/* Header */}
         <div className="text-center space-y-1.5">
           <div className="mx-auto w-14 h-14 bg-amber-500 border border-amber-400 rounded-2xl flex items-center justify-center mb-4 shadow-glow-sm">
-            {role === 'faculty' ? <Users className="h-7 w-7 text-black" /> : <GraduationCap className="h-7 w-7 text-black" />}
+            <GraduationCap className="h-7 w-7 text-black" />
           </div>
-          <h2 className="text-3xl font-extrabold text-white">Create account 🚀</h2>
+          <h2 className="text-3xl font-extrabold text-white">Create student account 🚀</h2>
           <p className="text-sm font-medium text-gray-400">Start your AI-powered career journey today</p>
-        </div>
-
-        {/* Role Selector */}
-        <div className="grid grid-cols-2 p-1 rounded-2xl bg-[#161B25] border border-gray-800 text-xs font-bold">
-          <button type="button" onClick={() => setRole('student')}
-            className={`py-2 rounded-xl transition-all flex items-center justify-center gap-1.5 ${role === 'student' ? 'bg-amber-400 text-black shadow-sm' : 'text-gray-400 hover:text-white'}`}>
-            <GraduationCap className="w-4 h-4" /><span>Student</span>
-          </button>
-          <button type="button" onClick={() => setRole('faculty')}
-            className={`py-2 rounded-xl transition-all flex items-center justify-center gap-1.5 ${role === 'faculty' ? 'bg-amber-400 text-black shadow-sm' : 'text-gray-400 hover:text-white'}`}>
-            <Users className="w-4 h-4" /><span>Faculty / TPO</span>
-          </button>
         </div>
 
         {/* Error */}
@@ -85,20 +72,18 @@ export default function RegisterPage() {
           <Input label="Email Address" type="email" placeholder="arjun@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
           <Input label="College Name" type="text" placeholder="MGM College of Engineering" value={college} onChange={(e) => setCollege(e.target.value)} />
 
-          {/* Branch selector — students only */}
-          {role === 'student' && (
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-300">Branch</label>
-              <div className="flex flex-wrap gap-2">
-                {BRANCHES.map((b) => (
-                  <button key={b} type="button" onClick={() => setBranch(b)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${branch === b ? 'bg-amber-400 text-black border-amber-400' : 'border-gray-700 text-gray-400 hover:border-amber-500 hover:text-white'}`}>
-                    {b}
-                  </button>
-                ))}
-              </div>
+          {/* Branch selector */}
+          <div className="space-y-1">
+            <label className="text-xs font-semibold text-gray-300">Branch</label>
+            <div className="flex flex-wrap gap-2">
+              {BRANCHES.map((b) => (
+                <button key={b} type="button" onClick={() => setBranch(b)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${branch === b ? 'bg-amber-400 text-black border-amber-400' : 'border-gray-700 text-gray-400 hover:border-amber-500 hover:text-white'}`}>
+                  {b}
+                </button>
+              ))}
             </div>
-          )}
+          </div>
 
           <Input
             label="Password" type={showPassword ? 'text' : 'password'} placeholder="Min. 6 characters"
