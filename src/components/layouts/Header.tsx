@@ -1,4 +1,4 @@
-import { Menu, Bell, Search, LogOut, ArrowRightLeft, GraduationCap, ChevronDown } from 'lucide-react';
+import { Menu, Bell, Search, LogOut, GraduationCap, ChevronDown } from 'lucide-react';
 import { mockNotifications } from '../../data/mockData';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
@@ -20,22 +20,11 @@ export function Header({ onMenuClick }: HeaderProps) {
   const [showNotif, setShowNotif] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showBranchMenu, setShowBranchMenu] = useState(false);
-  const { user, isFaculty, switchRole, logout, studentBranch, setStudentBranch } = useAuth();
+  const { user, isFaculty, logout, studentBranch, setStudentBranch } = useAuth();
   const navigate = useNavigate();
   const unreadCount = mockNotifications.length;
 
   const currentBranchObj = BRANCH_OPTIONS.find((b) => b.id === studentBranch) || BRANCH_OPTIONS[0];
-
-  const handleToggleRole = () => {
-    const nextRole = isFaculty ? 'student' : 'faculty';
-    switchRole(nextRole);
-    setShowProfileMenu(false);
-    if (nextRole === 'faculty') {
-      navigate('/faculty-portal');
-    } else {
-      navigate('/dashboard');
-    }
-  };
 
   const handleLogout = () => {
     logout();
@@ -197,14 +186,6 @@ export function Header({ onMenuClick }: HeaderProps) {
                 </div>
 
                 <div className="py-1 space-y-0.5">
-                  <button
-                    onClick={handleToggleRole}
-                    className="w-full px-3 py-2 text-left rounded-xl hover:bg-[#FAF3DF] text-[#1E1C10] font-medium flex items-center gap-2 transition-colors"
-                  >
-                    <ArrowRightLeft className="h-3.5 w-3.5 text-[#726600]" />
-                    <span>Switch to {isFaculty ? 'Student Mode' : 'Faculty / TPO Mode'}</span>
-                  </button>
-
                   <button
                     onClick={handleLogout}
                     className="w-full px-3 py-2 text-left rounded-xl hover:bg-red-50 text-red-600 font-medium flex items-center gap-2 transition-colors"

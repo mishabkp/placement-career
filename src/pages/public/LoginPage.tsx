@@ -26,9 +26,9 @@ export default function LoginPage() {
     }
 
     try {
-      await login(email, password);
+      const loggedUser = await login(email, password);
       // Navigate based on the role returned from backend
-      navigate('/dashboard');
+      navigate(loggedUser.role === 'faculty' ? '/faculty-portal' : '/dashboard');
     } catch (err: unknown) {
       // authError is already set by AuthContext
       const msg = err instanceof Error ? err.message : 'Login failed. Please try again.';

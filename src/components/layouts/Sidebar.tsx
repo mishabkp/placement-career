@@ -97,7 +97,6 @@ const facultyNavGroups: NavGroup[] = [
       { label: 'Company Prep Kits', path: '/company-prep', icon: <Building2 className="h-[18px] w-[18px]" /> },
       { label: 'Coding Practice Bank', path: '/coding', icon: <Code2 className="h-[18px] w-[18px]" /> },
       { label: 'Recruiter Job Board', path: '/jobs', icon: <Briefcase className="h-[18px] w-[18px]" /> },
-      { label: 'Student Dashboard (View)', path: '/dashboard', icon: <LayoutDashboard className="h-[18px] w-[18px]" /> },
     ],
   },
   {
@@ -177,7 +176,7 @@ function NavItemLink({
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
-  const { user, isFaculty, studentBranch, loginedAsAdmin, switchRole } = useAuth();
+  const { user, isFaculty, studentBranch } = useAuth();
 
   const currentNavGroups = isFaculty ? facultyNavGroups : getStudentNavGroups(studentBranch);
 
@@ -296,7 +295,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                 </button>
               </div>
 
-              {/* Role Switcher — only shown if user logged in as Faculty/Admin */}
+              {/* Role indicator */}
               <div className="pt-1.5 border-t border-[#CDC7AA]/40 flex items-center justify-between text-[10px] font-bold">
                 <span className={cn(
                   'px-2 py-0.5 rounded-full',
@@ -304,17 +303,6 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                 )}>
                   {isFaculty ? 'TPO Mode' : 'Student Mode'}
                 </span>
-
-                {loginedAsAdmin && (
-                  <button
-                    type="button"
-                    onClick={() => switchRole(isFaculty ? 'student' : 'faculty')}
-                    className="text-[#726600] hover:underline font-extrabold"
-                    title="Switch between Student and TPO view"
-                  >
-                    Switch to {isFaculty ? 'Student' : 'TPO'} →
-                  </button>
-                )}
               </div>
             </div>
           ) : (

@@ -26,10 +26,9 @@ interface AuthContextType {
   studentBranch: string;
   setStudentBranch: (branch: string) => void;
   loginedAsAdmin: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string, role: UserRole, college: string, branch: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<AuthUser>;
+  register: (name: string, email: string, password: string, role: UserRole, college: string, branch: string) => Promise<AuthUser>;
   logout: () => void;
-  switchRole: (role: UserRole) => void;
   isFaculty: boolean;
   isStudent: boolean;
   isLoading: boolean;
@@ -119,7 +118,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   // ── Login ────────────────────────────────────────────────────────────────
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string): Promise<AuthUser> => {
     setAuthError(null);
     setIsLoading(true);
     try {
@@ -128,6 +127,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const u = toAuthUser(data.user);
       setUser(u);
       setLoginedAsAdmin(u.role === 'faculty');
+      return u;
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : 'Login failed';
       setAuthError(msg);
@@ -141,7 +141,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const register = async (
     name: string, email: string, password: string,
     role: UserRole, college: string, branch: string
-  ) => {
+  ): Promise<AuthUser> => {
     setAuthError(null);
     setIsLoading(true);
     try {
@@ -150,6 +150,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const u = toAuthUser(data.user);
       setUser(u);
       setLoginedAsAdmin(u.role === 'faculty');
+      return u;
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : 'Registration failed';
       setAuthError(msg);
@@ -167,11 +168,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.removeItem('pp_branch');
   };
 
-  const switchRole = (newRole: UserRole) => {
-    if (newRole === 'faculty' && !loginedAsAdmin) return;
-    setUser((prev) => ({ ...prev, role: newRole }));
-  };
-
   const clearAuthError = () => setAuthError(null);
 
   const role: UserRole = user.role;
@@ -187,7 +183,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         login,
         register,
         logout,
-        switchRole,
         isFaculty: role === 'faculty',
         isStudent: role === 'student',
         isLoading,

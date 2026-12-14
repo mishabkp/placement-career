@@ -31,9 +31,20 @@ import SettingsPage from '../pages/app/SettingsPage';
 
 // Guard: only users who logged in as Faculty/Admin can access
 function AdminRoute({ children }: { children: React.ReactNode }) {
-  const { loginedAsAdmin } = useAuth();
+  const { loginedAsAdmin, isLoading } = useAuth();
+  if (isLoading) return null;
   if (!loginedAsAdmin) {
     return <Navigate to="/dashboard" replace />;
+  }
+  return <>{children}</>;
+}
+
+// Guard: redirect Faculty/TPO away from Student Dashboard to their own portal
+function StudentDashboardRoute({ children }: { children: React.ReactNode }) {
+  const { isFaculty, isLoading } = useAuth();
+  if (isLoading) return null;
+  if (isFaculty) {
+    return <Navigate to="/faculty-portal" replace />;
   }
   return <>{children}</>;
 }
@@ -58,7 +69,14 @@ export default function AppRouter() {
 
       {/* Authenticated routes wrapped by Sidebar + Header AppLayout */}
       <Route element={<AppLayout />}>
-        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route
+          path="/dashboard"
+          element={
+            <StudentDashboardRoute>
+              <DashboardPage />
+            </StudentDashboardRoute>
+          }
+        />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/resume" element={<ResumePage />} />
         <Route path="/career-roadmap" element={<CareerRoadmapPage />} />

@@ -38,8 +38,8 @@ export default function RegisterPage() {
     }
 
     try {
-      await register(name, email, password, role, college, branch);
-      navigate('/dashboard');
+      const registeredUser = await register(name, email, password, role, college, branch);
+      navigate(registeredUser.role === 'faculty' ? '/faculty-portal' : '/dashboard');
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Registration failed.';
       setLocalError(msg);
