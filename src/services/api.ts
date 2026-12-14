@@ -10,6 +10,20 @@ const authHeaders = () => ({
   ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}),
 });
 
+async function fetchAuthWithRetry(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch {
+    // Render free-tier backend may be cold-starting; retry once after 2s
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      return await fetch(url, init);
+    } catch {
+      throw new Error('Server is waking up or unreachable. Please wait a few seconds and try again.');
+    }
+  }
+}
+
 // ── Auth Interfaces ───────────────────────────────────────────────────────────
 export interface AuthUser {
   id: number;
@@ -178,7 +192,7 @@ export const apiService = {
 
   /** Register new user */
   async register(name: string, email: string, password: string, role: 'student' | 'faculty' = 'student', college = '', branch = 'CSE'): Promise<AuthResponse> {
-    const res = await fetch(`${API_BASE_URL}/auth/register`, {
+    const res = await fetchAuthWithRetry(`${API_BASE_URL}/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, password, role, college, branch }),
@@ -192,7 +206,7 @@ export const apiService = {
 
   /** Login user */
   async login(email: string, password: string, role?: 'student' | 'faculty'): Promise<AuthResponse> {
-    const res = await fetch(`${API_BASE_URL}/auth/login`, {
+    const res = await fetchAuthWithRetry(`${API_BASE_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password, ...(role ? { role } : {}) }),

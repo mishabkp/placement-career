@@ -116,20 +116,12 @@ export default function LoginPage() {
           </div>
         </form>
 
-        <div className="text-center space-y-2 pt-2 border-t border-gray-800">
-          <p className="text-sm font-medium text-gray-400">
-            Don't have an account?{' '}
-            <Link to="/register" className="font-bold text-amber-400 hover:underline">
-              Create one free →
-            </Link>
-          </p>
-          <p className="text-xs text-gray-500">
-            Faculty / Placement Officer?{' '}
-            <Link to="/tpo-login" className="font-semibold text-gray-300 hover:text-amber-400 hover:underline">
-              Go to TPO Login →
-            </Link>
-          </p>
-        </div>
+        <p className="text-center text-sm font-medium text-gray-400 pt-2 border-t border-gray-800">
+          Don't have an account?{' '}
+          <Link to="/register" className="font-bold text-amber-400 hover:underline">
+            Create one free →
+          </Link>
+        </p>
       </div>
     </div>
   );
