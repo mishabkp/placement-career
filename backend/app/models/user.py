@@ -25,6 +25,10 @@ class User(Base):
     linkedin_url = Column(String, default="")
     skills       = Column(Text, default="")                   # comma-separated: "Python,React,SQL"
 
+    # Login tracking
+    last_login_at = Column(DateTime(timezone=True), nullable=True)
+    login_count   = Column(Integer, default=0, nullable=False)
+
     # Timestamps
     created_at   = Column(DateTime(timezone=True), server_default=func.now())
     updated_at   = Column(DateTime(timezone=True), onupdate=func.now())

@@ -26,7 +26,7 @@ export default function LoginPage() {
     }
 
     try {
-      const loggedUser = await login(email, password);
+      const loggedUser = await login(email, password, activeRole);
       // Navigate based on the role returned from backend
       navigate(loggedUser.role === 'faculty' ? '/faculty-portal' : '/dashboard');
     } catch (err: unknown) {

@@ -191,11 +191,11 @@ export const apiService = {
   },
 
   /** Login user */
-  async login(email: string, password: string): Promise<AuthResponse> {
+  async login(email: string, password: string, role?: 'student' | 'faculty'): Promise<AuthResponse> {
     const res = await fetch(`${API_BASE_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, ...(role ? { role } : {}) }),
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
@@ -396,4 +396,103 @@ JSON schema:
     const errBody = await res.json().catch(() => ({}));
     throw new Error(errBody.detail || `LinkedIn analysis failed: ${res.statusText}`);
   },
+
+  // ── Student Activity Tracking ────────────────────────────────────────────────
+  async trackActivity(payload: {
+    activity_type: 'coding' | 'resume' | 'skill_gap' | 'interview' | 'learning' | 'github' | 'linkedin';
+    summary: string;
+    coding_solved_count?: number;
+    coding_score?: number;
+    ats_score?: number;
+    skill_match?: number;
+    github_score?: number;
+    linkedin_score?: number;
+  }): Promise<void> {
+    if (!getToken()) return;
+    try {
+      await fetch(`${API_BASE_URL}/activity/track`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify(payload),
+      });
+    } catch {
+      // Non-blocking: never break student UX if tracking fails
+    }
+  },
+
+  // ── Admin / Faculty Dashboard ────────────────────────────────────────────────
+  async getAdminDashboard(): Promise<AdminDashboardResponse> {
+    const res = await fetch(`${API_BASE_URL}/admin/dashboard`, {
+      headers: authHeaders(),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || 'Failed to load admin dashboard');
+    }
+    return res.json();
+  },
+
+  async getStudentActivity(studentId: number): Promise<StudentActivityLogResponse> {
+    const res = await fetch(`${API_BASE_URL}/admin/students/${studentId}/activity`, {
+      headers: authHeaders(),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || 'Failed to load student activity');
+    }
+    return res.json();
+  },
 };
+
+export interface AdminStudentRecord {
+  id: number;
+  name: string;
+  email: string;
+  college: string;
+  branch: string;
+  target_role: string;
+  skills: string[];
+  login_count: number;
+  last_login_at: string | null;
+  last_active_at: string | null;
+  created_at: string | null;
+  coding_solved_count: number;
+  coding_score: number;
+  resume_analyzed: boolean;
+  latest_ats_score: number | null;
+  skill_gap_analyzed: boolean;
+  latest_skill_match: number | null;
+  interview_sessions: number;
+  learning_sessions: number;
+  github_analyzed: boolean;
+  github_score: number | null;
+  linkedin_analyzed: boolean;
+  linkedin_score: number | null;
+}
+
+export interface AdminDashboardResponse {
+  summary: {
+    total_registered_students: number;
+    logged_in_students: number;
+    active_last_7_days: number;
+    total_coding_solved: number;
+    total_resumes_analyzed: number;
+    total_skill_gaps_analyzed: number;
+    total_interviews_done: number;
+  };
+  students: AdminStudentRecord[];
+}
+
+export interface StudentActivityLogItem {
+  id: number;
+  activity_type: string;
+  summary: string;
+  created_at: string | null;
+}
+
+export interface StudentActivityLogResponse {
+  student_id: number;
+  name: string;
+  email: string;
+  logs: StudentActivityLogItem[];
+}

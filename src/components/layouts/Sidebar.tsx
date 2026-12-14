@@ -86,17 +86,9 @@ function getStudentNavGroups(branch: string): NavGroup[] {
 // Navigation structure for Faculty / TPO
 const facultyNavGroups: NavGroup[] = [
   {
-    group: 'TPO CONTROL CENTER',
+    group: 'ADMIN',
     items: [
-      { label: 'Faculty / TPO Portal', path: '/faculty-portal', icon: <GraduationCap className="h-[18px] w-[18px]" />, badge: 'TPO' },
-    ],
-  },
-  {
-    group: 'ACADEMIC BENCHMARKS',
-    items: [
-      { label: 'Company Prep Kits', path: '/company-prep', icon: <Building2 className="h-[18px] w-[18px]" /> },
-      { label: 'Coding Practice Bank', path: '/coding', icon: <Code2 className="h-[18px] w-[18px]" /> },
-      { label: 'Recruiter Job Board', path: '/jobs', icon: <Briefcase className="h-[18px] w-[18px]" /> },
+      { label: 'Admin Dashboard', path: '/faculty-portal', icon: <GraduationCap className="h-[18px] w-[18px]" /> },
     ],
   },
   {

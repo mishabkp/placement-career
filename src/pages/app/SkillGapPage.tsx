@@ -606,6 +606,11 @@ function GapResults({
       const currentSkills = strong.map((s) => s.skill.name);
       const data = await apiService.analyzeSkillGap(currentSkills, track.label, 'fresher');
       setAiRoadmap(data);
+      apiService.trackActivity({
+        activity_type: 'skill_gap',
+        summary: `Skill Gap analysis for ${track.label} (Match: ${overallMatch}%)`,
+        skill_match: overallMatch,
+      });
     } catch (err) {
       console.warn('AI Roadmap request failed:', err);
     } finally {

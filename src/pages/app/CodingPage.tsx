@@ -571,8 +571,16 @@ export default function CodingPage() {
 
       const alreadySolved = solvedIds.includes(activeChallenge.id);
       if (!alreadySolved) {
+        const nextSolvedCount = solvedIds.length + 1;
+        const nextScore = userScore + activeChallenge.xp;
         setSolvedIds((prev) => [...prev, activeChallenge.id]);
-        setUserScore((prev) => prev + activeChallenge.xp);
+        setUserScore(nextScore);
+        apiService.trackActivity({
+          activity_type: 'coding',
+          summary: `Solved "${activeChallenge.title}" (${activeChallenge.difficulty})`,
+          coding_solved_count: nextSolvedCount,
+          coding_score: nextScore,
+        });
       }
 
       setChallenges((prev) =>

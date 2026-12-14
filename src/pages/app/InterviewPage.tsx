@@ -377,6 +377,11 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
 
       const finalScore = typeof parsed.score === 'number' ? parsed.score : 8.0;
 
+      apiService.trackActivity({
+        activity_type: 'interview',
+        summary: `Practiced AI Mock Interview (${isBehavioral ? 'Behavioral' : 'Technical'}, Score: ${finalScore}/10)`,
+      });
+
       setFeedback({
         score: finalScore,
         strengths: Array.isArray(parsed.strengths) && parsed.strengths.length > 0

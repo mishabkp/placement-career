@@ -131,6 +131,11 @@ export default function LinkedinPage() {
       setEditableHeadline(data.headline_options?.[0]?.text || '');
       setCheckedTasks({});
       setActiveTab('audit');
+      apiService.trackActivity({
+        activity_type: 'linkedin',
+        summary: `Analyzed LinkedIn profile for ${targetRole.trim() || 'Software Engineer'} (Score: ${data.readiness_score}/100)`,
+        linkedin_score: data.readiness_score,
+      });
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Unable to analyze LinkedIn profile right now.';
       setErrorMsg(msg);

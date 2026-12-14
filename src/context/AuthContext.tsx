@@ -26,7 +26,7 @@ interface AuthContextType {
   studentBranch: string;
   setStudentBranch: (branch: string) => void;
   loginedAsAdmin: boolean;
-  login: (email: string, password: string) => Promise<AuthUser>;
+  login: (email: string, password: string, expectedRole?: UserRole) => Promise<AuthUser>;
   register: (name: string, email: string, password: string, role: UserRole, college: string, branch: string) => Promise<AuthUser>;
   logout: () => void;
   isFaculty: boolean;
@@ -118,13 +118,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   // ── Login ────────────────────────────────────────────────────────────────
-  const login = async (email: string, password: string): Promise<AuthUser> => {
+  const login = async (email: string, password: string, expectedRole?: UserRole): Promise<AuthUser> => {
     setAuthError(null);
     setIsLoading(true);
     try {
-      const data = await apiService.login(email, password);
-      setToken(data.access_token);
+      const data = await apiService.login(email, password, expectedRole);
       const u = toAuthUser(data.user);
+      if (expectedRole && u.role !== expectedRole) {
+        const expectedLabel = u.role === 'faculty' ? 'Faculty / TPO' : 'Student';
+        const selectedLabel = expectedRole === 'faculty' ? 'Faculty / TPO' : 'Student';
+        throw new Error(
+          `This email is registered as a ${expectedLabel} account and cannot log in through the ${selectedLabel} portal.`
+        );
+      }
+      setToken(data.access_token);
       setUser(u);
       setLoginedAsAdmin(u.role === 'faculty');
       return u;

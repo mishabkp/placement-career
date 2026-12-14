@@ -1,8 +1,10 @@
+from datetime import datetime, timezone
 from fastapi import APIRouter, HTTPException, Depends, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import hash_password, verify_password, create_access_token, get_current_user_id
 from app.models.user import User
+from app.models.activity import StudentActivityLog, StudentProgress
 from app.schemas.user import UserRegister, UserLogin, TokenResponse, UserPublic, UserProfileUpdate
 
 router = APIRouter()
@@ -35,6 +37,7 @@ def register(body: UserRegister, db: Session = Depends(get_db)):
     if existing:
         raise HTTPException(status_code=409, detail="Email already registered.")
 
+    now = datetime.now(timezone.utc)
     user = User(
         email=body.email,
         hashed_password=hash_password(body.password),
@@ -43,10 +46,21 @@ def register(body: UserRegister, db: Session = Depends(get_db)):
         college=body.college,
         branch=body.branch,
         department=f"B.Tech {body.branch} '26",
+        last_login_at=now,
+        login_count=1,
     )
     db.add(user)
     db.commit()
     db.refresh(user)
+
+    if user.role == "student":
+        db.add(StudentProgress(user_id=user.id, last_active_at=now))
+        db.add(StudentActivityLog(
+            user_id=user.id,
+            activity_type="login",
+            summary="Registered and logged in",
+        ))
+        db.commit()
 
     token = create_access_token(data={"sub": str(user.id)})
     return TokenResponse(access_token=token, user=_user_to_public(user))
@@ -59,6 +73,31 @@ def login(body: UserLogin, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == body.email).first()
     if not user or not verify_password(body.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Invalid email or password.")
+
+    if body.role and user.role != body.role:
+        expected_label = "Faculty / TPO" if user.role == "faculty" else "Student"
+        selected_label = "Faculty / TPO" if body.role == "faculty" else "Student"
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=f"This email is registered as a {expected_label} account and cannot log in through the {selected_label} portal.",
+        )
+
+    now = datetime.now(timezone.utc)
+    user.last_login_at = now
+    user.login_count = (user.login_count or 0) + 1
+    if user.role == "student":
+        progress = db.query(StudentProgress).filter(StudentProgress.user_id == user.id).first()
+        if not progress:
+            db.add(StudentProgress(user_id=user.id, last_active_at=now))
+        else:
+            progress.last_active_at = now
+        db.add(StudentActivityLog(
+            user_id=user.id,
+            activity_type="login",
+            summary=f"Logged in (session #{user.login_count})",
+        ))
+    db.commit()
+    db.refresh(user)
 
     token = create_access_token(data={"sub": str(user.id)})
     return TokenResponse(access_token=token, user=_user_to_public(user))

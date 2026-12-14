@@ -55,6 +55,11 @@ export default function GithubPage() {
       const data = await apiService.analyzeGithub(userToQuery.trim());
       setAnalysisData(data);
       setActiveUsername(data.username || userToQuery.trim());
+      apiService.trackActivity({
+        activity_type: 'github',
+        summary: `Analyzed GitHub @${data.username || userToQuery.trim()} (Score: ${data.ai_analysis?.profile_score ?? 0}/100)`,
+        github_score: data.ai_analysis?.profile_score,
+      });
       showToast(`GitHub profile @${data.username || userToQuery} analyzed by Gemini AI!`);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Failed to fetch GitHub profile';

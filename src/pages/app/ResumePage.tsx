@@ -358,6 +358,11 @@ export default function ResumePage() {
       setResults(analysisData);
       setUserAddedKeywords([]);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(analysisData));
+      apiService.trackActivity({
+        activity_type: 'resume',
+        summary: `Analyzed resume for ${selectedRole.label} (ATS Score: ${finalScore}/100)`,
+        ats_score: finalScore,
+      });
     } catch (err) {
       console.warn('Backend ATS Analysis unavailable, falling back to local analysis:', err);
 
@@ -393,6 +398,11 @@ export default function ResumePage() {
       setResults(analysisData);
       setUserAddedKeywords([]);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(analysisData));
+      apiService.trackActivity({
+        activity_type: 'resume',
+        summary: `Analyzed resume for ${selectedRole.label} (ATS Score: ${totalScore}/100)`,
+        ats_score: totalScore,
+      });
     } finally {
       clearTimeout(stepTimer1);
       clearTimeout(stepTimer2);

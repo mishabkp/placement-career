@@ -140,6 +140,10 @@ export default function LearningPage() {
     setIsLoading(true);
     try {
       const res = await apiService.chat(trimmed, history, 'learning', branchKey);
+      apiService.trackActivity({
+        activity_type: 'learning',
+        summary: `Learning Assistant session: "${trimmed.slice(0, 80)}"`,
+      });
       setMessages((prev) => [
         ...prev,
         { sender: 'ai', text: res.reply, time: nowTime() },
