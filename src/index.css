@@ -675,3 +675,10 @@
   background: rgba(200, 149, 46, 0.35);
   color: #1A1712;
 }
+
+@media (pointer: fine) {
+  html.has-smooth-cursor,
+  html.has-smooth-cursor * {
+    cursor: none !important;
+  }
+}
