@@ -22,8 +22,8 @@ export function Badge({ children, variant = 'default', size = 'sm', className }:
     // Informational & neutrals
     info: 'bg-[#00FEFF]/20 text-[#006A6A] font-bold border border-[#00FEFF]/40',
     purple: 'bg-[#9B5DE5]/20 text-[#9B5DE5] font-bold border border-[#9B5DE5]/30',
-    charcoal: 'bg-[#F4EEDA] text-[#1E1C10] border border-[#CDC7AA] font-bold',
-    sand: 'bg-[#FAF3DF] text-[#1E1C10] border border-[#CDC7AA] font-bold',
+    charcoal: 'bg-[#F4EEDA] dark:bg-[#181C28] text-[#1E1C10] dark:text-[#F5F0E1] border border-[#CDC7AA] dark:border-white/15 font-bold',
+    sand: 'bg-[#FAF3DF] dark:bg-[#12151E] text-[#1E1C10] dark:text-[#F5F0E1] border border-[#CDC7AA] dark:border-white/15 font-bold',
     dark: 'bg-[#1A1A1A] text-white font-bold',
 
     // Status

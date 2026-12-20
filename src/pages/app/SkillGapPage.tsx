@@ -344,11 +344,11 @@ function StepIndicator({ step }: { step: 1 | 2 | 3 }) {
             <div className="flex flex-col items-center gap-1">
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-all
-                  ${done ? 'bg-[#6A5F00] text-white' : active ? 'bg-[#FFE600] text-[#6A5F00] ring-2 ring-[#FFE600]/60' : 'bg-[#F4EEDA] text-[#7C775F]'}`}
+                  ${done ? 'bg-[#6A5F00] text-white' : active ? 'bg-[#FFE600] text-[#6A5F00] ring-2 ring-[#FFE600]/60' : 'bg-[#F4EEDA] dark:bg-[#181C28] text-[#7C775F] dark:text-[#8F8875]'}`}
               >
                 {done ? <CheckCircle2 className="h-4 w-4" /> : s.n}
               </div>
-              <span className={`text-[10px] font-bold whitespace-nowrap ${active ? 'text-[#6A5F00]' : 'text-[#7C775F]'}`}>
+              <span className={`text-[10px] font-bold whitespace-nowrap ${active ? 'text-[#6A5F00] dark:text-[#FFE600]' : 'text-[#7C775F] dark:text-[#8F8875]'}`}>
                 {s.label}
               </span>
             </div>
@@ -393,10 +393,10 @@ function TrackSelector({
   return (
     <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
       <div className="text-center">
-        <h2 className="text-2xl font-black text-[#1E1C10] font-heading mb-1">
+        <h2 className="text-2xl font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading mb-1">
           Select Your Target Specialization Track
         </h2>
-        <p className="text-xs sm:text-sm text-[#7C775F]">
+        <p className="text-xs sm:text-sm text-[#7C775F] dark:text-[#8F8875]">
           Curated core & software placement tracks across all engineering branches.
         </p>
       </div>
@@ -410,7 +410,7 @@ function TrackSelector({
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
               selectedBranchFilter === tab.id
                 ? 'bg-[#FFE600] text-[#1E1C10] shadow-sm font-black'
-                : 'bg-white border border-[#CDC7AA]/40 text-[#7C775F] hover:bg-[#FAF3DF] hover:text-[#1E1C10]'
+                : 'bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 text-[#7C775F] dark:text-[#8F8875] hover:bg-[#FAF3DF] dark:hover:bg-[#181C28] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1]'
             }`}
           >
             <span>{tab.icon}</span>
@@ -435,11 +435,11 @@ function TrackSelector({
               {track.icon}
             </div>
             <div className="flex-1 min-w-0">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C775F] block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C775F] dark:text-[#8F8875] block">
                 {track.branchLabel}
               </span>
-              <p className="font-black text-[#1E1C10] text-sm truncate">{track.label}</p>
-              <p className="text-[11px] text-[#7C775F] mt-0.5">{track.skills.length} core competencies</p>
+              <p className="font-black text-[#1E1C10] dark:text-[#F5F0E1] text-sm truncate">{track.label}</p>
+              <p className="text-[11px] text-[#7C775F] dark:text-[#8F8875] mt-0.5">{track.skills.length} core competencies</p>
             </div>
             <ChevronRight className="h-4 w-4 text-[#CDC7AA] group-hover:text-[#6A5F00] group-hover:translate-x-1 transition-all" />
           </button>
@@ -489,15 +489,15 @@ function SkillRater({
               {track.icon}
             </div>
             <div>
-              <span className="text-[10px] font-bold text-[#7C775F] uppercase block">{track.branchLabel}</span>
-              <h2 className="text-xl font-black text-[#1E1C10] font-heading">{track.label}</h2>
+              <span className="text-[10px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase block">{track.branchLabel}</span>
+              <h2 className="text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading">{track.label}</h2>
             </div>
           </div>
-          <p className="text-sm text-[#7C775F]">Rate your confidence in each topic from None to Expert.</p>
+          <p className="text-sm text-[#7C775F] dark:text-[#8F8875]">Rate your confidence in each topic from None to Expert.</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-[#7C775F]">{rated}/{totalSkills} rated</span>
-          <div className="w-24 h-2 bg-[#F4EEDA] rounded-full overflow-hidden">
+          <span className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875]">{rated}/{totalSkills} rated</span>
+          <div className="w-24 h-2 bg-[#F4EEDA] dark:bg-[#181C28] rounded-full overflow-hidden">
             <div
               className="h-full bg-[#FFE600] rounded-full transition-all duration-500"
               style={{ width: `${(rated / totalSkills) * 100}%` }}
@@ -513,11 +513,11 @@ function SkillRater({
           return (
             <div
               key={skill.id}
-              className="bg-white border border-[#CDC7AA]/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3"
+              className="bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3"
             >
               <div className="flex-1">
-                <p className="text-sm font-bold text-[#1E1C10]">{skill.name}</p>
-                <p className="text-[11px] text-[#7C775F]">{skill.category}</p>
+                <p className="text-sm font-bold text-[#1E1C10] dark:text-[#F5F0E1]">{skill.name}</p>
+                <p className="text-[11px] text-[#7C775F] dark:text-[#8F8875]">{skill.category}</p>
               </div>
               <div className="flex items-center gap-1.5 flex-wrap">
                 {LEVELS.map((level, idx) => (
@@ -527,7 +527,7 @@ function SkillRater({
                     className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer
                       ${currentLevel === idx
                         ? `${LEVEL_COLORS[idx]} border-transparent scale-105 shadow-sm`
-                        : 'bg-[#FAF3DF] text-[#7C775F] border-[#CDC7AA]/40 hover:border-[#FFE600] hover:bg-white'
+                        : 'bg-[#FAF3DF] dark:bg-[#12151E] text-[#7C775F] dark:text-[#8F8875] border-[#CDC7AA]/40 dark:border-white/10 hover:border-[#FFE600] hover:bg-white dark:hover:bg-[#1E2332] dark:hover:bg-[#1E2332]'
                       }`}
                   >
                     {level}
@@ -543,7 +543,7 @@ function SkillRater({
       <div className="flex items-center justify-between pt-2">
         <button
           onClick={onBack}
-          className="text-sm font-bold text-[#7C775F] hover:text-[#1E1C10] flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="text-sm font-bold text-[#7C775F] dark:text-[#8F8875] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1] flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           ← Change Track
         </button>
@@ -553,7 +553,7 @@ function SkillRater({
           className={`px-6 py-2.5 rounded-full text-sm font-black transition-all
             ${allRated
               ? 'bg-[#FFE600] text-[#6A5F00] hover:scale-105 shadow-md cursor-pointer'
-              : 'bg-[#F4EEDA] text-[#CDC7AA] cursor-not-allowed'}`}
+              : 'bg-[#F4EEDA] dark:bg-[#181C28] text-[#CDC7AA] cursor-not-allowed'}`}
         >
           {allRated ? 'Analyze My Placement Readiness →' : `Rate ${totalSkills - rated} more topic${totalSkills - rated !== 1 ? 's' : ''}`}
         </button>
@@ -644,7 +644,7 @@ function GapResults({
       {/* Top summary row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Overall Match */}
-        <div className="bg-white border border-[#CDC7AA]/40 rounded-2xl p-5 flex flex-col items-center text-center">
+        <div className="bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 rounded-2xl p-5 flex flex-col items-center text-center">
           <div className="relative w-20 h-20 mb-3">
             <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
               <circle cx="40" cy="40" r="34" fill="none" stroke="#F4EEDA" strokeWidth="8" />
@@ -658,12 +658,12 @@ function GapResults({
                 className="transition-all duration-1000"
               />
             </svg>
-            <span className="absolute inset-0 flex items-center justify-center text-lg font-black text-[#1E1C10]">
+            <span className="absolute inset-0 flex items-center justify-center text-lg font-black text-[#1E1C10] dark:text-[#F5F0E1]">
               {overallMatch}%
             </span>
           </div>
-          <p className="text-xs font-bold text-[#7C775F]">Core Placement Readiness</p>
-          <p className="text-[11px] text-[#7C775F] mt-0.5">{track.label} Benchmark</p>
+          <p className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875]">Core Placement Readiness</p>
+          <p className="text-[11px] text-[#7C775F] dark:text-[#8F8875] mt-0.5">{track.label} Benchmark</p>
         </div>
 
         {/* Counts */}
@@ -687,10 +687,10 @@ function GapResults({
       </div>
 
       {/* Skill bars */}
-      <div className="bg-white border border-[#CDC7AA]/40 rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+      <div className="bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-black text-[#1E1C10]">Competency Breakdown vs Cutoff</h3>
-          <span className="text-xs font-bold text-[#7C775F]">{track.branchLabel}</span>
+          <h3 className="text-base font-black text-[#1E1C10] dark:text-[#F5F0E1]">Competency Breakdown vs Cutoff</h3>
+          <span className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875]">{track.branchLabel}</span>
         </div>
 
         <div className="flex flex-col gap-4">
@@ -701,7 +701,7 @@ function GapResults({
               return (
                 <div key={skill.id} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#1E1C10] flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] flex items-center gap-1.5">
                       {skill.name}
                     </span>
                     <div className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${meta.badgeClass}`}>
@@ -710,7 +710,7 @@ function GapResults({
                     </div>
                   </div>
                   {/* Double bar: benchmark behind, user on top */}
-                  <div className="relative w-full h-3.5 bg-[#F4EEDA] rounded-full overflow-hidden">
+                  <div className="relative w-full h-3.5 bg-[#F4EEDA] dark:bg-[#181C28] rounded-full overflow-hidden">
                     <div
                       className="absolute top-0 h-full bg-[#CDC7AA]/60 rounded-full"
                       style={{ width: `${benchmarkPct}%` }}
@@ -720,7 +720,7 @@ function GapResults({
                       style={{ width: `${userPct}%` }}
                     />
                   </div>
-                  <div className="flex justify-between text-[10px] font-mono text-[#7C775F]">
+                  <div className="flex justify-between text-[10px] font-mono text-[#7C775F] dark:text-[#8F8875]">
                     <span>Current: {userPct}%</span>
                     <span>Industry Benchmark: {benchmarkPct}%</span>
                   </div>
@@ -728,7 +728,7 @@ function GapResults({
               );
             })}
         </div>
-        <div className="flex items-center gap-4 text-[10px] font-bold text-[#7C775F] pt-1 border-t border-[#F4EEDA]">
+        <div className="flex items-center gap-4 text-[10px] font-bold text-[#7C775F] dark:text-[#8F8875] pt-1 border-t border-[#F4EEDA]">
           <span className="flex items-center gap-1.5"><span className="w-3 h-2 rounded bg-[#CDC7AA]/60 inline-block" /> Recruiter Expectation</span>
           <span className="flex items-center gap-1.5"><span className="w-3 h-2 rounded bg-[#16A34A] inline-block" /> Your Self Rating</span>
         </div>
@@ -736,10 +736,10 @@ function GapResults({
 
       {/* Priority recommendations */}
       {gapSkills.length > 0 && (
-        <div className="bg-white border border-[#CDC7AA]/40 rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+        <div className="bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <Target className="h-5 w-5 text-[#6A5F00]" />
-            <h3 className="text-base font-black text-[#1E1C10]">Target Action Plan for Campus Drives</h3>
+            <Target className="h-5 w-5 text-[#6A5F00] dark:text-[#FFE600]" />
+            <h3 className="text-base font-black text-[#1E1C10] dark:text-[#F5F0E1]">Target Action Plan for Campus Drives</h3>
           </div>
           <div className="flex flex-col gap-3">
             {gapSkills
@@ -748,19 +748,19 @@ function GapResults({
               .map(({ skill, gap }) => (
                 <div
                   key={skill.id}
-                  className="flex items-start gap-3 p-3.5 bg-[#FAF3DF] border border-[#CDC7AA]/40 rounded-xl hover:border-[#FFE600] hover:bg-white transition-all"
+                  className="flex items-start gap-3 p-3.5 bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/40 dark:border-white/10 rounded-xl hover:border-[#FFE600] hover:bg-white dark:hover:bg-[#1E2332] transition-all"
                 >
                   <div className="w-8 h-8 rounded-lg bg-[#FFE600] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                    <BookOpen className="h-4 w-4 text-[#6A5F00]" />
+                    <BookOpen className="h-4 w-4 text-[#6A5F00] dark:text-[#FFE600]" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-0.5">
-                      <p className="text-xs font-black text-[#1E1C10]">{skill.name}</p>
+                      <p className="text-xs font-black text-[#1E1C10] dark:text-[#F5F0E1]">{skill.name}</p>
                       <span className="text-[10px] font-bold text-[#C0392B] bg-[#FFE6E6] px-1.5 py-0.5 rounded-full">
                         -{gap}% gap
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#4B4731] leading-relaxed">
+                    <p className="text-[11px] text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed">
                       {RECOMMENDATIONS[skill.id] ?? 'Focus on fundamental concepts and complete laboratory/hands-on projects.'}
                     </p>
                   </div>
@@ -788,14 +788,14 @@ function GapResults({
       )}
 
       {/* AI Roadmap Generator Banner & Content */}
-      <div className="bg-[#FAF3DF] border border-[#CDC7AA]/50 rounded-2xl p-5 space-y-4">
+      <div className="bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/50 dark:border-white/10 rounded-2xl p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h4 className="text-sm font-black text-[#1E1C10] flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#6A5F00]" />
+            <h4 className="text-sm font-black text-[#1E1C10] dark:text-[#F5F0E1] flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-[#6A5F00] dark:text-[#FFE600]" />
               Gemini AI Personalized Placement Roadmap
             </h4>
-            <p className="text-xs text-[#7C775F] mt-0.5">
+            <p className="text-xs text-[#7C775F] dark:text-[#8F8875] mt-0.5">
               Generate an adaptive week-by-week study plan targeting your identified gap areas.
             </p>
           </div>
@@ -819,20 +819,20 @@ function GapResults({
         </div>
 
         {aiRoadmap && (
-          <div className="space-y-4 pt-2 border-t border-[#CDC7AA]/30 animate-in fade-in">
+          <div className="space-y-4 pt-2 border-t border-[#CDC7AA]/30 dark:border-white/10 animate-in fade-in">
             {/* Meta overview */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              <div className="bg-white p-3 rounded-xl border border-[#CDC7AA]/40 text-center">
-                <span className="text-[10px] font-bold text-[#7C775F] uppercase block">Benchmark Match</span>
-                <span className="text-base font-black text-[#006B5B] block mt-0.5">{aiRoadmap.match_percentage}%</span>
+              <div className="bg-white dark:bg-[#141822] p-3 rounded-xl border border-[#CDC7AA]/40 dark:border-white/10 text-center">
+                <span className="text-[10px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase block">Benchmark Match</span>
+                <span className="text-base font-black text-[#006B5B] dark:text-[#00F5D4] block mt-0.5">{aiRoadmap.match_percentage}%</span>
               </div>
-              <div className="bg-white p-3 rounded-xl border border-[#CDC7AA]/40 text-center">
-                <span className="text-[10px] font-bold text-[#7C775F] uppercase block">Prep Timeline</span>
-                <span className="text-base font-black text-[#6A5F00] block mt-0.5">{aiRoadmap.estimated_weeks} Weeks</span>
+              <div className="bg-white dark:bg-[#141822] p-3 rounded-xl border border-[#CDC7AA]/40 dark:border-white/10 text-center">
+                <span className="text-[10px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase block">Prep Timeline</span>
+                <span className="text-base font-black text-[#6A5F00] dark:text-[#FFE600] block mt-0.5">{aiRoadmap.estimated_weeks} Weeks</span>
               </div>
-              <div className="bg-white p-3 rounded-xl border border-[#CDC7AA]/40 text-center col-span-2 sm:col-span-1">
-                <span className="text-[10px] font-bold text-[#7C775F] uppercase block">Top Priority</span>
-                <span className="text-xs font-black text-[#1E1C10] block mt-1 truncate">
+              <div className="bg-white dark:bg-[#141822] p-3 rounded-xl border border-[#CDC7AA]/40 dark:border-white/10 text-center col-span-2 sm:col-span-1">
+                <span className="text-[10px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase block">Top Priority</span>
+                <span className="text-xs font-black text-[#1E1C10] dark:text-[#F5F0E1] block mt-1 truncate">
                   {aiRoadmap.priority_skills?.[0] || 'Core Concepts'}
                 </span>
               </div>
@@ -841,17 +841,17 @@ function GapResults({
             {/* Weekly Roadmap Schedule */}
             {aiRoadmap.roadmap && aiRoadmap.roadmap.length > 0 && (
               <div className="space-y-2">
-                <span className="text-xs font-bold text-[#1E1C10] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] uppercase tracking-wider block">
                   Curated Milestone Schedule
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {aiRoadmap.roadmap.map((m, idx) => (
-                    <div key={idx} className="bg-white p-3.5 rounded-xl border border-[#CDC7AA]/40 space-y-1">
-                      <div className="flex items-center gap-1.5 text-xs font-black text-[#6A5F00]">
+                    <div key={idx} className="bg-white dark:bg-[#141822] p-3.5 rounded-xl border border-[#CDC7AA]/40 dark:border-white/10 space-y-1">
+                      <div className="flex items-center gap-1.5 text-xs font-black text-[#6A5F00] dark:text-[#FFE600]">
                         <Calendar className="h-3.5 w-3.5" />
                         <span>Week {m.week}: {m.focus}</span>
                       </div>
-                      <div className="text-[11px] text-[#4B4731] pl-5">
+                      <div className="text-[11px] text-[#4B4731] dark:text-[#C4BDA8] pl-5">
                         {m.resources?.join(', ')}
                       </div>
                     </div>
@@ -862,8 +862,8 @@ function GapResults({
 
             {/* Placement tip */}
             {aiRoadmap.placement_tip && (
-              <div className="p-3 bg-white border border-[#26FEDC]/50 rounded-xl text-xs text-[#006B5B] flex items-start gap-2">
-                <Sparkles className="h-4 w-4 shrink-0 text-[#006B5B] mt-0.5" />
+              <div className="p-3 bg-white dark:bg-[#141822] border border-[#26FEDC]/50 rounded-xl text-xs text-[#006B5B] dark:text-[#00F5D4] flex items-start gap-2">
+                <Sparkles className="h-4 w-4 shrink-0 text-[#006B5B] dark:text-[#00F5D4] mt-0.5" />
                 <span><strong>Recruiter Tip:</strong> {aiRoadmap.placement_tip}</span>
               </div>
             )}
@@ -873,10 +873,10 @@ function GapResults({
 
       {/* Re-take */}
       <div className="flex items-center justify-between pt-2">
-        <p className="text-xs text-[#7C775F]">Results saved locally for {track.label}.</p>
+        <p className="text-xs text-[#7C775F] dark:text-[#8F8875]">Results saved locally for {track.label}.</p>
         <button
           onClick={onRetake}
-          className="flex items-center gap-2 px-4 py-2 bg-[#FAF3DF] border border-[#CDC7AA]/40 text-[#6A5F00] text-xs font-bold rounded-full hover:border-[#FFE600] hover:bg-white transition-all cursor-pointer shadow-sm"
+          className="flex items-center gap-2 px-4 py-2 bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/40 dark:border-white/10 text-[#6A5F00] dark:text-[#FFE600] text-xs font-bold rounded-full hover:border-[#FFE600] hover:bg-white dark:hover:bg-[#1E2332] transition-all cursor-pointer shadow-sm"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Assess Another Discipline
@@ -952,13 +952,13 @@ export default function SkillGapPage() {
       <PageHeader
         title="Multi-Branch Skill Gap Analyzer"
         description="Benchmark your technical skills against real placement criteria across CSE, ECE, MECH, EEE, and Civil disciplines."
-        icon={<TrendingUp className="h-6 w-6 text-[#6A5F00]" />}
+        icon={<TrendingUp className="h-6 w-6 text-[#6A5F00] dark:text-[#FFE600]" />}
         badge={<Badge variant="cyprus">Universal Diagnostics</Badge>}
         actions={
           step !== 'track' && (
             <button
               onClick={handleRetake}
-              className="flex items-center gap-1.5 text-xs font-bold text-[#7C775F] hover:text-[#1E1C10] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-xs font-bold text-[#7C775F] dark:text-[#8F8875] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1] transition-colors cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Switch Track
@@ -971,7 +971,7 @@ export default function SkillGapPage() {
       <StepIndicator step={step === 'track' ? 1 : step === 'rate' ? 2 : 3} />
 
       {/* Content panel */}
-      <div className="bg-[#FAF3DF]/60 border border-[#CDC7AA]/40 rounded-3xl p-6 sm:p-8 shadow-sm">
+      <div className="bg-[#FAF3DF]/60 dark:bg-[#12151E]/60 border border-[#CDC7AA]/40 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-sm">
         {step === 'track' && (
           <TrackSelector
             onSelect={handleTrackSelect}

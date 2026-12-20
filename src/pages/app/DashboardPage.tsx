@@ -102,9 +102,9 @@ export default function DashboardPage() {
     hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
   return (
-    <div className="space-y-6 pb-16 w-full font-sans text-[#1E1C10]">
+    <div className="space-y-6 pb-16 w-full font-sans text-[#1E1C10] dark:text-[#F5F0E1]">
       {!quizDone && (
-        <div className="bg-white rounded-2xl p-6 border border-[#CDC7AA]/50 shadow-sm">
+        <div className="bg-white dark:bg-[#141822] rounded-2xl p-6 border border-[#CDC7AA]/50 dark:border-white/10 shadow-sm">
           <CareerQuizSection
             onComplete={handleQuizComplete}
             isCompleted={quizDone}
@@ -129,13 +129,13 @@ export default function DashboardPage() {
           className="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div>
-            <p className="text-xs font-bold text-[#7C775F] uppercase tracking-widest mb-0.5">
+            <p className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-widest mb-0.5">
               Student Dashboard
             </p>
             <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#1A1A1A]">
               {greeting}, {user.name.split(' ')[0]} &#128075;
             </h1>
-            <p className="text-sm text-[#7C775F] mt-0.5">
+            <p className="text-sm text-[#7C775F] dark:text-[#8F8875] mt-0.5">
               {user.college} &middot; {user.department}
             </p>
           </div>
@@ -149,7 +149,7 @@ export default function DashboardPage() {
             </Link>
             <Link
               to="/interview"
-              className="px-4 py-2 rounded-full bg-white text-[#1A1A1A] font-bold text-xs flex items-center gap-1.5 border border-[#CDC7AA]/50 hover:bg-[#FAF3DF] hover:-translate-y-0.5 transition-all active:scale-95"
+              className="px-4 py-2 rounded-full bg-white dark:bg-[#141822] text-[#1A1A1A] font-bold text-xs flex items-center gap-1.5 border border-[#CDC7AA]/50 dark:border-white/10 hover:bg-[#FAF3DF] dark:hover:bg-[#181C28] hover:-translate-y-0.5 transition-all active:scale-95"
             >
               <SmartToy className="h-3.5 w-3.5" />
               Mock Interview
@@ -190,9 +190,9 @@ export default function DashboardPage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="bg-white rounded-2xl p-4 border border-[#CDC7AA]/30 flex flex-col gap-1 shadow-sm"
+              className="bg-white dark:bg-[#141822] rounded-2xl p-4 border border-[#CDC7AA]/30 dark:border-white/10 flex flex-col gap-1 shadow-sm"
             >
-              <span className="text-[11px] font-bold text-[#7C775F] uppercase tracking-wide">
+              <span className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wide">
                 {stat.label}
               </span>
               <div className="flex items-baseline gap-0.5">
@@ -202,9 +202,9 @@ export default function DashboardPage() {
                 >
                   {stat.value}
                 </span>
-                <span className="text-xs text-[#7C775F] font-bold">{stat.unit}</span>
+                <span className="text-xs text-[#7C775F] dark:text-[#8F8875] font-bold">{stat.unit}</span>
               </div>
-              <div className="w-full h-1.5 bg-[#FAF3DF] rounded-full overflow-hidden mt-1">
+              <div className="w-full h-1.5 bg-[#FAF3DF] dark:bg-[#12151E] rounded-full overflow-hidden mt-1">
                 <div
                   className="h-full rounded-full transition-all duration-700"
                   style={{
@@ -219,7 +219,7 @@ export default function DashboardPage() {
 
         {/* ── 3. Quick Launch Modules ── */}
         <motion.div variants={fadeUp}>
-          <p className="text-xs font-bold text-[#7C775F] uppercase tracking-widest mb-3">
+          <p className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-widest mb-3">
             AI Modules
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -268,7 +268,7 @@ export default function DashboardPage() {
               <Link
                 key={mod.to}
                 to={mod.to}
-                className="group flex flex-col gap-2 p-4 bg-white rounded-2xl border border-[#CDC7AA]/30 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200"
+                className="group flex flex-col gap-2 p-4 bg-white dark:bg-[#141822] rounded-2xl border border-[#CDC7AA]/30 dark:border-white/10 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200"
               >
                 <div
                   className="w-8 h-8 rounded-xl flex items-center justify-center"
@@ -283,7 +283,7 @@ export default function DashboardPage() {
                   <p className="font-bold text-sm text-[#1A1A1A] group-hover:text-[#6A5F00] transition-colors leading-tight">
                     {mod.label}
                   </p>
-                  <p className="text-[11px] text-[#7C775F] truncate">{mod.sub}</p>
+                  <p className="text-[11px] text-[#7C775F] dark:text-[#8F8875] truncate">{mod.sub}</p>
                 </div>
                 <span
                   className="text-[11px] font-bold"
@@ -302,10 +302,10 @@ export default function DashboardPage() {
           className="grid grid-cols-1 lg:grid-cols-2 gap-4"
         >
           {/* Roadmap Snapshot — real data from CAREER_TRACKS */}
-          <div className="bg-white rounded-2xl p-5 border border-[#CDC7AA]/30 shadow-sm flex flex-col gap-4">
+          <div className="bg-white dark:bg-[#141822] rounded-2xl p-5 border border-[#CDC7AA]/30 dark:border-white/10 shadow-sm flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-bold text-[#7C775F] uppercase tracking-wider">
+                <p className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider">
                   Active Track
                 </p>
                 <h3 className="font-heading text-base font-black text-[#1A1A1A] leading-tight">
@@ -314,7 +314,7 @@ export default function DashboardPage() {
               </div>
               <Link
                 to="/career-roadmap"
-                className="w-8 h-8 rounded-xl bg-[#FAF3DF] flex items-center justify-center text-[#6A5F00] hover:bg-[#FFE600] transition-colors"
+                className="w-8 h-8 rounded-xl bg-[#FAF3DF] dark:bg-[#12151E] flex items-center justify-center text-[#6A5F00] dark:text-[#FFE600] hover:bg-[#FFE600] transition-colors"
               >
                 <Route className="h-4 w-4" />
               </Link>
@@ -325,9 +325,9 @@ export default function DashboardPage() {
                 <span>
                   {completedCount} of {milestones.length} milestones
                 </span>
-                <span className="text-[#006B5B]">{overallPercent}%</span>
+                <span className="text-[#006B5B] dark:text-[#00F5D4]">{overallPercent}%</span>
               </div>
-              <div className="w-full h-2 bg-[#FAF3DF] rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-[#FAF3DF] dark:bg-[#12151E] rounded-full overflow-hidden">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-[#FFE600] to-[#006B5B] transition-all duration-700"
                   style={{ width: `${overallPercent}%` }}
@@ -344,7 +344,7 @@ export default function DashboardPage() {
                         ? 'bg-[#006B5B] text-white'
                         : m.status === 'in-progress'
                         ? 'bg-[#FFE600] text-[#1A1A1A] animate-pulse'
-                        : 'bg-[#EEE8D4] text-[#7C775F]'
+                        : 'bg-[#EEE8D4] dark:bg-[#1E2332] text-[#7C775F] dark:text-[#8F8875]'
                     }`}
                   >
                     {m.status === 'completed' ? '✓' : m.stageNumber}
@@ -352,7 +352,7 @@ export default function DashboardPage() {
                   <span
                     className={`text-xs font-bold leading-tight ${
                       m.status === 'locked'
-                        ? 'text-[#7C775F] opacity-60'
+                        ? 'text-[#7C775F] dark:text-[#8F8875] opacity-60'
                         : 'text-[#1A1A1A]'
                     }`}
                   >
@@ -360,7 +360,7 @@ export default function DashboardPage() {
                   </span>
                   {m.status === 'in-progress' && m.subtasks && (
                     <div className="flex items-center gap-1.5">
-                      <div className="flex-1 h-1 bg-[#FAF3DF] rounded-full overflow-hidden">
+                      <div className="flex-1 h-1 bg-[#FAF3DF] dark:bg-[#12151E] rounded-full overflow-hidden">
                         <div
                           className="h-full bg-[#FFE600] rounded-full"
                           style={{
@@ -372,7 +372,7 @@ export default function DashboardPage() {
                           }}
                         />
                       </div>
-                      <span className="text-[10px] font-bold text-[#6A5F00]">
+                      <span className="text-[10px] font-bold text-[#6A5F00] dark:text-[#FFE600]">
                         {m.subtasks.filter((s) => s.completed).length}/
                         {m.subtasks.length}
                       </span>
@@ -381,7 +381,7 @@ export default function DashboardPage() {
                 </div>
               ))}
               {milestones.length > 4 && (
-                <p className="text-[11px] text-[#7C775F]">
+                <p className="text-[11px] text-[#7C775F] dark:text-[#8F8875]">
                   +{milestones.length - 4} more milestones
                 </p>
               )}
@@ -389,17 +389,17 @@ export default function DashboardPage() {
 
             <Link
               to="/career-roadmap"
-              className="flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-[#FAF3DF] text-[#1A1A1A] font-bold text-xs hover:bg-[#FFE600] transition-colors border border-[#CDC7AA]/30"
+              className="flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#1A1A1A] font-bold text-xs hover:bg-[#FFE600] transition-colors border border-[#CDC7AA]/30 dark:border-white/10"
             >
               View Full Roadmap <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           {/* Daily Challenge */}
-          <div className="bg-white rounded-2xl p-5 border border-[#CDC7AA]/30 shadow-sm flex flex-col gap-4">
+          <div className="bg-white dark:bg-[#141822] rounded-2xl p-5 border border-[#CDC7AA]/30 dark:border-white/10 shadow-sm flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-bold text-[#7C775F] uppercase tracking-wider">
+                <p className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider">
                   Today's Challenge
                 </p>
                 <h3 className="font-heading text-base font-black text-[#1A1A1A] leading-tight">
@@ -411,15 +411,15 @@ export default function DashboardPage() {
               </span>
             </div>
 
-            <div className="flex-1 bg-[#FAF3DF] rounded-xl p-4 border border-[#CDC7AA]/30">
+            <div className="flex-1 bg-[#FAF3DF] dark:bg-[#12151E] rounded-xl p-4 border border-[#CDC7AA]/30 dark:border-white/10">
               <p className="text-xs sm:text-sm text-[#1A1A1A] leading-relaxed font-medium">
                 &quot;{challenge.description}&quot;
               </p>
             </div>
 
             <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-[#006B5B]">+{challenge.xp} XP on completion</span>
-              <span className="text-[#7C775F]">{studentBranch} track</span>
+              <span className="text-[#006B5B] dark:text-[#00F5D4]">+{challenge.xp} XP on completion</span>
+              <span className="text-[#7C775F] dark:text-[#8F8875]">{studentBranch} track</span>
             </div>
 
             <Link
@@ -430,14 +430,14 @@ export default function DashboardPage() {
             </Link>
 
             {inProgressMilestone && (
-              <div className="p-3 rounded-xl bg-[#EEE8D4] border border-[#CDC7AA]/30">
-                <p className="text-[11px] font-bold text-[#7C775F] uppercase tracking-wide mb-1">
+              <div className="p-3 rounded-xl bg-[#EEE8D4] dark:bg-[#1E2332] border border-[#CDC7AA]/30 dark:border-white/10">
+                <p className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wide mb-1">
                   Currently Working On
                 </p>
                 <p className="text-xs font-bold text-[#1A1A1A]">
                   {inProgressMilestone.title}
                 </p>
-                <p className="text-[11px] text-[#7C775F] mt-0.5 line-clamp-1">
+                <p className="text-[11px] text-[#7C775F] dark:text-[#8F8875] mt-0.5 line-clamp-1">
                   {inProgressMilestone.summary}
                 </p>
               </div>

@@ -55,7 +55,7 @@ const TIMELINE_PHASES = [
     icon: '🔬',
     color: '#00F5D4',
     bg: 'bg-[#00F5D4]',
-    textDark: 'text-[#006B5B]',
+    textDark: 'text-[#006B5B] dark:text-[#00F5D4]',
     border: 'border-[#00F5D4]',
     glow: 'rgba(0,245,212,0.5)',
     tags: ['User Research', 'Competitive Analysis'],
@@ -107,7 +107,7 @@ const TIMELINE_PHASES = [
     icon: '🚀',
     color: '#00F5D4',
     bg: 'bg-[#00F5D4]',
-    textDark: 'text-[#006B5B]',
+    textDark: 'text-[#006B5B] dark:text-[#00F5D4]',
     border: 'border-[#00F5D4]',
     glow: 'rgba(0,245,212,0.5)',
     tags: ['KTU Submission', 'Live Deployment'],
@@ -154,10 +154,10 @@ function ProjectTimeline() {
         <span className="px-4 py-1.5 rounded-full bg-[#1A1A1A] text-[#FFE600] font-black text-xs border border-[#FFE600]/40 inline-block mb-3 uppercase tracking-widest">
           🗓️ Project Journey
         </span>
-        <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10] tracking-tight">
+        <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">
           From Idea to Impact — Our Development Timeline
         </h2>
-        <p className="text-xs sm:text-sm text-[#4B4731] font-medium mt-2">
+        <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium mt-2">
           Six months of focused engineering, design, and AI integration — one semester, one mission.
         </p>
       </div>
@@ -215,7 +215,7 @@ function ProjectTimeline() {
 
                 {/* Card Body */}
                 <div
-                  className="w-full rounded-3xl p-5 bg-white border-2 border-[#CDC7AA]/40 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2.5 text-left"
+                  className="w-full rounded-3xl p-5 bg-white dark:bg-[#141822] border-2 border-[#CDC7AA]/40 dark:border-white/10 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2.5 text-left"
                   style={{
                     borderColor: isActive ? `${phase.color}55` : undefined,
                     boxShadow: isActive ? `0 0 0 2px ${phase.color}22, 0 4px 20px rgba(0,0,0,0.06)` : undefined,
@@ -229,21 +229,21 @@ function ProjectTimeline() {
                     >
                       Phase {phase.phase}
                     </span>
-                    <span className="text-[9px] font-bold text-[#7C775F]">{phase.period}</span>
+                    <span className="text-[9px] font-bold text-[#7C775F] dark:text-[#8F8875]">{phase.period}</span>
                   </div>
 
                   {/* Title */}
-                  <h4 className="font-heading font-black text-base text-[#1E1C10]">{phase.title}</h4>
+                  <h4 className="font-heading font-black text-base text-[#1E1C10] dark:text-[#F5F0E1]">{phase.title}</h4>
 
                   {/* Description */}
-                  <p className="text-[11px] text-[#4B4731] font-medium leading-relaxed">{phase.desc}</p>
+                  <p className="text-[11px] text-[#4B4731] dark:text-[#C4BDA8] font-medium leading-relaxed">{phase.desc}</p>
 
                   {/* Tags */}
-                  <div className="flex flex-wrap gap-1 pt-1 border-t border-[#CDC7AA]/20">
+                  <div className="flex flex-wrap gap-1 pt-1 border-t border-[#CDC7AA]/20 dark:border-white/10">
                     {phase.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FAF3DF] text-[#6A5F00] border border-[#CDC7AA]/30"
+                        className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#6A5F00] dark:text-[#FFE600] border border-[#CDC7AA]/30 dark:border-white/10"
                       >
                         {tag}
                       </span>
@@ -252,7 +252,7 @@ function ProjectTimeline() {
 
                   {/* CheckCircle if complete */}
                   {isActive && i < TIMELINE_PHASES.length - 1 && (
-                    <div className="flex items-center gap-1 text-[10px] font-bold text-[#006B5B] mt-1">
+                    <div className="flex items-center gap-1 text-[10px] font-bold text-[#006B5B] dark:text-[#00F5D4] mt-1">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       <span>Completed</span>
                     </div>
@@ -299,8 +299,8 @@ function ProjectTimeline() {
             <div className="font-heading text-3xl font-black" style={{ color: stat.color === '#FFE600' ? '#6A5F00' : stat.color }}>
               {stat.val}
             </div>
-            <div className="text-[10px] font-black uppercase tracking-wider text-[#7C775F] mt-0.5">{stat.unit}</div>
-            <div className="text-xs text-[#4B4731] font-semibold mt-1">{stat.label}</div>
+            <div className="text-[10px] font-black uppercase tracking-wider text-[#7C775F] dark:text-[#8F8875] mt-0.5">{stat.unit}</div>
+            <div className="text-xs text-[#4B4731] dark:text-[#C4BDA8] font-semibold mt-1">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -343,7 +343,7 @@ function FacultyRevealSection() {
       </div>
 
       {/* ─── Curtain Stage ─── */}
-      <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-[#CDC7AA]/50" style={{ minHeight: 340 }}>
+      <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-[#CDC7AA]/50 dark:border-white/10" style={{ minHeight: 340 }}>
 
         {/* ── BACKGROUND (always visible) ── */}
         <div className="absolute inset-0 bg-[#1A1A1A]" />
@@ -525,7 +525,7 @@ function FacultyRevealSection() {
 
               {/* Photo */}
               <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl p-2 shadow-[0_0_40px_rgba(255,230,0,0.5)]" style={{ background: 'linear-gradient(135deg, #FFE600, #FAF3DF 45%, #00F5D4 100%)' }}>
-                <div className="w-full h-full rounded-2xl overflow-hidden bg-[#FAF3DF]">
+                <div className="w-full h-full rounded-2xl overflow-hidden bg-[#FAF3DF] dark:bg-[#12151E]">
                   <img
                     src="/guide-rincy.png"
                     alt="Faculty Mrs. Rincy - Project Guide"
@@ -660,7 +660,7 @@ const TECH_STACK = [
 export default function AboutPage() {
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-[#FFF9E9] text-[#1E1C10] selection:bg-[#FFE600] selection:text-[#1A1A1A]">
+    <div className="min-h-screen flex flex-col font-sans bg-[#FFF9E9] dark:bg-[#0B0D12] text-[#1E1C10] dark:text-[#F5F0E1] selection:bg-[#FFE600] selection:text-[#1A1A1A]">
       <PublicNavbar />
 
       <main className="flex-1">
@@ -672,16 +672,16 @@ export default function AboutPage() {
 
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto space-y-6">
             {/* Eyebrow Chip */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-white text-[#1E1C10] border border-[#CDC7AA]/50 shadow-sm transition-transform hover:scale-105">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#141822] text-[#1E1C10] dark:text-[#F5F0E1] border border-[#CDC7AA]/50 dark:border-white/10 shadow-sm transition-transform hover:scale-105">
               <span className="w-2.5 h-2.5 rounded-full bg-[#FFE600] animate-ping" />
-              <GraduationCap className="h-4 w-4 text-[#6A5F00]" />
+              <GraduationCap className="h-4 w-4 text-[#6A5F00] dark:text-[#FFE600]" />
               <span className="uppercase tracking-wider font-extrabold text-[#1A1A1A]">
                 KTU S8 B.Tech CSE Capstone Project
               </span>
             </div>
 
             {/* Headline */}
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-black text-[#1E1C10] tracking-tight leading-[1.1]">
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight leading-[1.1]">
               The Passionate Minds Behind{' '}
               <span className="px-3 py-1 bg-[#FFE600] text-[#1A1A1A] rounded-2xl shadow-sm inline-block transform -rotate-1 hover:rotate-0 transition-transform">
                 Placement Pal
@@ -689,21 +689,21 @@ export default function AboutPage() {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg text-[#4B4731] font-medium leading-relaxed max-w-2xl">
-              Conceived and engineered by four final-year Computer Science students under expert faculty guidance at <strong className="text-[#1E1C10]">MGM College of Engineering, Valanchery</strong>. Built to transform campus placement preparation into a joyful, data-driven journey.
+            <p className="text-base sm:text-lg text-[#4B4731] dark:text-[#C4BDA8] font-medium leading-relaxed max-w-2xl">
+              Conceived and engineered by four final-year Computer Science students under expert faculty guidance at <strong className="text-[#1E1C10] dark:text-[#F5F0E1]">MGM College of Engineering, Valanchery</strong>. Built to transform campus placement preparation into a joyful, data-driven journey.
             </p>
 
             {/* Quick Metrics Ribbon */}
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <span className="px-4 py-2 rounded-full bg-white border border-[#CDC7AA]/40 shadow-xs font-bold text-xs flex items-center gap-2">
+              <span className="px-4 py-2 rounded-full bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 shadow-xs font-bold text-xs flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#00F5D4]" />
                 4 Student Engineers
               </span>
-              <span className="px-4 py-2 rounded-full bg-white border border-[#CDC7AA]/40 shadow-xs font-bold text-xs flex items-center gap-2">
+              <span className="px-4 py-2 rounded-full bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 shadow-xs font-bold text-xs flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#FFE600]" />
                 1 Dedicated Faculty Guide
               </span>
-              <span className="px-4 py-2 rounded-full bg-white border border-[#CDC7AA]/40 shadow-xs font-bold text-xs flex items-center gap-2">
+              <span className="px-4 py-2 rounded-full bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 shadow-xs font-bold text-xs flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#FF6B6B]" />
                 100% Student-Centric
               </span>
@@ -715,17 +715,17 @@ export default function AboutPage() {
         <section className="py-12 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Story Card (7 cols) */}
-            <div className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border-2 border-[#CDC7AA]/50 shadow-sm flex flex-col justify-between gap-6 relative overflow-hidden">
+            <div className="lg:col-span-7 bg-white dark:bg-[#141822] rounded-3xl p-8 sm:p-10 border-2 border-[#CDC7AA]/50 dark:border-white/10 shadow-sm flex flex-col justify-between gap-6 relative overflow-hidden">
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full bg-[#FAF3DF] text-[#6A5F00] font-black text-xs border border-[#CDC7AA]/40">
+                  <span className="px-3 py-1 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#6A5F00] dark:text-[#FFE600] font-black text-xs border border-[#CDC7AA]/40 dark:border-white/10">
                     OUR MISSION & INSPIRATION
                   </span>
                 </div>
-                <h2 className="font-heading text-2xl sm:text-3xl font-black text-[#1E1C10] tracking-tight">
+                <h2 className="font-heading text-2xl sm:text-3xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">
                   Solving the Engineering Placement Dilemma
                 </h2>
-                <div className="space-y-4 text-xs sm:text-sm text-[#4B4731] font-medium leading-relaxed mt-4">
+                <div className="space-y-4 text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium leading-relaxed mt-4">
                   <p>
                     Every year, thousands of talented engineering students across colleges in Kerala prepare tirelessly for campus placements. Yet, they face sudden rejections due to un-optimized ATS resumes, lack of structured mock interview practice, or subtle DSA concept gaps.
                   </p>
@@ -739,11 +739,11 @@ export default function AboutPage() {
               </div>
 
               {/* Pal-Bot Callout Box */}
-              <div className="p-4 rounded-2xl bg-[#FAF3DF] border border-[#CDC7AA]/30 flex items-center gap-4">
+              <div className="p-4 rounded-2xl bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/30 dark:border-white/10 flex items-center gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-[#FFE600] flex items-center justify-center text-[#1A1A1A] shrink-0 shadow-xs">
                   <SmartToy className="h-7 w-7 text-[#1A1A1A]" />
                 </div>
-                <p className="text-xs text-[#1E1C10] font-bold leading-relaxed">
+                <p className="text-xs text-[#1E1C10] dark:text-[#F5F0E1] font-bold leading-relaxed">
                   "No student should walk into their dream placement interview feeling underprepared. Pal-Bot is here to guide every step!"
                 </p>
               </div>
@@ -751,37 +751,37 @@ export default function AboutPage() {
 
             {/* Impact Highlights Bento (5 cols) */}
             <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#CDC7AA]/50 shadow-sm flex-1 flex flex-col justify-between">
+              <div className="bg-white dark:bg-[#141822] rounded-3xl p-6 sm:p-7 border-2 border-[#CDC7AA]/50 dark:border-white/10 shadow-sm flex-1 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#7C775F] bg-[#FAF3DF] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#7C775F] dark:text-[#8F8875] bg-[#FAF3DF] dark:bg-[#12151E] px-2.5 py-0.5 rounded-full">
                     Key Pillar 01
                   </span>
-                  <h3 className="font-heading text-xl font-black text-[#1E1C10] mt-2 mb-1">
+                  <h3 className="font-heading text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1] mt-2 mb-1">
                     AI Speech & STAR Feedback
                   </h3>
-                  <p className="text-xs text-[#4B4731] leading-relaxed">
+                  <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed">
                     Sub-second speech pace analysis and structural evaluation for behavioral and technical mock rounds.
                   </p>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-[#006B5B] pt-4 border-t border-[#CDC7AA]/20">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#006B5B] dark:text-[#00F5D4] pt-4 border-t border-[#CDC7AA]/20 dark:border-white/10">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Real-time voice tone & latency radar</span>
                 </div>
               </div>
 
-              <div className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#CDC7AA]/50 shadow-sm flex-1 flex flex-col justify-between">
+              <div className="bg-white dark:bg-[#141822] rounded-3xl p-6 sm:p-7 border-2 border-[#CDC7AA]/50 dark:border-white/10 shadow-sm flex-1 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#7C775F] bg-[#FAF3DF] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#7C775F] dark:text-[#8F8875] bg-[#FAF3DF] dark:bg-[#12151E] px-2.5 py-0.5 rounded-full">
                     Key Pillar 02
                   </span>
-                  <h3 className="font-heading text-xl font-black text-[#1E1C10] mt-2 mb-1">
+                  <h3 className="font-heading text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1] mt-2 mb-1">
                     ATS Keyword Synthesizer
                   </h3>
-                  <p className="text-xs text-[#4B4731] leading-relaxed">
+                  <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed">
                     Parses student PDF resumes and benchmarks them against verified job postings from Flipkart, PhonePe, and Google.
                   </p>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-[#6A5F00] pt-4 border-t border-[#CDC7AA]/20">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#6A5F00] dark:text-[#FFE600] pt-4 border-t border-[#CDC7AA]/20 dark:border-white/10">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Quantified impact bullet points boost</span>
                 </div>
@@ -793,13 +793,13 @@ export default function AboutPage() {
         {/* ══════════════ 3. CORE TEAM MEMBERS ══════════════ */}
         <section className="py-16 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="px-4 py-1.5 rounded-full bg-[#FAF3DF] text-[#6A5F00] font-black text-xs border border-[#CDC7AA]/40 inline-block mb-3">
+            <span className="px-4 py-1.5 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#6A5F00] dark:text-[#FFE600] font-black text-xs border border-[#CDC7AA]/40 dark:border-white/10 inline-block mb-3">
               MEET THE BUILDERS
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10] tracking-tight">
+            <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">
               Core Development Team
             </h2>
-            <p className="text-xs sm:text-sm text-[#4B4731] font-medium mt-1">
+            <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium mt-1">
               Final-year B.Tech Computer Science & Engineering students at MGM College of Engineering.
             </p>
           </div>
@@ -808,13 +808,13 @@ export default function AboutPage() {
             {TEAM_MEMBERS.map((member) => (
               <div
                 key={member.name}
-                className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#CDC7AA]/40 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center justify-between group hover:-translate-y-1"
+                className="bg-white dark:bg-[#141822] rounded-3xl p-6 sm:p-7 border-2 border-[#CDC7AA]/40 dark:border-white/10 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center justify-between group hover:-translate-y-1"
               >
                 <div>
                   {/* Member Photo or Initial with Gradient Ring */}
                   <div className="relative w-28 h-28 rounded-3xl p-1 bg-gradient-to-tr from-[#FFE600] via-[#FAF3DF] to-[#00F5D4] shadow-md mb-4 group-hover:scale-105 transition-transform">
-                    <div className="w-full h-full rounded-2xl bg-[#FAF3DF] overflow-hidden flex items-center justify-center relative">
-                      <span className="font-heading text-3xl font-black text-[#1E1C10]">
+                    <div className="w-full h-full rounded-2xl bg-[#FAF3DF] dark:bg-[#12151E] overflow-hidden flex items-center justify-center relative">
+                      <span className="font-heading text-3xl font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                         {member.initial}
                       </span>
                       <img
@@ -829,20 +829,20 @@ export default function AboutPage() {
                   </div>
 
                   {/* Member Name & Role */}
-                  <h3 className="font-heading text-lg font-black text-[#1E1C10]">
+                  <h3 className="font-heading text-lg font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                     {member.name}
                   </h3>
-                  <span className="inline-block mt-1 px-3 py-1 rounded-full bg-[#FAF3DF] text-[#6A5F00] font-bold text-xs border border-[#CDC7AA]/30">
+                  <span className="inline-block mt-1 px-3 py-1 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#6A5F00] dark:text-[#FFE600] font-bold text-xs border border-[#CDC7AA]/30 dark:border-white/10">
                     {member.role}
                   </span>
 
-                  <p className="text-xs text-[#7C775F] font-semibold mt-2">
+                  <p className="text-xs text-[#7C775F] dark:text-[#8F8875] font-semibold mt-2">
                     {member.dept}
                   </p>
                 </div>
 
                 {/* Bottom Tag & Connect */}
-                <div className="w-full pt-4 mt-4 border-t border-[#CDC7AA]/20 flex items-center justify-between">
+                <div className="w-full pt-4 mt-4 border-t border-[#CDC7AA]/20 dark:border-white/10 flex items-center justify-between">
                   <span className="px-2.5 py-0.5 rounded-full bg-[#00F5D4]/20 text-[#006B5B] font-extrabold text-[10px]">
                     Engineering
                   </span>
@@ -850,7 +850,7 @@ export default function AboutPage() {
                     href={`https://wa.me/${member.phone.replace(/[^0-9]/g, '')}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-2 rounded-full bg-[#FAF3DF] hover:bg-[#FFE600] text-[#1A1A1A] transition-colors border border-[#CDC7AA]/40 shadow-xs"
+                    className="p-2 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] hover:bg-[#FFE600] text-[#1A1A1A] transition-colors border border-[#CDC7AA]/40 dark:border-white/10 shadow-xs"
                     title={`Contact ${member.name}`}
                   >
                     <MessageCircle className="h-4 w-4" />
@@ -870,13 +870,13 @@ export default function AboutPage() {
         {/* ══════════════ 5. TECHNOLOGY ARCHITECTURE BENTO ══════════════ */}
         <section className="py-16 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="px-4 py-1.5 rounded-full bg-[#FAF3DF] text-[#006B5B] font-black text-xs border border-[#CDC7AA]/40 inline-block mb-3">
+            <span className="px-4 py-1.5 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#006B5B] dark:text-[#00F5D4] font-black text-xs border border-[#CDC7AA]/40 dark:border-white/10 inline-block mb-3">
               SYSTEM ARCHITECTURE
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10] tracking-tight">
+            <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">
               Built on Modern Engineering Standards
             </h2>
-            <p className="text-xs sm:text-sm text-[#4B4731] font-medium mt-1">
+            <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium mt-1">
               Clean modular code with reactive component hierarchies and low-latency AI integrations.
             </p>
           </div>
@@ -885,21 +885,21 @@ export default function AboutPage() {
             {TECH_STACK.map((item) => (
               <div
                 key={item.category}
-                className="bg-white p-6 sm:p-7 rounded-3xl border-2 border-[#CDC7AA]/40 shadow-sm flex flex-col justify-between hover:shadow-md transition-all"
+                className="bg-white dark:bg-[#141822] p-6 sm:p-7 rounded-3xl border-2 border-[#CDC7AA]/40 dark:border-white/10 shadow-sm flex flex-col justify-between hover:shadow-md transition-all"
               >
                 <div>
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${item.badgeColor}`}>
                     {item.badge}
                   </span>
-                  <h4 className="font-heading text-base font-black text-[#1E1C10] mt-3 mb-1">
+                  <h4 className="font-heading text-base font-black text-[#1E1C10] dark:text-[#F5F0E1] mt-3 mb-1">
                     {item.category}
                   </h4>
-                  <p className="text-xs font-bold text-[#6A5F00]">{item.tech}</p>
-                  <p className="text-xs text-[#4B4731] mt-2 leading-relaxed font-medium">
+                  <p className="text-xs font-bold text-[#6A5F00] dark:text-[#FFE600]">{item.tech}</p>
+                  <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] mt-2 leading-relaxed font-medium">
                     {item.desc}
                   </p>
                 </div>
-                <div className="pt-4 mt-3 border-t border-[#CDC7AA]/20 flex items-center gap-1.5 text-[11px] font-bold text-[#006B5B]">
+                <div className="pt-4 mt-3 border-t border-[#CDC7AA]/20 dark:border-white/10 flex items-center gap-1.5 text-[11px] font-bold text-[#006B5B] dark:text-[#00F5D4]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>Production Verified</span>
                 </div>

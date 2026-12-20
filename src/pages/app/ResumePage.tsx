@@ -498,20 +498,20 @@ ATS CHECKLIST ADVICE:
   };
 
   return (
-    <div className="space-y-8 pb-16 w-full font-sans text-[#1E1C10] max-w-4xl mx-auto">
+    <div className="space-y-8 pb-16 w-full font-sans text-[#1E1C10] dark:text-[#F5F0E1] max-w-4xl mx-auto">
       {/* ─── Page Header ─── */}
       <PageHeader
         title="Resume ATS Analyzer"
         description="Check your resume against real tech industry applicant tracking systems (ATS) with role-specific keyword matching and instant AI enhancements."
-        icon={<FileText className="h-6 w-6 text-[#6A5F00]" />}
+        icon={<FileText className="h-6 w-6 text-[#6A5F00] dark:text-[#FFE600]" />}
         badge={<Badge variant="cyprus">Smart ATS Scanner</Badge>}
         actions={
           results && (
             <button
               onClick={handleReset}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#CDC7AA]/50 text-xs font-bold text-[#1E1C10] hover:bg-[#FAF3DF] transition-all shadow-sm cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white dark:bg-[#141822] border border-[#CDC7AA]/50 dark:border-white/10 text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] hover:bg-[#FAF3DF] dark:hover:bg-[#181C28] transition-all shadow-sm cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5 text-[#6A5F00]" />
+              <RotateCcw className="h-3.5 w-3.5 text-[#6A5F00] dark:text-[#FFE600]" />
               Analyze Another
             </button>
           )
@@ -522,15 +522,15 @@ ATS CHECKLIST ADVICE:
       {!results && (
         <div className="space-y-6 animate-in fade-in duration-300">
           {/* Target Role Selector */}
-          <div className="bg-[#FAF3DF]/70 border border-[#CDC7AA]/40 rounded-3xl p-6 sm:p-7 shadow-sm">
+          <div className="bg-[#FAF3DF]/70 dark:bg-[#12151E]/70 border border-[#CDC7AA]/40 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-sm">
             <div className="flex items-center gap-2 mb-2">
-              <Briefcase className="h-5 w-5 text-[#6A5F00]" />
-              <h2 className="text-lg font-black text-[#1E1C10] font-heading">
+              <Briefcase className="h-5 w-5 text-[#6A5F00] dark:text-[#FFE600]" />
+              <h2 className="text-lg font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading">
                 Step 1: Select Your Target Placement Role
               </h2>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-              <p className="text-xs text-[#7C775F]">
+              <p className="text-xs text-[#7C775F] dark:text-[#8F8875]">
                 ATS requirements vary drastically by engineering discipline. Select your field:
               </p>
 
@@ -550,7 +550,7 @@ ATS CHECKLIST ADVICE:
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
                       roleBranchFilter === b.id
                         ? 'bg-[#FFE600] text-[#1E1C10] font-black shadow-sm'
-                        : 'bg-white text-[#7C775F] border border-[#CDC7AA]/40 hover:bg-[#FAF3DF]'
+                        : 'bg-white dark:bg-[#141822] text-[#7C775F] dark:text-[#8F8875] border border-[#CDC7AA]/40 dark:border-white/10 hover:bg-[#FAF3DF] dark:hover:bg-[#181C28]'
                     }`}
                   >
                     {b.label}
@@ -567,16 +567,16 @@ ATS CHECKLIST ADVICE:
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                     selectedRole.id === role.id
                       ? 'bg-[#FFE600]/25 border-[#FFE600] shadow-sm ring-2 ring-[#FFE600]/50'
-                      : 'bg-white border-[#CDC7AA]/40 hover:border-[#FFE600] hover:bg-white/80'
+                      : 'bg-white dark:bg-[#141822] border-[#CDC7AA]/40 dark:border-white/10 hover:border-[#FFE600] hover:bg-white/80 dark:hover:bg-[#1E2332]/80'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-black text-[#1E1C10]">{role.label}</span>
+                    <span className="text-sm font-black text-[#1E1C10] dark:text-[#F5F0E1]">{role.label}</span>
                     {selectedRole.id === role.id && (
-                      <CheckCircle2 className="h-4 w-4 text-[#6A5F00]" />
+                      <CheckCircle2 className="h-4 w-4 text-[#6A5F00] dark:text-[#FFE600]" />
                     )}
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-[#7C775F] mt-1">
+                  <div className="flex items-center justify-between text-[11px] text-[#7C775F] dark:text-[#8F8875] mt-1">
                     <span>{role.branch} Track</span>
                     <span>{role.keywords.length} ATS keywords</span>
                   </div>
@@ -586,27 +586,27 @@ ATS CHECKLIST ADVICE:
           </div>
 
           {/* Upload / Paste Container */}
-          <div className="bg-white border border-[#CDC7AA]/40 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div className="bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-sm">
             <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
               <div>
-                <h2 className="text-lg font-black text-[#1E1C10] font-heading flex items-center gap-2">
-                  <FileCheck2 className="h-5 w-5 text-[#006B5B]" />
+                <h2 className="text-lg font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading flex items-center gap-2">
+                  <FileCheck2 className="h-5 w-5 text-[#006B5B] dark:text-[#00F5D4]" />
                   Step 2: Provide Your Resume
                 </h2>
-                <p className="text-xs text-[#7C775F] mt-0.5">
+                <p className="text-xs text-[#7C775F] dark:text-[#8F8875] mt-0.5">
                   Upload your file or paste your resume text directly to begin scanning.
                 </p>
               </div>
 
               {/* Mode Toggle & Sample Load */}
               <div className="flex items-center gap-2">
-                <div className="bg-[#FAF3DF] p-1 rounded-full border border-[#CDC7AA]/40 flex text-xs font-bold">
+                <div className="bg-[#FAF3DF] dark:bg-[#12151E] p-1 rounded-full border border-[#CDC7AA]/40 dark:border-white/10 flex text-xs font-bold">
                   <button
                     onClick={() => setInputMode('upload')}
                     className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                       inputMode === 'upload'
                         ? 'bg-[#FFE600] text-[#1E1C10] shadow-sm'
-                        : 'text-[#7C775F] hover:text-[#1E1C10]'
+                        : 'text-[#7C775F] dark:text-[#8F8875] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1]'
                     }`}
                   >
                     Upload File
@@ -616,7 +616,7 @@ ATS CHECKLIST ADVICE:
                     className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                       inputMode === 'paste'
                         ? 'bg-[#FFE600] text-[#1E1C10] shadow-sm'
-                        : 'text-[#7C775F] hover:text-[#1E1C10]'
+                        : 'text-[#7C775F] dark:text-[#8F8875] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1]'
                     }`}
                   >
                     Paste Text
@@ -625,7 +625,7 @@ ATS CHECKLIST ADVICE:
 
                 <button
                   onClick={handleLoadSample}
-                  className="px-3.5 py-1.5 bg-[#F4EEDA] hover:bg-[#FFE600]/30 text-[#6A5F00] text-xs font-black rounded-full border border-[#CDC7AA]/50 transition-all cursor-pointer flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 bg-[#F4EEDA] dark:bg-[#181C28] hover:bg-[#FFE600]/30 text-[#6A5F00] dark:text-[#FFE600] text-xs font-black rounded-full border border-[#CDC7AA]/50 dark:border-white/10 transition-all cursor-pointer flex items-center gap-1.5"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   Try Demo Resume
@@ -635,21 +635,21 @@ ATS CHECKLIST ADVICE:
 
             {/* Upload Area */}
             {inputMode === 'upload' ? (
-              <div className="border-2 border-dashed border-[#CDC7AA] rounded-2xl p-8 sm:p-10 text-center bg-[#FAF3DF]/30 hover:bg-[#FAF3DF]/60 transition-colors flex flex-col items-center justify-center">
+              <div className="border-2 border-dashed border-[#CDC7AA] dark:border-white/15 rounded-2xl p-8 sm:p-10 text-center bg-[#FAF3DF]/30 dark:bg-[#12151E]/30 hover:bg-[#FAF3DF]/60 transition-colors flex flex-col items-center justify-center">
                 <div className="w-16 h-16 rounded-full bg-[#FFE600] flex items-center justify-center text-[#6A5F00] mb-3 shadow-sm">
                   <UploadCloud className="h-8 w-8" />
                 </div>
-                <h3 className="font-bold text-[#1E1C10] text-sm sm:text-base mb-1">
+                <h3 className="font-bold text-[#1E1C10] dark:text-[#F5F0E1] text-sm sm:text-base mb-1">
                   {fileName ? `Selected: ${fileName}` : 'Choose your resume file (PDF, DOCX, TXT)'}
                 </h3>
-                <p className="text-xs text-[#7C775F] max-w-sm mb-4">
+                <p className="text-xs text-[#7C775F] dark:text-[#8F8875] max-w-sm mb-4">
                   Standard tech placement formats supported. Max size 5MB.
                 </p>
 
-                <label className="cursor-pointer px-6 py-2.5 rounded-full bg-[#FFE600] text-[#1E1C10] text-xs font-black hover:bg-[#FDD835] transition-all shadow-sm border border-[#CDC7AA]/30 inline-flex items-center gap-2">
+                <label className="cursor-pointer px-6 py-2.5 rounded-full bg-[#FFE600] text-[#1E1C10] text-xs font-black hover:bg-[#FDD835] transition-all shadow-sm border border-[#CDC7AA]/30 dark:border-white/10 inline-flex items-center gap-2">
                   {isUploadingFile ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin text-[#6A5F00]" />
+                      <Loader2 className="h-4 w-4 animate-spin text-[#6A5F00] dark:text-[#FFE600]" />
                       Extracting PDF Text...
                     </>
                   ) : (
@@ -674,9 +674,9 @@ ATS CHECKLIST ADVICE:
                   onChange={(e) => setResumeText(e.target.value)}
                   placeholder="Paste your resume sections, skills, or bullet points here..."
                   rows={9}
-                  className="w-full bg-[#FAF3DF]/30 border border-[#CDC7AA] rounded-2xl p-4 text-xs sm:text-sm text-[#1E1C10] placeholder:text-[#9E9A82] focus:outline-none focus:border-[#6A5F00] font-mono leading-relaxed"
+                  className="w-full bg-[#FAF3DF]/30 dark:bg-[#12151E]/30 border border-[#CDC7AA] dark:border-white/15 rounded-2xl p-4 text-xs sm:text-sm text-[#1E1C10] dark:text-[#F5F0E1] placeholder:text-[#9E9A82] focus:outline-none focus:border-[#6A5F00] font-mono leading-relaxed"
                 />
-                <div className="flex justify-between items-center text-[11px] text-[#7C775F]">
+                <div className="flex justify-between items-center text-[11px] text-[#7C775F] dark:text-[#8F8875]">
                   <span>{resumeText.length} characters entered</span>
                   {resumeText && (
                     <button
@@ -691,9 +691,9 @@ ATS CHECKLIST ADVICE:
             )}
 
             {/* Run Analysis Button / Scanner State */}
-            <div className="mt-6 pt-6 border-t border-[#CDC7AA]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-xs text-[#7C775F]">
-                Targeting: <strong className="text-[#1E1C10]">{selectedRole.label}</strong>
+            <div className="mt-6 pt-6 border-t border-[#CDC7AA]/30 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="text-xs text-[#7C775F] dark:text-[#8F8875]">
+                Targeting: <strong className="text-[#1E1C10] dark:text-[#F5F0E1]">{selectedRole.label}</strong>
               </div>
 
               <button
@@ -701,13 +701,13 @@ ATS CHECKLIST ADVICE:
                 disabled={(!resumeText.trim() && !fileName) || isAnalyzing}
                 className={`w-full sm:w-auto px-8 py-3 rounded-full text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   (!resumeText.trim() && !fileName) || isAnalyzing
-                    ? 'bg-[#F4EEDA] text-[#7C775F] cursor-not-allowed'
+                    ? 'bg-[#F4EEDA] dark:bg-[#181C28] text-[#7C775F] dark:text-[#8F8875] cursor-not-allowed'
                     : 'bg-[#FFE600] text-[#1E1C10] hover:scale-105 shadow-md'
                 }`}
               >
                 {isAnalyzing ? (
                   <>
-                    <Sparkles className="h-4 w-4 animate-spin text-[#6A5F00]" />
+                    <Sparkles className="h-4 w-4 animate-spin text-[#6A5F00] dark:text-[#FFE600]" />
                     {analysisStep === 1
                       ? 'Parsing Document Structure...'
                       : analysisStep === 2
@@ -716,7 +716,7 @@ ATS CHECKLIST ADVICE:
                   </>
                 ) : (
                   <>
-                    <Sparkles className="h-4 w-4 text-[#6A5F00]" />
+                    <Sparkles className="h-4 w-4 text-[#6A5F00] dark:text-[#FFE600]" />
                     Run ATS Analysis
                     <ArrowRight className="h-4 w-4 ml-1" />
                   </>
@@ -731,7 +731,7 @@ ATS CHECKLIST ADVICE:
       {results && (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300">
           {/* Top Score Banner */}
-          <div className="bg-white border border-[#CDC7AA]/40 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
             {/* Circular Gauge */}
             <div className="flex items-center gap-5">
               <div className="relative w-24 h-24 shrink-0">
@@ -751,10 +751,10 @@ ATS CHECKLIST ADVICE:
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-2xl font-black text-[#1E1C10] font-heading">
+                  <span className="text-2xl font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading">
                     {currentScore}
                   </span>
-                  <span className="text-[10px] font-bold text-[#7C775F]">/ 100</span>
+                  <span className="text-[10px] font-bold text-[#7C775F] dark:text-[#8F8875]">/ 100</span>
                 </div>
               </div>
 
@@ -772,10 +772,10 @@ ATS CHECKLIST ADVICE:
                     {currentScore >= 75 ? 'ATS Ready & Strong' : currentScore >= 60 ? 'Competitive (Minor Fixes)' : 'Needs Revision'}
                   </span>
                 </div>
-                <h3 className="text-lg font-black text-[#1E1C10] font-heading">
+                <h3 className="text-lg font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading">
                   {selectedRole.label}
                 </h3>
-                <p className="text-xs text-[#7C775F] mt-0.5">
+                <p className="text-xs text-[#7C775F] dark:text-[#8F8875] mt-0.5">
                   Scanned: <strong>{results.fileName}</strong> • Scanned at {results.timestamp}
                 </p>
               </div>
@@ -784,32 +784,32 @@ ATS CHECKLIST ADVICE:
             {/* Quick Metrics & Download Action */}
             <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
               <div className="grid grid-cols-2 gap-3 w-full sm:w-auto text-center">
-                <div className="bg-[#FAF3DF] p-3 rounded-2xl border border-[#CDC7AA]/30">
-                  <span className="text-lg font-black text-[#006B5B]">
+                <div className="bg-[#FAF3DF] dark:bg-[#12151E] p-3 rounded-2xl border border-[#CDC7AA]/30 dark:border-white/10">
+                  <span className="text-lg font-black text-[#006B5B] dark:text-[#00F5D4]">
                     {allMatched.length}/{selectedRole.keywords.length}
                   </span>
-                  <p className="text-[10px] font-bold text-[#7C775F]">Keywords Matched</p>
+                  <p className="text-[10px] font-bold text-[#7C775F] dark:text-[#8F8875]">Keywords Matched</p>
                 </div>
-                <div className="bg-[#FAF3DF] p-3 rounded-2xl border border-[#CDC7AA]/30">
-                  <span className="text-lg font-black text-[#6A5F00]">
+                <div className="bg-[#FAF3DF] dark:bg-[#12151E] p-3 rounded-2xl border border-[#CDC7AA]/30 dark:border-white/10">
+                  <span className="text-lg font-black text-[#6A5F00] dark:text-[#FFE600]">
                     {allMissing.length}
                   </span>
-                  <p className="text-[10px] font-bold text-[#7C775F]">Skills to Add</p>
+                  <p className="text-[10px] font-bold text-[#7C775F] dark:text-[#8F8875]">Skills to Add</p>
                 </div>
               </div>
 
               <button
                 onClick={handleDownloadSummary}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#FAF3DF] hover:bg-[#FFE600] text-[#1E1C10] text-xs font-black border border-[#CDC7AA]/50 transition-all cursor-pointer shadow-sm"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] hover:bg-[#FFE600] text-[#1E1C10] dark:text-[#F5F0E1] text-xs font-black border border-[#CDC7AA]/50 dark:border-white/10 transition-all cursor-pointer shadow-sm"
               >
-                <Download className="h-4 w-4 text-[#6A5F00]" />
+                <Download className="h-4 w-4 text-[#6A5F00] dark:text-[#FFE600]" />
                 Export Report
               </button>
             </div>
           </div>
 
           {/* Interactive Navigation Tabs */}
-          <div className="flex items-center gap-2 border-b border-[#CDC7AA]/40 pb-2 overflow-x-auto">
+          <div className="flex items-center gap-2 border-b border-[#CDC7AA]/40 dark:border-white/10 pb-2 overflow-x-auto">
             {[
               { id: 'keywords', label: `Keyword Matcher (${allMatched.length}/${selectedRole.keywords.length})` },
               { id: 'checklist', label: 'ATS Format Checklist' },
@@ -822,7 +822,7 @@ ATS CHECKLIST ADVICE:
                 className={`px-4 py-2 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'bg-[#FFE600] text-[#1E1C10] shadow-sm'
-                    : 'text-[#7C775F] hover:bg-[#FAF3DF] hover:text-[#1E1C10]'
+                    : 'text-[#7C775F] dark:text-[#8F8875] hover:bg-[#FAF3DF] dark:hover:bg-[#181C28] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1]'
                 }`}
               >
                 {tab.label}
@@ -832,12 +832,12 @@ ATS CHECKLIST ADVICE:
 
           {/* ─── TAB 1: KEYWORD MATCHER ─── */}
           {activeTab === 'keywords' && (
-            <div className="bg-white border border-[#CDC7AA]/40 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
+            <div className="bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
               <div>
-                <h3 className="text-base font-black text-[#1E1C10] font-heading mb-1">
+                <h3 className="text-base font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading mb-1">
                   Target Technical Competency Breakdown
                 </h3>
-                <p className="text-xs text-[#7C775F]">
+                <p className="text-xs text-[#7C775F] dark:text-[#8F8875]">
                   Top hiring parsers score your resume by scanning for these exact industry keywords for {selectedRole.label}.
                 </p>
               </div>
@@ -862,7 +862,7 @@ ATS CHECKLIST ADVICE:
               </div>
 
               {/* Missing Priority Keywords */}
-              <div className="space-y-2 pt-2 border-t border-[#CDC7AA]/30">
+              <div className="space-y-2 pt-2 border-t border-[#CDC7AA]/30 dark:border-white/10">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-black text-[#C0392B]">
                     <AlertTriangle className="h-4 w-4 text-[#EF4444]" />
@@ -891,8 +891,8 @@ ATS CHECKLIST ADVICE:
               </div>
 
               {/* Add Custom Keyword */}
-              <div className="p-4 bg-[#FAF3DF] rounded-2xl border border-[#CDC7AA]/40 flex flex-col sm:flex-row items-center gap-3">
-                <Search className="h-4 w-4 text-[#7C775F] shrink-0" />
+              <div className="p-4 bg-[#FAF3DF] dark:bg-[#12151E] rounded-2xl border border-[#CDC7AA]/40 dark:border-white/10 flex flex-col sm:flex-row items-center gap-3">
+                <Search className="h-4 w-4 text-[#7C775F] dark:text-[#8F8875] shrink-0" />
                 <input
                   type="text"
                   value={newKeywordInput}
@@ -901,7 +901,7 @@ ATS CHECKLIST ADVICE:
                     if (e.key === 'Enter') handleAddKeyword(newKeywordInput);
                   }}
                   placeholder="Test other skills you have (e.g. AWS, GraphQL, Redux)..."
-                  className="w-full bg-white border border-[#CDC7AA] rounded-full px-4 py-2 text-xs text-[#1E1C10] focus:outline-none focus:border-[#6A5F00]"
+                  className="w-full bg-white dark:bg-[#141822] border border-[#CDC7AA] dark:border-white/15 rounded-full px-4 py-2 text-xs text-[#1E1C10] dark:text-[#F5F0E1] focus:outline-none focus:border-[#6A5F00]"
                 />
                 <button
                   onClick={() => handleAddKeyword(newKeywordInput)}
@@ -915,12 +915,12 @@ ATS CHECKLIST ADVICE:
 
           {/* ─── TAB 2: ATS CHECKLIST ─── */}
           {activeTab === 'checklist' && (
-            <div className="bg-white border border-[#CDC7AA]/40 rounded-3xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-sm space-y-4">
               <div>
-                <h3 className="text-base font-black text-[#1E1C10] font-heading mb-1">
+                <h3 className="text-base font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading mb-1">
                   ATS Structural Audit & Formatting Guide
                 </h3>
-                <p className="text-xs text-[#7C775F]">
+                <p className="text-xs text-[#7C775F] dark:text-[#8F8875]">
                   Click each parameter to view recommendations that prevent ATS parser rejections.
                 </p>
               </div>
@@ -962,11 +962,11 @@ ATS CHECKLIST ADVICE:
                   return (
                     <div
                       key={item.title}
-                      className="border border-[#CDC7AA]/40 rounded-2xl overflow-hidden transition-all"
+                      className="border border-[#CDC7AA]/40 dark:border-white/10 rounded-2xl overflow-hidden transition-all"
                     >
                       <button
                         onClick={() => setExpandedChecklist(isOpen ? null : idx)}
-                        className="w-full flex items-center justify-between p-4 bg-[#FAF3DF]/40 hover:bg-[#FAF3DF] transition-colors text-left cursor-pointer"
+                        className="w-full flex items-center justify-between p-4 bg-[#FAF3DF]/40 dark:bg-[#12151E]/40 hover:bg-[#FAF3DF] dark:hover:bg-[#181C28] transition-colors text-left cursor-pointer"
                       >
                         <div className="flex items-center gap-3">
                           {item.status === 'pass' ? (
@@ -974,7 +974,7 @@ ATS CHECKLIST ADVICE:
                           ) : (
                             <AlertTriangle className="h-4 w-4 text-[#EF4444] shrink-0" />
                           )}
-                          <span className="text-xs sm:text-sm font-bold text-[#1E1C10]">
+                          <span className="text-xs sm:text-sm font-bold text-[#1E1C10] dark:text-[#F5F0E1]">
                             {item.title}
                           </span>
                         </div>
@@ -989,15 +989,15 @@ ATS CHECKLIST ADVICE:
                             {item.badge}
                           </span>
                           {isOpen ? (
-                            <ChevronUp className="h-4 w-4 text-[#7C775F]" />
+                            <ChevronUp className="h-4 w-4 text-[#7C775F] dark:text-[#8F8875]" />
                           ) : (
-                            <ChevronDown className="h-4 w-4 text-[#7C775F]" />
+                            <ChevronDown className="h-4 w-4 text-[#7C775F] dark:text-[#8F8875]" />
                           )}
                         </div>
                       </button>
 
                       {isOpen && (
-                        <div className="p-4 bg-white border-t border-[#CDC7AA]/20 text-xs text-[#4B4731] leading-relaxed">
+                        <div className="p-4 bg-white dark:bg-[#141822] border-t border-[#CDC7AA]/20 dark:border-white/10 text-xs text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed">
                           {item.desc}
                         </div>
                       )}
@@ -1010,20 +1010,20 @@ ATS CHECKLIST ADVICE:
 
           {/* ─── TAB 3: AI STAR BULLET POLISHER ─── */}
           {activeTab === 'polisher' && (
-            <div className="bg-white border border-[#CDC7AA]/40 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
+            <div className="bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
               <div>
-                <h3 className="text-base font-black text-[#1E1C10] font-heading mb-1 flex items-center gap-2">
-                  <Wand2 className="h-4 w-4 text-[#6A5F00]" />
+                <h3 className="text-base font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading mb-1 flex items-center gap-2">
+                  <Wand2 className="h-4 w-4 text-[#6A5F00] dark:text-[#FFE600]" />
                   AI Resume Bullet Polisher (STAR Format)
                 </h3>
-                <p className="text-xs text-[#7C775F]">
+                <p className="text-xs text-[#7C775F] dark:text-[#8F8875]">
                   Paste any weak or average bullet point from your resume. Pal-AI will rewrite it into a high-impact, recruiter-approved achievement bullet.
                 </p>
               </div>
 
               {/* Input */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#1E1C10]">
+                <label className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1]">
                   Your Current Resume Bullet Point:
                 </label>
                 <div className="flex gap-2">
@@ -1032,14 +1032,14 @@ ATS CHECKLIST ADVICE:
                     value={polisherInput}
                     onChange={(e) => setPolisherInput(e.target.value)}
                     placeholder="e.g. Created a dashboard using React and fixed some issues..."
-                    className="flex-1 bg-[#FAF3DF]/40 border border-[#CDC7AA] rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-[#1E1C10] focus:outline-none focus:border-[#6A5F00]"
+                    className="flex-1 bg-[#FAF3DF]/40 dark:bg-[#12151E]/40 border border-[#CDC7AA] dark:border-white/15 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-[#1E1C10] dark:text-[#F5F0E1] focus:outline-none focus:border-[#6A5F00]"
                   />
                   <button
                     onClick={handleTransformBullet}
                     disabled={isPolishing || !polisherInput.trim()}
                     className="px-5 py-2.5 rounded-2xl bg-[#FFE600] text-[#1E1C10] text-xs font-black hover:bg-[#FDD835] transition-all cursor-pointer shrink-0 shadow-sm flex items-center gap-1.5 disabled:opacity-50"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[#6A5F00]" />
+                    <Sparkles className="h-3.5 w-3.5 text-[#6A5F00] dark:text-[#FFE600]" />
                     {isPolishing ? 'Polishing...' : 'Enhance with AI'}
                   </button>
                 </div>
@@ -1047,15 +1047,15 @@ ATS CHECKLIST ADVICE:
 
               {/* Polished Result Box */}
               {polishedOutput && (
-                <div className="p-5 rounded-2xl bg-[#FAF3DF] border border-[#FFE600] space-y-3 animate-in fade-in">
+                <div className="p-5 rounded-2xl bg-[#FAF3DF] dark:bg-[#12151E] border border-[#FFE600] space-y-3 animate-in fade-in">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-[#6A5F00] uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="text-xs font-black text-[#6A5F00] dark:text-[#FFE600] uppercase tracking-wider flex items-center gap-1.5">
                       <Sparkles className="h-3.5 w-3.5" />
                       Optimized STAR Bullet
                     </span>
                     <button
                       onClick={handleCopyPolished}
-                      className="flex items-center gap-1 text-xs font-bold text-[#1E1C10] hover:text-[#6A5F00] transition-colors cursor-pointer"
+                      className="flex items-center gap-1 text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] hover:text-[#6A5F00] transition-colors cursor-pointer"
                     >
                       {copiedText ? (
                         <>
@@ -1071,16 +1071,16 @@ ATS CHECKLIST ADVICE:
                     </button>
                   </div>
 
-                  <p className="text-xs sm:text-sm font-medium text-[#1E1C10] leading-relaxed bg-white p-3.5 rounded-xl border border-[#CDC7AA]/40 shadow-sm">
+                  <p className="text-xs sm:text-sm font-medium text-[#1E1C10] dark:text-[#F5F0E1] leading-relaxed bg-white dark:bg-[#141822] p-3.5 rounded-xl border border-[#CDC7AA]/40 dark:border-white/10 shadow-sm">
                     "{polishedOutput.star}"
                   </p>
 
                   <div className="flex items-center gap-2 flex-wrap pt-1">
-                    <span className="text-[11px] font-bold text-[#7C775F]">Quantified Gains:</span>
+                    <span className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875]">Quantified Gains:</span>
                     {polishedOutput.metrics.map((m) => (
                       <span
                         key={m}
-                        className="px-2.5 py-0.5 rounded-full bg-[#26FEDC]/30 text-[#006B5B] text-[10px] font-bold"
+                        className="px-2.5 py-0.5 rounded-full bg-[#26FEDC]/30 text-[#006B5B] dark:text-[#00F5D4] text-[10px] font-bold"
                       >
                         {m}
                       </span>
@@ -1091,7 +1091,7 @@ ATS CHECKLIST ADVICE:
 
               {/* Sample Templates */}
               <div className="pt-2">
-                <span className="text-xs font-bold text-[#7C775F] block mb-2">
+                <span className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875] block mb-2">
                   Or test with common fresher project phrases:
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -1103,7 +1103,7 @@ ATS CHECKLIST ADVICE:
                     <button
                       key={preset}
                       onClick={() => setPolisherInput(preset)}
-                      className="px-3 py-1 rounded-full bg-[#FAF3DF] hover:bg-[#FFE600]/30 text-[#4B4731] hover:text-[#1E1C10] text-[11px] font-bold border border-[#CDC7AA]/40 transition-all text-left cursor-pointer"
+                      className="px-3 py-1 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] hover:bg-[#FFE600]/30 text-[#4B4731] dark:text-[#C4BDA8] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1] text-[11px] font-bold border border-[#CDC7AA]/40 dark:border-white/10 transition-all text-left cursor-pointer"
                     >
                       "{preset}"
                     </button>
@@ -1115,13 +1115,13 @@ ATS CHECKLIST ADVICE:
 
           {/* ─── TAB 4: AI RECRUITER INSIGHTS ─── */}
           {activeTab === 'ai' && (
-            <div className="bg-white border border-[#CDC7AA]/40 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
+            <div className="bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
               <div>
-                <h3 className="text-base font-black text-[#1E1C10] font-heading mb-1 flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-[#6A5F00]" />
+                <h3 className="text-base font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading mb-1 flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-[#6A5F00] dark:text-[#FFE600]" />
                   Gemini AI Deep Recruiter Evaluation
                 </h3>
-                <p className="text-xs text-[#7C775F]">
+                <p className="text-xs text-[#7C775F] dark:text-[#8F8875]">
                   Comprehensive analysis generated by AI acting as a campus placement technical recruiter.
                 </p>
               </div>
@@ -1130,11 +1130,11 @@ ATS CHECKLIST ADVICE:
                 <div className="space-y-5">
                   {/* Summary */}
                   {results.aiFeedback.summary && (
-                    <div className="p-4 bg-[#FAF3DF] border border-[#CDC7AA]/50 rounded-2xl">
-                      <span className="text-xs font-bold text-[#6A5F00] uppercase tracking-wider block mb-1">
+                    <div className="p-4 bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/50 dark:border-white/10 rounded-2xl">
+                      <span className="text-xs font-bold text-[#6A5F00] dark:text-[#FFE600] uppercase tracking-wider block mb-1">
                         Executive Summary
                       </span>
-                      <p className="text-xs sm:text-sm text-[#1E1C10] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#1E1C10] dark:text-[#F5F0E1] leading-relaxed">
                         {results.aiFeedback.summary}
                       </p>
                     </div>
@@ -1143,14 +1143,14 @@ ATS CHECKLIST ADVICE:
                   {/* Section Scores if available */}
                   {results.aiFeedback.sectionScores && (
                     <div>
-                      <h4 className="text-xs font-bold text-[#1E1C10] uppercase tracking-wider mb-2">
+                      <h4 className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] uppercase tracking-wider mb-2">
                         Section Competency Breakdown
                       </h4>
                       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                         {Object.entries(results.aiFeedback.sectionScores).map(([sec, sc]) => (
-                          <div key={sec} className="bg-[#FAF3DF]/60 p-3 rounded-xl border border-[#CDC7AA]/30 text-center">
-                            <span className="text-[11px] font-bold text-[#7C775F] capitalize block">{sec}</span>
-                            <span className="text-lg font-black text-[#1E1C10] mt-0.5 block">{sc}%</span>
+                          <div key={sec} className="bg-[#FAF3DF]/60 dark:bg-[#12151E]/60 p-3 rounded-xl border border-[#CDC7AA]/30 dark:border-white/10 text-center">
+                            <span className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875] capitalize block">{sec}</span>
+                            <span className="text-lg font-black text-[#1E1C10] dark:text-[#F5F0E1] mt-0.5 block">{sc}%</span>
                           </div>
                         ))}
                       </div>
@@ -1166,7 +1166,7 @@ ATS CHECKLIST ADVICE:
                       </span>
                       <ul className="space-y-1.5">
                         {results.aiFeedback.strengths.map((str, idx) => (
-                          <li key={idx} className="text-xs text-[#1E1C10] flex items-start gap-2">
+                          <li key={idx} className="text-xs text-[#1E1C10] dark:text-[#F5F0E1] flex items-start gap-2">
                             <span className="text-[#16A34A] font-bold">•</span>
                             <span>{str}</span>
                           </li>
@@ -1181,7 +1181,7 @@ ATS CHECKLIST ADVICE:
                       </span>
                       <ul className="space-y-1.5">
                         {results.aiFeedback.improvements.map((imp, idx) => (
-                          <li key={idx} className="text-xs text-[#1E1C10] flex items-start gap-2">
+                          <li key={idx} className="text-xs text-[#1E1C10] dark:text-[#F5F0E1] flex items-start gap-2">
                             <span className="text-[#B45309] font-bold">•</span>
                             <span>{imp}</span>
                           </li>
@@ -1191,7 +1191,7 @@ ATS CHECKLIST ADVICE:
                   </div>
                 </div>
               ) : (
-                <div className="text-center py-6 text-xs text-[#7C775F]">
+                <div className="text-center py-6 text-xs text-[#7C775F] dark:text-[#8F8875]">
                   Run an ATS scan with the backend connected to see full Gemini AI recruiter notes.
                 </div>
               )}

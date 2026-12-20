@@ -8,7 +8,7 @@ export function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#FFF9E9] text-[#1E1C10] p-3 sm:p-4 gap-4">
+    <div className="flex h-screen overflow-hidden bg-[#FFF9E9] dark:bg-[#0B0D12] text-[#1E1C10] dark:text-[#F5F0E1] p-3 sm:p-4 gap-4">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden transition-all duration-300 relative rounded-3xl bg-transparent">

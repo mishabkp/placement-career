@@ -1,8 +1,9 @@
-import { Menu, Bell, Search, LogOut, GraduationCap, ChevronDown } from 'lucide-react';
+import { Menu, Bell, Search, LogOut, GraduationCap, ChevronDown, Sun, Moon } from 'lucide-react';
 import { mockNotifications } from '../../data/mockData';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '../../hooks/useTheme';
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -22,6 +23,7 @@ export function Header({ onMenuClick }: HeaderProps) {
   const [showBranchMenu, setShowBranchMenu] = useState(false);
   const { user, isFaculty, logout, studentBranch, setStudentBranch } = useAuth();
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
   const unreadCount = mockNotifications.length;
 
   const currentBranchObj = BRANCH_OPTIONS.find((b) => b.id === studentBranch) || BRANCH_OPTIONS[0];
@@ -35,13 +37,13 @@ export function Header({ onMenuClick }: HeaderProps) {
 
   return (
     <header
-      className="h-[68px] flex items-center justify-between px-4 lg:px-6 flex-shrink-0 sticky top-0 z-20 bg-white/60 backdrop-blur-xl border border-[#CDC7AA]/40 shadow-sm rounded-3xl"
+      className="h-[68px] flex items-center justify-between px-4 lg:px-6 flex-shrink-0 sticky top-0 z-20 bg-white/60 dark:bg-[#141822]/80 backdrop-blur-xl border border-[#CDC7AA]/40 dark:border-white/10 shadow-sm rounded-3xl transition-colors"
     >
       {/* Left: Mobile Toggle & Stitch Search bar */}
       <div className="flex items-center gap-3">
         <button
           onClick={onMenuClick}
-          className="lg:hidden p-2 rounded-xl bg-[#F4EEDA] text-[#4B4731] hover:text-[#1E1C10] hover:bg-[#EEE8D4] transition-colors"
+          className="lg:hidden p-2 rounded-xl bg-[#F4EEDA] dark:bg-[#1E2332] text-[#4B4731] dark:text-[#C4BDA8] hover:text-[#1E1C10] dark:hover:text-white hover:bg-[#EEE8D4] dark:hover:bg-[#262C3F] transition-colors"
           aria-label="Open menu"
         >
           <Menu className="h-5 w-5" />
@@ -49,37 +51,47 @@ export function Header({ onMenuClick }: HeaderProps) {
 
         {/* Search matching Stitch rounded-full design */}
         <div
-          className="hidden sm:flex items-center gap-2.5 bg-[#F4EEDA] border-2 border-[#CDC7AA]/60 rounded-full px-4 py-1.5 w-64 lg:w-80 focus-within:border-[#6A5F00] focus-within:bg-white transition-all shadow-inner"
+          className="hidden sm:flex items-center gap-2.5 bg-[#F4EEDA] dark:bg-[#181C28] border-2 border-[#CDC7AA]/60 dark:border-white/10 rounded-full px-4 py-1.5 w-64 lg:w-80 focus-within:border-[#6A5F00] dark:focus-within:border-[#FFE600] focus-within:bg-white dark:focus-within:bg-[#1E2332] transition-all shadow-inner"
         >
-          <Search className="h-4 w-4 text-[#7C775F] flex-shrink-0" />
+          <Search className="h-4 w-4 text-[#7C775F] dark:text-[#8F8875] flex-shrink-0" />
           <input
             type="text"
             placeholder="Search paths, skills... (⌘K)"
-            className="bg-transparent text-xs text-[#1E1C10] placeholder:text-[#7C775F] font-medium focus:outline-none w-full"
+            className="bg-transparent text-xs text-[#1E1C10] dark:text-[#F5F0E1] placeholder:text-[#7C775F] dark:placeholder:text-[#8F8875] font-medium focus:outline-none w-full"
           />
         </div>
       </div>
 
-      {/* Right: Branch Selector, Role indicator, Notifications & User Profile */}
+      {/* Right: Theme Toggle, Branch Selector, Role indicator, Notifications & User Profile */}
       <div className="flex items-center gap-2.5">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          className="w-9 h-9 rounded-full bg-[#FAF3DF] dark:bg-[#181C28] hover:bg-[#F4EEDA] dark:hover:bg-[#1E2332] border border-[#CDC7AA]/60 dark:border-white/10 flex items-center justify-center text-[#1E1C10] dark:text-[#FFE600] transition-all shadow-sm cursor-pointer"
+        >
+          {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        </button>
+
         {/* Branch Switcher Pill for Students */}
         {!isFaculty && (
           <div className="relative">
             <button
               onClick={() => setShowBranchMenu(!showBranchMenu)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF3DF] hover:bg-[#F4EEDA] border border-[#CDC7AA]/60 text-xs font-bold text-[#1E1C10] transition-all shadow-sm cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF3DF] dark:bg-[#181C28] hover:bg-[#F4EEDA] dark:hover:bg-[#1E2332] border border-[#CDC7AA]/60 dark:border-white/10 text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] transition-all shadow-sm cursor-pointer"
               title="Change your engineering branch"
             >
               <span>{currentBranchObj.icon}</span>
               <span className="hidden md:inline">{currentBranchObj.id}</span>
-              <ChevronDown className="h-3 w-3 text-[#7C775F]" />
+              <ChevronDown className="h-3 w-3 text-[#7C775F] dark:text-[#8F8875]" />
             </button>
 
             {showBranchMenu && (
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setShowBranchMenu(false)} />
-                <div className="absolute right-0 mt-2 w-52 bg-white border border-[#CDC7AA] rounded-2xl z-20 overflow-hidden shadow-2xl p-1.5 animate-in fade-in zoom-in duration-150 text-xs">
-                  <div className="p-2 border-b border-[#CDC7AA]/30 text-[10px] font-bold text-[#7C775F] uppercase">
+                <div className="absolute right-0 mt-2 w-52 bg-white dark:bg-[#141822] border border-[#CDC7AA] dark:border-white/15 rounded-2xl z-20 overflow-hidden shadow-2xl p-1.5 animate-in fade-in zoom-in duration-150 text-xs">
+                  <div className="p-2 border-b border-[#CDC7AA]/30 dark:border-white/10 text-[10px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase">
                     Select Your Branch
                   </div>
                   <div className="py-1 space-y-0.5">
@@ -93,7 +105,7 @@ export function Header({ onMenuClick }: HeaderProps) {
                         className={`w-full px-3 py-2 text-left rounded-xl font-bold flex items-center justify-between transition-colors cursor-pointer ${
                           studentBranch === b.id
                             ? 'bg-[#FFE600] text-[#1E1C10]'
-                            : 'hover:bg-[#FAF3DF] text-[#1E1C10]'
+                            : 'hover:bg-[#FAF3DF] dark:hover:bg-white/10 text-[#1E1C10] dark:text-[#F5F0E1]'
                         }`}
                       >
                         <span className="flex items-center gap-2">
@@ -111,16 +123,16 @@ export function Header({ onMenuClick }: HeaderProps) {
         )}
 
         {/* Role Badge */}
-        <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3DF] border border-[#CDC7AA]/50 text-xs font-bold">
+        <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3DF] dark:bg-[#181C28] border border-[#CDC7AA]/50 dark:border-white/10 text-xs font-bold">
           {isFaculty ? (
             <>
-              <GraduationCap className="h-3.5 w-3.5 text-[#726600]" />
-              <span className="text-[#726600]">TPO Officer</span>
+              <GraduationCap className="h-3.5 w-3.5 text-[#726600] dark:text-[#FFE600]" />
+              <span className="text-[#726600] dark:text-[#FFE600]">TPO Officer</span>
             </>
           ) : (
             <>
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="text-[#4B4731]">Student</span>
+              <span className="text-[#4B4731] dark:text-[#C4BDA8]">Student</span>
             </>
           )}
         </div>
@@ -130,12 +142,12 @@ export function Header({ onMenuClick }: HeaderProps) {
           <div className="relative">
             <button
               onClick={() => setShowNotif(!showNotif)}
-              className="relative w-10 h-10 rounded-full bg-[#F4EEDA] border border-[#CDC7AA]/50 flex items-center justify-center text-[#1E1C10] hover:bg-[#EEE8D4] transition-colors cursor-pointer"
+              className="relative w-10 h-10 rounded-full bg-[#F4EEDA] dark:bg-[#181C28] border border-[#CDC7AA]/50 dark:border-white/10 flex items-center justify-center text-[#1E1C10] dark:text-[#F5F0E1] hover:bg-[#EEE8D4] dark:hover:bg-[#1E2332] transition-colors cursor-pointer"
               aria-label="Toggle notifications"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-[#FF6B6B] rounded-full border-2 border-[#FFF9E9]" />
+                <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-[#FF6B6B] rounded-full border-2 border-[#FFF9E9] dark:border-[#181C28]" />
               )}
             </button>
 
@@ -143,10 +155,10 @@ export function Header({ onMenuClick }: HeaderProps) {
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setShowNotif(false)} />
                 <div
-                  className="absolute right-0 mt-2 w-80 bg-white border border-[#CDC7AA] rounded-2xl z-20 overflow-hidden shadow-2xl p-2 animate-in fade-in zoom-in duration-150"
+                  className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#141822] border border-[#CDC7AA] dark:border-white/15 rounded-2xl z-20 overflow-hidden shadow-2xl p-2 animate-in fade-in zoom-in duration-150"
                 >
-                  <div className="p-3 border-b border-[#CDC7AA]/30 flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1E1C10]">Notifications</span>
+                  <div className="p-3 border-b border-[#CDC7AA]/30 dark:border-white/10 flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1]">Notifications</span>
                     <span className="text-[10px] bg-[#FFE600] text-[#726600] font-bold px-2 py-0.5 rounded-full">
                       {unreadCount} new
                     </span>
@@ -155,10 +167,10 @@ export function Header({ onMenuClick }: HeaderProps) {
                     {mockNotifications.map((n) => (
                       <div
                         key={n.id}
-                        className="p-2.5 rounded-xl hover:bg-[#FAF3DF] transition-colors text-xs space-y-0.5"
+                        className="p-2.5 rounded-xl hover:bg-[#FAF3DF] dark:hover:bg-white/5 transition-colors text-xs space-y-0.5"
                       >
-                        <p className="text-[11px] text-[#1E1C10] leading-snug font-semibold">{n.message}</p>
-                        <span className="text-[9px] text-[#7C775F]">{n.timestamp}</span>
+                        <p className="text-[11px] text-[#1E1C10] dark:text-[#F5F0E1] leading-snug font-semibold">{n.message}</p>
+                        <span className="text-[9px] text-[#7C775F] dark:text-[#8F8875]">{n.timestamp}</span>
                       </div>
                     ))}
                   </div>
@@ -172,7 +184,7 @@ export function Header({ onMenuClick }: HeaderProps) {
         <div className="relative">
           <button
             onClick={() => setShowProfileMenu(!showProfileMenu)}
-            className="w-10 h-10 rounded-full bg-[#FFE600] border border-[#CDC7AA] flex items-center justify-center shadow-sm text-[#726600] font-bold text-xs hover:scale-105 transition-transform"
+            className="w-10 h-10 rounded-full bg-[#FFE600] border border-[#CDC7AA] dark:border-white/20 flex items-center justify-center shadow-sm text-[#726600] font-bold text-xs hover:scale-105 transition-transform"
             aria-label="User account"
           >
             {user.initials}
@@ -181,17 +193,17 @@ export function Header({ onMenuClick }: HeaderProps) {
           {showProfileMenu && (
             <>
               <div className="fixed inset-0 z-10" onClick={() => setShowProfileMenu(false)} />
-              <div className="absolute right-0 mt-2 w-56 bg-white border border-[#CDC7AA] rounded-2xl z-20 overflow-hidden shadow-2xl p-2 animate-in fade-in zoom-in duration-150 text-xs">
-                <div className="p-2.5 border-b border-[#CDC7AA]/30">
-                  <p className="font-bold text-[#1E1C10]">{user.name}</p>
-                  <p className="text-[11px] text-[#726600] font-semibold">{user.track}</p>
-                  <p className="text-[10px] text-[#7C775F] truncate">{user.email}</p>
+              <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#141822] border border-[#CDC7AA] dark:border-white/15 rounded-2xl z-20 overflow-hidden shadow-2xl p-2 animate-in fade-in zoom-in duration-150 text-xs">
+                <div className="p-2.5 border-b border-[#CDC7AA]/30 dark:border-white/10">
+                  <p className="font-bold text-[#1E1C10] dark:text-[#F5F0E1]">{user.name}</p>
+                  <p className="text-[11px] text-[#726600] dark:text-[#FFE600] font-semibold">{user.track}</p>
+                  <p className="text-[10px] text-[#7C775F] dark:text-[#8F8875] truncate">{user.email}</p>
                 </div>
 
                 <div className="py-1 space-y-0.5">
                   <button
                     onClick={handleLogout}
-                    className="w-full px-3 py-2 text-left rounded-xl hover:bg-red-50 text-red-600 font-medium flex items-center gap-2 transition-colors"
+                    className="w-full px-3 py-2 text-left rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40 text-red-600 dark:text-red-400 font-medium flex items-center gap-2 transition-colors"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     <span>Logout</span>

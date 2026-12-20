@@ -40,8 +40,8 @@ export function Button({
       'hover:scale-105 active:scale-95',
     ),
     secondary: cn(
-      'bg-[#F4EEDA] text-[#1E1C10] border border-[#CDC7AA]',
-      'hover:bg-[#EEE8D4] hover:scale-102 active:scale-98',
+      'bg-[#F4EEDA] dark:bg-[#181C28] text-[#1E1C10] dark:text-[#F5F0E1] border border-[#CDC7AA] dark:border-white/15',
+      'hover:bg-[#EEE8D4] dark:hover:bg-[#252B3D] hover:scale-102 active:scale-98',
     ),
     teal: cn(
       'bg-[#00F5D4] text-[#1A1A1A] border border-[#00DFBC]',
@@ -56,16 +56,16 @@ export function Button({
       'shadow-sm hover:bg-black hover:scale-105 active:scale-95',
     ),
     outline: cn(
-      'bg-transparent text-[#1E1C10] border-2 border-[#CDC7AA]',
-      'hover:bg-[#FAF3DF] active:scale-98',
+      'bg-transparent text-[#1E1C10] dark:text-[#F5F0E1] border-2 border-[#CDC7AA] dark:border-white/15',
+      'hover:bg-[#FAF3DF] dark:hover:bg-[#181C28] active:scale-98',
     ),
     ghost: cn(
-      'bg-transparent text-[#4B4731]',
-      'hover:bg-[#F4EEDA] hover:text-[#1E1C10]',
+      'bg-transparent text-[#4B4731] dark:text-[#C4BDA8]',
+      'hover:bg-[#F4EEDA] dark:hover:bg-[#1E2332] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1]',
     ),
     white: cn(
-      'bg-white text-[#1E1C10] border border-[#CDC7AA]',
-      'shadow-sm hover:bg-[#FAF3DF]',
+      'bg-white dark:bg-[#141822] text-[#1E1C10] dark:text-[#F5F0E1] border border-[#CDC7AA] dark:border-white/15',
+      'shadow-sm hover:bg-[#FAF3DF] dark:hover:bg-[#181C28]',
     ),
     danger: cn(
       'bg-[#FF6B6B] text-white shadow-sm',

@@ -119,7 +119,7 @@ function NavItemLink({
           collapsed ? 'px-0 py-2.5 justify-center' : 'px-3.5 py-2.5',
           isActive
             ? 'bg-[#FFE600] text-[#726600] font-bold shadow-[0_2px_8px_rgba(106,95,0,0.18)]'
-            : 'text-[#4B4731] hover:bg-[#EEE8D4] hover:text-[#1E1C10]',
+            : 'text-[#4B4731] dark:text-[#C4BDA8] hover:bg-[#EEE8D4] dark:hover:bg-[#252B3D] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1]',
         )
       }
     >
@@ -128,7 +128,7 @@ function NavItemLink({
           <span
             className={cn(
               'flex-shrink-0 transition-transform duration-200',
-              isActive ? 'text-[#726600]' : 'group-hover:scale-105',
+              isActive ? 'text-[#726600] dark:text-[#FFE600]' : 'group-hover:scale-105',
             )}
           >
             {item.icon}
@@ -136,7 +136,7 @@ function NavItemLink({
 
           {!collapsed && (
             <>
-              <span className={cn('flex-1 truncate', isActive ? 'text-[#726600] font-bold' : '')}>
+              <span className={cn('flex-1 truncate', isActive ? 'text-[#726600] dark:text-[#FFE600] font-bold' : '')}>
                 {item.label}
               </span>
               {item.badge && (
@@ -144,7 +144,7 @@ function NavItemLink({
                   className={cn(
                     'text-[9px] font-bold px-2 py-0.5 rounded-full tracking-wider',
                     isActive
-                      ? 'bg-white text-[#726600] shadow-sm'
+                      ? 'bg-white dark:bg-[#141822] text-[#726600] dark:text-[#FFE600] shadow-sm'
                       : 'bg-[#FFE600]/40 text-[#726600]',
                   )}
                 >
@@ -188,7 +188,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           'fixed top-0 left-0 z-40 h-full lg:h-auto flex flex-col',
           'transition-all duration-300 ease-in-out',
           'lg:translate-x-0 lg:static lg:z-auto',
-          'bg-white/80 backdrop-blur-xl border border-[#CDC7AA]/40 text-[#1E1C10] shadow-xl',
+          'bg-white/80 dark:bg-[#141822]/80 backdrop-blur-xl border border-[#CDC7AA]/40 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1] shadow-xl',
           'rounded-none lg:rounded-3xl',
           isOpen ? 'translate-x-0' : '-translate-x-full',
           collapsed ? 'w-[70px]' : 'w-[264px]',
@@ -197,20 +197,20 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         {/* ─── Logo Area (Placement Pal) ─── */}
         <div
           className={cn(
-            'flex items-center h-[68px] flex-shrink-0 border-b border-[#CDC7AA]/30 relative',
+            'flex items-center h-[68px] flex-shrink-0 border-b border-[#CDC7AA]/30 dark:border-white/10 relative',
             collapsed ? 'justify-center px-0' : 'justify-between px-5',
           )}
         >
           <div className={cn('flex items-center gap-3', collapsed && 'justify-center')}>
-            <div className="w-9 h-9 bg-[#FFE600] border border-[#CDC7AA] rounded-2xl flex items-center justify-center text-[#726600] shadow-sm flex-shrink-0">
+            <div className="w-9 h-9 bg-[#FFE600] border border-[#CDC7AA] dark:border-white/15 rounded-2xl flex items-center justify-center text-[#726600] shadow-sm flex-shrink-0">
               <Sparkles className="h-5 w-5" />
             </div>
             {!collapsed && (
               <div>
-                <span className="text-sm font-extrabold text-[#1E1C10] tracking-tight block leading-tight font-heading">
+                <span className="text-sm font-extrabold text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight block leading-tight font-heading">
                   Placement Pal
                 </span>
-                <span className="block text-[10px] text-[#726600] font-bold tracking-wider uppercase">
+                <span className="block text-[10px] text-[#726600] dark:text-[#FFE600] font-bold tracking-wider uppercase">
                   {isFaculty ? 'TPO Admin Portal' : 'AI Placement Platform'}
                 </span>
               </div>
@@ -221,7 +221,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           <button
             onClick={onClose}
             className={cn(
-              'lg:hidden p-1.5 rounded-xl text-[#7C775F] hover:text-[#1E1C10] hover:bg-[#EEE8D4] transition-colors',
+              'lg:hidden p-1.5 rounded-xl text-[#7C775F] dark:text-[#8F8875] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1] hover:bg-[#EEE8D4] dark:hover:bg-[#252B3D] transition-colors',
               collapsed && 'hidden',
             )}
           >
@@ -234,7 +234,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           {currentNavGroups.map((group) => (
             <div key={group.group} className="space-y-1">
               {!collapsed ? (
-                <div className="px-3 pb-1 text-[10px] font-extrabold tracking-wider text-[#7C775F] uppercase">
+                <div className="px-3 pb-1 text-[10px] font-extrabold tracking-wider text-[#7C775F] dark:text-[#8F8875] uppercase">
                   {group.group}
                 </div>
               ) : (
@@ -256,9 +256,9 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         </div>
 
         {/* ─── Bottom User Profile / Role Pill Card ─── */}
-        <div className="p-3 border-t border-[#CDC7AA]/30 space-y-2">
+        <div className="p-3 border-t border-[#CDC7AA]/30 dark:border-white/10 space-y-2">
           {!collapsed ? (
-            <div className="p-2.5 rounded-2xl bg-[#F4EEDA] border border-[#CDC7AA]/50 shadow-sm space-y-2">
+            <div className="p-2.5 rounded-2xl bg-[#F4EEDA] dark:bg-[#181C28] border border-[#CDC7AA]/50 dark:border-white/10 shadow-sm space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
@@ -270,17 +270,17 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                     {user.initials}
                   </div>
                   <div className="truncate">
-                    <div className="text-xs font-bold text-[#1E1C10] truncate flex items-center gap-1.5">
+                    <div className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] truncate flex items-center gap-1.5">
                       <span>{user.name}</span>
                     </div>
-                    <div className="text-[10px] text-[#726600] font-semibold truncate">
+                    <div className="text-[10px] text-[#726600] dark:text-[#FFE600] font-semibold truncate">
                       {user.track}
                     </div>
                   </div>
                 </div>
                 <button
                   onClick={() => setCollapsed(true)}
-                  className="p-1 rounded-lg text-[#7C775F] hover:text-[#1E1C10] hover:bg-[#EEE8D4] transition-colors flex-shrink-0"
+                  className="p-1 rounded-lg text-[#7C775F] dark:text-[#8F8875] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1] hover:bg-[#EEE8D4] dark:hover:bg-[#252B3D] transition-colors flex-shrink-0"
                   title="Collapse sidebar"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -288,10 +288,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
               </div>
 
               {/* Role indicator */}
-              <div className="pt-1.5 border-t border-[#CDC7AA]/40 flex items-center justify-between text-[10px] font-bold">
+              <div className="pt-1.5 border-t border-[#CDC7AA]/40 dark:border-white/10 flex items-center justify-between text-[10px] font-bold">
                 <span className={cn(
                   'px-2 py-0.5 rounded-full',
-                  isFaculty ? 'bg-[#FFE600] text-[#726600]' : 'bg-[#EEE8D4] text-[#4B4731]'
+                  isFaculty ? 'bg-[#FFE600] text-[#726600]' : 'bg-[#EEE8D4] dark:bg-[#1E2332] text-[#4B4731] dark:text-[#C4BDA8]'
                 )}>
                   {isFaculty ? 'TPO Mode' : 'Student Mode'}
                 </span>
@@ -310,7 +310,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
               </div>
               <button
                 onClick={() => setCollapsed(false)}
-                className="p-2 rounded-xl text-[#7C775F] hover:text-[#1E1C10] hover:bg-[#EEE8D4] transition-colors"
+                className="p-2 rounded-xl text-[#7C775F] dark:text-[#8F8875] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1] hover:bg-[#EEE8D4] dark:hover:bg-[#252B3D] transition-colors"
                 title="Expand sidebar"
               >
                 <ChevronRight className="h-4 w-4" />

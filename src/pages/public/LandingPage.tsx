@@ -93,19 +93,19 @@ export default function LandingPage() {
   const avgCtc = useCounter(15, 1500, statsVisible);
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-[#FFF9E9] text-[#1E1C10] selection:bg-[#FFE600] selection:text-[#1A1A1A]">
+    <div className="min-h-screen flex flex-col font-sans bg-[#FFF9E9] dark:bg-[#0B0D12] text-[#1E1C10] dark:text-[#F5F0E1] selection:bg-[#FFE600] selection:text-[#1A1A1A] transition-colors">
       <PublicNavbar />
 
       {/* ══════════════ 1. HERO SCROLL ANIMATION SECTION ══════════════ */}
       <HeroScrollAnimation />
 
       {/* ══════════════ 2. TOP CAMPUS RECRUITERS TICKER ══════════════ */}
-      <section className="py-8 bg-[#FAF3DF]/80 border-y border-[#CDC7AA]/40 overflow-hidden">
+      <section className="py-8 bg-[#FAF3DF]/80 dark:bg-[#12151E]/90 border-y border-[#CDC7AA]/40 dark:border-white/10 overflow-hidden">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="shrink-0 flex items-center gap-2">
-              <Building2 className="h-5 w-5 text-[#6A5F00]" />
-              <span className="font-heading text-xs font-black uppercase tracking-wider text-[#1E1C10]">
+              <Building2 className="h-5 w-5 text-[#6A5F00] dark:text-[#FFE600]" />
+              <span className="font-heading text-xs font-black uppercase tracking-wider text-[#1E1C10] dark:text-[#F5F0E1]">
                 Active Recruiter Drives:
               </span>
             </div>
@@ -113,9 +113,9 @@ export default function LandingPage() {
               {RECRUITER_DRIVES.map((d) => (
                 <div
                   key={d.name}
-                  className="px-4 py-2 rounded-full bg-white border border-[#CDC7AA]/40 shadow-xs flex items-center gap-2.5 transition-transform hover:scale-105"
+                  className="px-4 py-2 rounded-full bg-white dark:bg-[#181C28] border border-[#CDC7AA]/40 dark:border-white/10 shadow-xs flex items-center gap-2.5 transition-transform hover:scale-105"
                 >
-                  <span className="font-black text-xs text-[#1E1C10]">{d.name}</span>
+                  <span className="font-black text-xs text-[#1E1C10] dark:text-[#F5F0E1]">{d.name}</span>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${d.bg} ${d.text}`}>
                     {d.ctc}
                   </span>
@@ -138,13 +138,13 @@ export default function LandingPage() {
         <div className="absolute bottom-1/3 right-10 w-80 h-80 bg-[#FF6B6B]/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md text-[#6A5F00] font-black text-xs border border-[#CDC7AA]/50 shadow-xs inline-block mb-3">
+          <span className="px-4 py-1.5 rounded-full bg-white/80 dark:bg-[#181C28]/80 backdrop-blur-md text-[#6A5F00] dark:text-[#FFE600] font-black text-xs border border-[#CDC7AA]/50 dark:border-white/10 shadow-xs inline-block mb-3">
             THE 4-PILLAR INTELLIGENCE ENGINE
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-[#1E1C10] tracking-tight">
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">
             Everything You Need to Get Placed
           </h2>
-          <p className="text-sm sm:text-base text-[#4B4731] font-medium mt-2">
+          <p className="text-sm sm:text-base text-[#4B4731] dark:text-[#C4BDA8] font-medium mt-2">
             No fragmented tools. Placement Pal combines resume vetting, live mock tests, coding streaks, and campus recruiter alignments in one joyful dashboard.
           </p>
         </div>
@@ -174,14 +174,14 @@ export default function LandingPage() {
             </div>
 
             {/* Bottom Frosted Glass Card Panel */}
-            <div className="relative z-10 m-3 p-5 rounded-2xl bg-white/85 backdrop-blur-xl border border-white/70 shadow-lg group-hover:bg-white/95 transition-all duration-300">
-              <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] leading-snug">
+            <div className="relative z-10 m-3 p-5 rounded-2xl bg-white/85 dark:bg-[#141822]/90 backdrop-blur-xl border border-white/70 dark:border-white/15 shadow-lg group-hover:bg-white/95 dark:group-hover:bg-[#181C28]/95 transition-all duration-300">
+              <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1] leading-snug">
                 ATS Scanner & Auditor
               </h3>
-              <p className="text-xs text-[#4B4731] leading-relaxed font-medium mt-1.5">
+              <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed font-medium mt-1.5">
                 Scans your PDF resume against Tier-1 SDE job descriptions. Auto-suggests quantified bullet metrics that bypass recruiter filters.
               </p>
-              <div className="pt-3.5 mt-3.5 border-t border-[#CDC7AA]/40 flex items-center justify-between text-xs font-black text-[#6A5F00]">
+              <div className="pt-3.5 mt-3.5 border-t border-[#CDC7AA]/40 dark:border-white/10 flex items-center justify-between text-xs font-black text-[#6A5F00] dark:text-[#FFE600]">
                 <span>Test Resume Scanner</span>
                 <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
@@ -212,14 +212,14 @@ export default function LandingPage() {
             </div>
 
             {/* Bottom Frosted Glass Card Panel */}
-            <div className="relative z-10 m-3 p-5 rounded-2xl bg-white/85 backdrop-blur-xl border border-white/70 shadow-lg group-hover:bg-white/95 transition-all duration-300">
-              <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] leading-snug">
+            <div className="relative z-10 m-3 p-5 rounded-2xl bg-white/85 dark:bg-[#141822]/90 backdrop-blur-xl border border-white/70 dark:border-white/15 shadow-lg group-hover:bg-white/95 dark:group-hover:bg-[#181C28]/95 transition-all duration-300">
+              <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1] leading-snug">
                 AI Voice & Tech Mocks
               </h3>
-              <p className="text-xs text-[#4B4731] leading-relaxed font-medium mt-1.5">
+              <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed font-medium mt-1.5">
                 Practice technical DSA explanation, system design trade-offs, and HR STAR method scenarios with live real-time AI speech feedback.
               </p>
-              <div className="pt-3.5 mt-3.5 border-t border-[#CDC7AA]/40 flex items-center justify-between text-xs font-black text-[#006B5B]">
+              <div className="pt-3.5 mt-3.5 border-t border-[#CDC7AA]/40 dark:border-white/10 flex items-center justify-between text-xs font-black text-[#006B5B] dark:text-[#00F5D4]">
                 <span>Start Mock Session</span>
                 <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
@@ -250,14 +250,14 @@ export default function LandingPage() {
             </div>
 
             {/* Bottom Frosted Glass Card Panel */}
-            <div className="relative z-10 m-3 p-5 rounded-2xl bg-white/85 backdrop-blur-xl border border-white/70 shadow-lg group-hover:bg-white/95 transition-all duration-300">
-              <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] leading-snug">
+            <div className="relative z-10 m-3 p-5 rounded-2xl bg-white/85 dark:bg-[#141822]/90 backdrop-blur-xl border border-white/70 dark:border-white/15 shadow-lg group-hover:bg-white/95 dark:group-hover:bg-[#181C28]/95 transition-all duration-300">
+              <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1] leading-snug">
                 Role Benchmark Radar
               </h3>
-              <p className="text-xs text-[#4B4731] leading-relaxed font-medium mt-1.5">
+              <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed font-medium mt-1.5">
                 Compare your current skills side-by-side against campus criteria for companies like Google, PhonePe, and Atlassian to see missing gaps.
               </p>
-              <div className="pt-3.5 mt-3.5 border-t border-[#CDC7AA]/40 flex items-center justify-between text-xs font-black text-[#7C3AED]">
+              <div className="pt-3.5 mt-3.5 border-t border-[#CDC7AA]/40 dark:border-white/10 flex items-center justify-between text-xs font-black text-[#7C3AED] dark:text-[#C084FC]">
                 <span>Analyze Skill Gaps</span>
                 <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
@@ -288,14 +288,14 @@ export default function LandingPage() {
             </div>
 
             {/* Bottom Frosted Glass Card Panel */}
-            <div className="relative z-10 m-3 p-5 rounded-2xl bg-white/85 backdrop-blur-xl border border-white/70 shadow-lg group-hover:bg-white/95 transition-all duration-300">
-              <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] leading-snug">
+            <div className="relative z-10 m-3 p-5 rounded-2xl bg-white/85 dark:bg-[#141822]/90 backdrop-blur-xl border border-white/70 dark:border-white/15 shadow-lg group-hover:bg-white/95 dark:group-hover:bg-[#181C28]/95 transition-all duration-300">
+              <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1] leading-snug">
                 Campus Question Bank
               </h3>
-              <p className="text-xs text-[#4B4731] leading-relaxed font-medium mt-1.5">
+              <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed font-medium mt-1.5">
                 480+ verified campus coding problems across DP, Graphs, Trees, and SQL with instant test runners and Pal-Bot hint generation.
               </p>
-              <div className="pt-3.5 mt-3.5 border-t border-[#CDC7AA]/40 flex items-center justify-between text-xs font-black text-[#DC2626]">
+              <div className="pt-3.5 mt-3.5 border-t border-[#CDC7AA]/40 dark:border-white/10 flex items-center justify-between text-xs font-black text-[#DC2626] dark:text-[#FF8585]">
                 <span>Practice Challenges</span>
                 <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
@@ -305,38 +305,38 @@ export default function LandingPage() {
       </section>
 
       {/* ══════════════ 5. LIVE TELEMETRY COUNTERS ══════════════ */}
-      <section ref={statsRef} className="py-16 bg-white border-y border-[#CDC7AA]/40">
+      <section ref={statsRef} className="py-16 bg-white dark:bg-[#12151E] border-y border-[#CDC7AA]/40 dark:border-white/10">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="font-heading text-4xl sm:text-5xl font-black text-[#1E1C10]">
+              <div className="font-heading text-4xl sm:text-5xl font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                 {studentsCount}+
               </div>
-              <p className="text-xs sm:text-sm font-bold text-[#7C775F] uppercase tracking-wider mt-1">
+              <p className="text-xs sm:text-sm font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider mt-1">
                 Students Coached
               </p>
             </div>
             <div>
-              <div className="font-heading text-4xl sm:text-5xl font-black text-[#006B5B]">
+              <div className="font-heading text-4xl sm:text-5xl font-black text-[#006B5B] dark:text-[#00F5D4]">
                 {placementRate}%
               </div>
-              <p className="text-xs sm:text-sm font-bold text-[#7C775F] uppercase tracking-wider mt-1">
+              <p className="text-xs sm:text-sm font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider mt-1">
                 Placement Conversion
               </p>
             </div>
             <div>
-              <div className="font-heading text-4xl sm:text-5xl font-black text-[#6A5F00]">
+              <div className="font-heading text-4xl sm:text-5xl font-black text-[#6A5F00] dark:text-[#FFE600]">
                 {auditsCount}+
               </div>
-              <p className="text-xs sm:text-sm font-bold text-[#7C775F] uppercase tracking-wider mt-1">
+              <p className="text-xs sm:text-sm font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider mt-1">
                 AI Audits Completed
               </p>
             </div>
             <div>
-              <div className="font-heading text-4xl sm:text-5xl font-black text-[#1E1C10]">
+              <div className="font-heading text-4xl sm:text-5xl font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                 ₹{avgCtc} LPA
               </div>
-              <p className="text-xs sm:text-sm font-bold text-[#7C775F] uppercase tracking-wider mt-1">
+              <p className="text-xs sm:text-sm font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider mt-1">
                 Average Offer CTC
               </p>
             </div>
@@ -347,13 +347,13 @@ export default function LandingPage() {
       {/* ══════════════ 6. STUDENT SUCCESS WALL ══════════════ */}
       <section className="py-20 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="px-4 py-1.5 rounded-full bg-[#FAF3DF] text-[#006B5B] font-black text-xs border border-[#CDC7AA]/40 inline-block mb-3">
+          <span className="px-4 py-1.5 rounded-full bg-[#FAF3DF] dark:bg-[#181C28] text-[#006B5B] dark:text-[#00F5D4] font-black text-xs border border-[#CDC7AA]/40 dark:border-white/10 inline-block mb-3">
             VERIFIED SUCCESS STORIES
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10]">
+          <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10] dark:text-[#F5F0E1]">
             Loved by Campus Toppers
           </h2>
-          <p className="text-xs sm:text-sm text-[#4B4731] font-medium mt-1">
+          <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium mt-1">
             See how final-year students cracked Tier-1 engineering offers using Pal-Bot.
           </p>
         </div>
@@ -362,11 +362,11 @@ export default function LandingPage() {
           {TESTIMONIALS.map((t) => (
             <div
               key={t.name}
-              className="bg-white p-7 rounded-3xl border-2 border-[#CDC7AA]/40 shadow-sm flex flex-col justify-between transition-all hover:shadow-md"
+              className="bg-white dark:bg-[#141822] p-7 rounded-3xl border-2 border-[#CDC7AA]/40 dark:border-white/10 shadow-sm flex flex-col justify-between transition-all hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="px-3 py-1 rounded-full bg-[#FAF3DF] text-[#006B5B] font-bold text-xs border border-[#CDC7AA]/30">
+                  <span className="px-3 py-1 rounded-full bg-[#FAF3DF] dark:bg-[#181C28] text-[#006B5B] dark:text-[#00F5D4] font-bold text-xs border border-[#CDC7AA]/30 dark:border-white/10">
                     {t.offer}
                   </span>
                   <div className="flex text-[#FFA116]">
@@ -375,20 +375,20 @@ export default function LandingPage() {
                     ))}
                   </div>
                 </div>
-                <p className="text-xs sm:text-sm text-[#4B4731] leading-relaxed font-medium italic">
+                <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed font-medium italic">
                   "{t.text}"
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 pt-6 mt-6 border-t border-[#CDC7AA]/30">
+              <div className="flex items-center gap-3 pt-6 mt-6 border-t border-[#CDC7AA]/30 dark:border-white/10">
                 <div
                   className={`w-11 h-11 rounded-2xl flex items-center justify-center font-heading text-sm font-black shadow-xs ${t.avatarBg}`}
                 >
                   {t.avatar}
                 </div>
                 <div>
-                  <h4 className="font-heading text-sm font-black text-[#1E1C10]">{t.name}</h4>
-                  <p className="text-[11px] text-[#7C775F] font-semibold">{t.college}</p>
+                  <h4 className="font-heading text-sm font-black text-[#1E1C10] dark:text-[#F5F0E1]">{t.name}</h4>
+                  <p className="text-[11px] text-[#7C775F] dark:text-[#8F8875] font-semibold">{t.college}</p>
                 </div>
               </div>
             </div>

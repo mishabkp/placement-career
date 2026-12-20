@@ -74,9 +74,9 @@ export function PlacementQuickCheck() {
   const selectedCtc = QUESTIONS[2].options[answers.ctc]?.label || '₹15 – 22 LPA';
 
   const getBadge = () => {
-    if (totalScore >= 90) return { text: 'Tier-1 Elite Ready 🔥', color: 'bg-[#00F5D4]/30 text-[#006B5B]' };
-    if (totalScore >= 80) return { text: 'Product SDE Fit ⚡', color: 'bg-[#FFE600]/40 text-[#6A5F00]' };
-    return { text: 'Foundation Match 🌱', color: 'bg-[#FAF3DF] text-[#1E1C10]' };
+    if (totalScore >= 90) return { text: 'Tier-1 Elite Ready 🔥', color: 'bg-[#00F5D4]/30 dark:bg-[#00F5D4]/20 text-[#006B5B] dark:text-[#00F5D4]' };
+    if (totalScore >= 80) return { text: 'Product SDE Fit ⚡', color: 'bg-[#FFE600]/40 dark:bg-[#FFE600]/20 text-[#6A5F00] dark:text-[#FFE600]' };
+    return { text: 'Foundation Match 🌱', color: 'bg-[#FAF3DF] dark:bg-[#1E2332] text-[#1E1C10] dark:text-[#F5F0E1]' };
   };
 
   const getTip = () => {
@@ -94,24 +94,24 @@ export function PlacementQuickCheck() {
       <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#00F5D4]/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
       {/* Main Glassmorphism Wrapper */}
-      <div className="bg-white/75 backdrop-blur-2xl rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/90 shadow-[0_20px_50px_rgba(0,0,0,0.06)] relative overflow-hidden">
+      <div className="bg-white/75 dark:bg-[#141822]/90 backdrop-blur-2xl rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/90 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] relative overflow-hidden">
         {/* Header Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-[#CDC7AA]/30">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-[#CDC7AA]/30 dark:border-white/10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-extrabold text-[#6A5F00] border border-[#CDC7AA]/40 shadow-xs mb-2.5">
-              <Sparkles className="h-3.5 w-3.5 text-[#1A1A1A]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 dark:bg-[#181C28] backdrop-blur-md text-[11px] font-extrabold text-[#6A5F00] dark:text-[#FFE600] border border-[#CDC7AA]/40 dark:border-white/10 shadow-xs mb-2.5">
+              <Sparkles className="h-3.5 w-3.5 text-[#1A1A1A] dark:text-[#FFE600]" />
               <span>Instant AI Placement Fit Check</span>
             </div>
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-black text-[#1E1C10] tracking-tight">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">
               Test Your Dream Placement Match
             </h2>
-            <p className="text-xs sm:text-sm text-[#4B4731] font-medium mt-1">
+            <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium mt-1">
               Select 3 quick answers to simulate your real-time campus hiring readiness.
             </p>
           </div>
 
           {/* Quick Step Tabs */}
-          <div className="flex items-center gap-2 bg-[#FAF3DF]/80 p-1.5 rounded-2xl border border-[#CDC7AA]/40 self-start md:self-auto">
+          <div className="flex items-center gap-2 bg-[#FAF3DF]/80 dark:bg-[#181C28] p-1.5 rounded-2xl border border-[#CDC7AA]/40 dark:border-white/10 self-start md:self-auto">
             {[
               { id: 'q1', label: '1. Role' },
               { id: 'q2', label: '2. Coding' },
@@ -122,8 +122,8 @@ export function PlacementQuickCheck() {
                 type="button"
                 onClick={() => setActiveTab(tab.id as 'q1' | 'q2' | 'q3')}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${activeTab === tab.id
-                    ? 'bg-[#1E1C10] text-white shadow-xs'
-                    : 'text-[#4B4731] hover:text-[#1E1C10] hover:bg-white/60'
+                    ? 'bg-[#1E1C10] dark:bg-[#FFE600] text-white dark:text-[#1A1A1A] shadow-xs'
+                    : 'text-[#4B4731] dark:text-[#C4BDA8] hover:text-[#1E1C10] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
                   }`}
               >
                 {tab.label}
@@ -140,20 +140,20 @@ export function PlacementQuickCheck() {
             {activeTab === 'q1' && (
               <div className="space-y-4 animate-rise">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#6A5F00] bg-[#FAF3DF] px-2.5 py-0.5 rounded-md">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#6A5F00] dark:text-[#FFE600] bg-[#FAF3DF] dark:bg-[#181C28] px-2.5 py-0.5 rounded-md">
                     Question 1 of 3
                   </span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('q2')}
-                    className="text-xs font-bold text-[#1E1C10] flex items-center gap-1 hover:underline"
+                    className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] flex items-center gap-1 hover:underline"
                   >
                     <span>Next question</span>
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
-                <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10]">
+                <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                   {QUESTIONS[0].title}
                 </h3>
 
@@ -166,20 +166,20 @@ export function PlacementQuickCheck() {
                         type="button"
                         onClick={() => handleSelect('role', idx)}
                         className={`p-4 rounded-2xl text-left transition-all border flex flex-col justify-between gap-1 group ${isSelected
-                            ? 'bg-[#1E1C10] text-white border-[#1E1C10] shadow-md scale-[1.02]'
-                            : 'bg-white/80 hover:bg-white text-[#1E1C10] border-[#CDC7AA]/50 hover:border-[#1E1C10]/40 shadow-xs'
+                            ? 'bg-[#1E1C10] dark:bg-[#FFE600] text-white dark:text-[#1A1A1A] border-[#1E1C10] dark:border-[#FFE600] shadow-md scale-[1.02]'
+                            : 'bg-white/80 dark:bg-[#181C28] hover:bg-white dark:hover:bg-[#1E2332] text-[#1E1C10] dark:text-[#F5F0E1] border-[#CDC7AA]/50 dark:border-white/10 hover:border-[#1E1C10]/40 dark:hover:border-white/25 shadow-xs'
                           }`}
                       >
                         <div className="flex items-center justify-between w-full">
                           <span className="font-heading text-sm font-black">{opt.label}</span>
                           <div
-                            className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'border-white bg-[#FFE600]' : 'border-[#CDC7AA]'
+                            className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'border-white dark:border-[#1A1A1A] bg-[#FFE600]' : 'border-[#CDC7AA] dark:border-white/25'
                               }`}
                           >
                             {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-[#1A1A1A]" />}
                           </div>
                         </div>
-                        <span className={`text-[11px] font-medium ${isSelected ? 'text-[#CDC7AA]' : 'text-[#7C775F]'}`}>
+                        <span className={`text-[11px] font-medium ${isSelected ? 'text-[#CDC7AA] dark:text-[#4B4731]' : 'text-[#7C775F] dark:text-[#8F8875]'}`}>
                           {opt.sub}
                         </span>
                       </button>
@@ -193,21 +193,21 @@ export function PlacementQuickCheck() {
             {activeTab === 'q2' && (
               <div className="space-y-4 animate-rise">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#6A5F00] bg-[#FAF3DF] px-2.5 py-0.5 rounded-md">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#6A5F00] dark:text-[#FFE600] bg-[#FAF3DF] dark:bg-[#181C28] px-2.5 py-0.5 rounded-md">
                     Question 2 of 3
                   </span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setActiveTab('q1')}
-                      className="text-xs font-bold text-[#7C775F] hover:underline"
+                      className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875] hover:underline"
                     >
                       ← Back
                     </button>
                     <button
                       type="button"
                       onClick={() => setActiveTab('q3')}
-                      className="text-xs font-bold text-[#1E1C10] flex items-center gap-1 hover:underline"
+                      className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] flex items-center gap-1 hover:underline"
                     >
                       <span>Next</span>
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -215,7 +215,7 @@ export function PlacementQuickCheck() {
                   </div>
                 </div>
 
-                <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10]">
+                <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                   {QUESTIONS[1].title}
                 </h3>
 
@@ -228,20 +228,20 @@ export function PlacementQuickCheck() {
                         type="button"
                         onClick={() => handleSelect('dsa', idx)}
                         className={`p-4 rounded-2xl text-left transition-all border flex flex-col justify-between gap-1 group ${isSelected
-                            ? 'bg-[#1E1C10] text-white border-[#1E1C10] shadow-md scale-[1.02]'
-                            : 'bg-white/80 hover:bg-white text-[#1E1C10] border-[#CDC7AA]/50 hover:border-[#1E1C10]/40 shadow-xs'
+                            ? 'bg-[#1E1C10] dark:bg-[#FFE600] text-white dark:text-[#1A1A1A] border-[#1E1C10] dark:border-[#FFE600] shadow-md scale-[1.02]'
+                            : 'bg-white/80 dark:bg-[#181C28] hover:bg-white dark:hover:bg-[#1E2332] text-[#1E1C10] dark:text-[#F5F0E1] border-[#CDC7AA]/50 dark:border-white/10 hover:border-[#1E1C10]/40 dark:hover:border-white/25 shadow-xs'
                           }`}
                       >
                         <div className="flex items-center justify-between w-full">
                           <span className="font-heading text-sm font-black">{opt.label}</span>
                           <div
-                            className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'border-white bg-[#FFE600]' : 'border-[#CDC7AA]'
+                            className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'border-white dark:border-[#1A1A1A] bg-[#FFE600]' : 'border-[#CDC7AA] dark:border-white/25'
                               }`}
                           >
                             {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-[#1A1A1A]" />}
                           </div>
                         </div>
-                        <span className={`text-[11px] font-medium ${isSelected ? 'text-[#CDC7AA]' : 'text-[#7C775F]'}`}>
+                        <span className={`text-[11px] font-medium ${isSelected ? 'text-[#CDC7AA] dark:text-[#4B4731]' : 'text-[#7C775F] dark:text-[#8F8875]'}`}>
                           {opt.sub}
                         </span>
                       </button>
@@ -255,19 +255,19 @@ export function PlacementQuickCheck() {
             {activeTab === 'q3' && (
               <div className="space-y-4 animate-rise">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#6A5F00] bg-[#FAF3DF] px-2.5 py-0.5 rounded-md">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#6A5F00] dark:text-[#FFE600] bg-[#FAF3DF] dark:bg-[#181C28] px-2.5 py-0.5 rounded-md">
                     Question 3 of 3
                   </span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('q2')}
-                    className="text-xs font-bold text-[#7C775F] hover:underline"
+                    className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875] hover:underline"
                   >
                     ← Back to Question 2
                   </button>
                 </div>
 
-                <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10]">
+                <h3 className="font-heading text-lg sm:text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                   {QUESTIONS[2].title}
                 </h3>
 
@@ -280,20 +280,20 @@ export function PlacementQuickCheck() {
                         type="button"
                         onClick={() => handleSelect('ctc', idx)}
                         className={`p-4 rounded-2xl text-left transition-all border flex flex-col justify-between gap-1 group ${isSelected
-                            ? 'bg-[#1E1C10] text-white border-[#1E1C10] shadow-md scale-[1.02]'
-                            : 'bg-white/80 hover:bg-white text-[#1E1C10] border-[#CDC7AA]/50 hover:border-[#1E1C10]/40 shadow-xs'
+                            ? 'bg-[#1E1C10] dark:bg-[#FFE600] text-white dark:text-[#1A1A1A] border-[#1E1C10] dark:border-[#FFE600] shadow-md scale-[1.02]'
+                            : 'bg-white/80 dark:bg-[#181C28] hover:bg-white dark:hover:bg-[#1E2332] text-[#1E1C10] dark:text-[#F5F0E1] border-[#CDC7AA]/50 dark:border-white/10 hover:border-[#1E1C10]/40 dark:hover:border-white/25 shadow-xs'
                           }`}
                       >
                         <div className="flex items-center justify-between w-full">
                           <span className="font-heading text-sm font-black">{opt.label}</span>
                           <div
-                            className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'border-white bg-[#FFE600]' : 'border-[#CDC7AA]'
+                            className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'border-white dark:border-[#1A1A1A] bg-[#FFE600]' : 'border-[#CDC7AA] dark:border-white/25'
                               }`}
                           >
                             {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-[#1A1A1A]" />}
                           </div>
                         </div>
-                        <span className={`text-[11px] font-medium ${isSelected ? 'text-[#CDC7AA]' : 'text-[#7C775F]'}`}>
+                        <span className={`text-[11px] font-medium ${isSelected ? 'text-[#CDC7AA] dark:text-[#4B4731]' : 'text-[#7C775F] dark:text-[#8F8875]'}`}>
                           {opt.sub}
                         </span>
                       </button>
@@ -304,29 +304,29 @@ export function PlacementQuickCheck() {
             )}
 
             {/* Quick Summary Pill Bar */}
-            <div className="pt-2 flex flex-wrap items-center gap-2 text-xs text-[#7C775F]">
+            <div className="pt-2 flex flex-wrap items-center gap-2 text-xs text-[#7C775F] dark:text-[#8F8875]">
               <span className="font-bold">Your selections:</span>
-              <span className="px-2.5 py-1 rounded-lg bg-white/70 border border-[#CDC7AA]/40 text-[#1E1C10] font-semibold">
+              <span className="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-[#181C28] border border-[#CDC7AA]/40 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1] font-semibold">
                 {selectedRole}
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-white/70 border border-[#CDC7AA]/40 text-[#1E1C10] font-semibold">
+              <span className="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-[#181C28] border border-[#CDC7AA]/40 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1] font-semibold">
                 {selectedDsa}
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-white/70 border border-[#CDC7AA]/40 text-[#1E1C10] font-semibold">
+              <span className="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-[#181C28] border border-[#CDC7AA]/40 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1] font-semibold">
                 {selectedCtc}
               </span>
             </div>
           </div>
 
           {/* Right Column: Instant Glass Result Card (5 cols) */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-white/95 to-[#FAF3DF]/80 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border-2 border-white shadow-xl flex flex-col justify-between gap-6 relative">
+          <div className="lg:col-span-5 bg-gradient-to-br from-white/95 to-[#FAF3DF]/80 dark:from-[#181C28] dark:to-[#12151E] backdrop-blur-xl p-6 sm:p-8 rounded-3xl border-2 border-white dark:border-white/10 shadow-xl flex flex-col justify-between gap-6 relative">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[11px] font-extrabold text-[#7C775F] uppercase tracking-wider">
+                <span className="text-[11px] font-extrabold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider">
                   Live Simulated Benchmark
                 </span>
                 <div className="flex items-baseline gap-2.5 mt-1.5">
-                  <span className={`font-heading text-4xl sm:text-5xl font-black text-[#1E1C10] transition-transform ${isCalculating ? 'scale-110 opacity-70' : 'scale-100 opacity-100'}`}>
+                  <span className={`font-heading text-4xl sm:text-5xl font-black text-[#1E1C10] dark:text-[#F5F0E1] transition-transform ${isCalculating ? 'scale-110 opacity-70' : 'scale-100 opacity-100'}`}>
                     {totalScore}%
                   </span>
                   <span className={`text-xs font-black px-3 py-1 rounded-full ${badge.color}`}>
@@ -341,12 +341,12 @@ export function PlacementQuickCheck() {
             </div>
 
             {/* Insight Box */}
-            <div className="bg-white/80 backdrop-blur-md p-4 rounded-2xl border border-[#CDC7AA]/30">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#006B5B] mb-1">
-                <Zap className="h-3.5 w-3.5 text-[#006B5B]" />
+            <div className="bg-white/80 dark:bg-[#141822]/90 backdrop-blur-md p-4 rounded-2xl border border-[#CDC7AA]/30 dark:border-white/10">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#006B5B] dark:text-[#00F5D4] mb-1">
+                <Zap className="h-3.5 w-3.5 text-[#006B5B] dark:text-[#00F5D4]" />
                 <span>AI Recommendation</span>
               </div>
-              <p className="text-xs text-[#4B4731] font-medium leading-relaxed">
+              <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] font-medium leading-relaxed">
                 {getTip()}
               </p>
             </div>
@@ -355,13 +355,13 @@ export function PlacementQuickCheck() {
             <div className="space-y-2.5">
               <Link
                 to="/register"
-                className="w-full py-3.5 rounded-full bg-[#1E1C10] hover:bg-black text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md transition-transform active:scale-95"
+                className="w-full py-3.5 rounded-full bg-[#1E1C10] dark:bg-[#FFE600] hover:bg-black dark:hover:bg-[#DEC800] text-white dark:text-[#1A1A1A] font-extrabold text-xs flex items-center justify-center gap-2 shadow-md transition-transform active:scale-95"
               >
                 <span>Unlock Full Roadmap & AI Mocks</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#FFE600]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#FFE600] dark:text-[#1A1A1A]" />
               </Link>
-              <div className="flex items-center justify-center gap-2 text-[11px] font-bold text-[#7C775F]">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#006B5B]" />
+              <div className="flex items-center justify-center gap-2 text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#006B5B] dark:text-[#00F5D4]" />
                 <span>100% Free Campus Access</span>
               </div>
             </div>

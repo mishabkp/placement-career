@@ -20,11 +20,11 @@ export function Card({ children, className, padding = 'md', hover = true, varian
 
   const variants = {
     // Stitch Theme: Clean, warm cream panels, rounded-3xl with subtle warm borders
-    default: 'bg-white border border-[#CDC7AA]/40 text-[#1E1C10] shadow-sm',
-    glass: 'bg-white/85 backdrop-blur-md border border-[#CDC7AA]/50 text-[#1E1C10] shadow-sm',
-    cyprus: 'bg-[#FAF3DF] border border-[#CDC7AA]/50 text-[#1E1C10] shadow-sm',
-    sand: 'bg-[#FAF3DF] border border-[#CDC7AA]/50 text-[#1E1C10] shadow-sm',
-    frost: 'bg-white border border-[#CDC7AA]/40 text-[#1E1C10] shadow-sm',
+    default: 'bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1] shadow-sm',
+    glass: 'bg-white/85 dark:bg-[#141822]/85 backdrop-blur-md border border-[#CDC7AA]/50 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1] shadow-sm',
+    cyprus: 'bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/50 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1] shadow-sm',
+    sand: 'bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/50 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1] shadow-sm',
+    frost: 'bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1] shadow-sm',
     dark: 'bg-[#1A1A1A] border border-[#333] text-white shadow-md',
   };
 

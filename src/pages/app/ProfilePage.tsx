@@ -147,10 +147,10 @@ export default function ProfilePage() {
   );
 
   const inputCls =
-    'w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FAF3DF]/70 text-[#1E1C10] font-medium text-sm border border-[#CDC7AA]/40 focus:bg-white focus:border-[#6A5F00] outline-none transition-colors';
+    'w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FAF3DF]/70 dark:bg-[#12151E]/70 text-[#1E1C10] dark:text-[#F5F0E1] font-medium text-sm border border-[#CDC7AA]/40 dark:border-white/10 focus:bg-white dark:focus:bg-[#1E2332] focus:border-[#6A5F00] outline-none transition-colors';
 
   return (
-    <div className="space-y-5 pb-16 w-full font-sans text-[#1E1C10]">
+    <div className="space-y-5 pb-16 w-full font-sans text-[#1E1C10] dark:text-[#F5F0E1]">
       {/* Toast */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 bg-[#1A1A1A] text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-bounce border border-[#FFE600]/40">
@@ -162,13 +162,13 @@ export default function ProfilePage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-bold text-[#7C775F] uppercase tracking-widest mb-0.5">
+          <p className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-widest mb-0.5">
             Account
           </p>
           <h1 className="font-heading text-2xl font-black text-[#1A1A1A]">
             Student Profile
           </h1>
-          <p className="text-sm text-[#7C775F] mt-0.5">
+          <p className="text-sm text-[#7C775F] dark:text-[#8F8875] mt-0.5">
             Manage your personal, academic, and career info
           </p>
         </div>
@@ -176,9 +176,9 @@ export default function ProfilePage() {
           <button
             type="button"
             onClick={() => showToast('Public recruiter preview generated!')}
-            className="px-4 py-2 rounded-full bg-[#FAF3DF] font-bold text-xs text-[#1E1C10] border border-[#CDC7AA]/40 flex items-center gap-1.5 hover:bg-[#EEE8D4] active:scale-95 transition-all"
+            className="px-4 py-2 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] font-bold text-xs text-[#1E1C10] dark:text-[#F5F0E1] border border-[#CDC7AA]/40 dark:border-white/10 flex items-center gap-1.5 hover:bg-[#EEE8D4] dark:hover:bg-[#252B3D] active:scale-95 transition-all"
           >
-            <Eye className="h-3.5 w-3.5 text-[#6A5F00]" />
+            <Eye className="h-3.5 w-3.5 text-[#6A5F00] dark:text-[#FFE600]" />
             Preview
           </button>
           <button
@@ -197,7 +197,7 @@ export default function ProfilePage() {
         {/* Left: Identity */}
         <div className="flex flex-col gap-4">
           {/* Avatar + name card */}
-          <div className="bg-white rounded-2xl p-5 border border-[#CDC7AA]/30 shadow-sm flex flex-col items-center text-center gap-3">
+          <div className="bg-white dark:bg-[#141822] rounded-2xl p-5 border border-[#CDC7AA]/30 dark:border-white/10 shadow-sm flex flex-col items-center text-center gap-3">
             <div className="relative group">
               <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-[#FFE600] to-[#00F5D4] p-1 shadow-md">
                 <div className="w-full h-full rounded-xl bg-[#FFE600] flex items-center justify-center font-heading text-2xl font-black text-[#1A1A1A]">
@@ -221,41 +221,41 @@ export default function ProfilePage() {
                 <h2 className="font-heading text-lg font-black text-[#1A1A1A]">
                   {name}
                 </h2>
-                <Verified className="h-4 w-4 text-[#006B5B]" />
+                <Verified className="h-4 w-4 text-[#006B5B] dark:text-[#00F5D4]" />
               </div>
-              <p className="text-xs text-[#7C775F] mt-0.5">{email}</p>
+              <p className="text-xs text-[#7C775F] dark:text-[#8F8875] mt-0.5">{email}</p>
             </div>
             <div className="flex flex-wrap justify-center gap-1.5">
               <span className="px-2.5 py-1 rounded-full bg-[#FFE600] text-[#1A1A1A] font-bold text-[11px]">
                 {studentBranch}
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#FAF3DF] text-[#1E1C10] font-bold text-[11px] border border-[#CDC7AA]/30">
+              <span className="px-2.5 py-1 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#1E1C10] dark:text-[#F5F0E1] font-bold text-[11px] border border-[#CDC7AA]/30 dark:border-white/10">
                 Batch {gradYear}
               </span>
               <span className="px-2.5 py-1 rounded-full bg-[#9B5DE5]/15 text-[#6B21A8] font-bold text-[11px]">
                 {profileConfig.trackBadge}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-[#006B5B] font-bold">
+            <div className="flex items-center gap-1.5 text-xs text-[#006B5B] dark:text-[#00F5D4] font-bold">
               <span className="w-2 h-2 rounded-full bg-[#006B5B] animate-ping" />
               Active &middot; {college}
             </div>
           </div>
 
           {/* Profile Strength */}
-          <div className="bg-white rounded-2xl p-4 border border-[#CDC7AA]/30 shadow-sm flex flex-col gap-3">
+          <div className="bg-white dark:bg-[#141822] rounded-2xl p-4 border border-[#CDC7AA]/30 dark:border-white/10 shadow-sm flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <Star className="h-4 w-4 text-[#6A5F00] fill-[#FFE600]" />
+                <Star className="h-4 w-4 text-[#6A5F00] dark:text-[#FFE600] fill-[#FFE600]" />
                 <span className="font-bold text-sm text-[#1A1A1A]">
                   Profile Strength
                 </span>
               </div>
-              <span className="font-black text-base text-[#006B5B]">
+              <span className="font-black text-base text-[#006B5B] dark:text-[#00F5D4]">
                 {strengthPercent}%
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-[#FAF3DF] overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] overflow-hidden">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-[#FFE600] to-[#006B5B] transition-all duration-700"
                 style={{ width: `${strengthPercent}%` }}
@@ -268,22 +268,22 @@ export default function ProfilePage() {
                   className="flex items-center gap-2 text-xs font-medium"
                 >
                   {item.done ? (
-                    <CheckCircle className="h-3.5 w-3.5 text-[#006B5B]" />
+                    <CheckCircle className="h-3.5 w-3.5 text-[#006B5B] dark:text-[#00F5D4]" />
                   ) : (
-                    <AlertCircle className="h-3.5 w-3.5 text-[#7C775F]" />
+                    <AlertCircle className="h-3.5 w-3.5 text-[#7C775F] dark:text-[#8F8875]" />
                   )}
                   <span
-                    className={item.done ? 'text-[#1A1A1A]' : 'text-[#7C775F]'}
+                    className={item.done ? 'text-[#1A1A1A]' : 'text-[#7C775F] dark:text-[#8F8875]'}
                   >
                     {item.label}
                   </span>
                   {item.done && (
-                    <span className="ml-auto text-[#006B5B] font-bold">Done</span>
+                    <span className="ml-auto text-[#006B5B] dark:text-[#00F5D4] font-bold">Done</span>
                   )}
                 </div>
               ))}
             </div>
-            <div className="text-[11px] text-[#7C775F] p-2.5 bg-[#FAF3DF] rounded-xl border border-[#CDC7AA]/30">
+            <div className="text-[11px] text-[#7C775F] dark:text-[#8F8875] p-2.5 bg-[#FAF3DF] dark:bg-[#12151E] rounded-xl border border-[#CDC7AA]/30 dark:border-white/10">
               Sync LinkedIn & GitHub to reach 100% readiness
             </div>
           </div>
@@ -292,7 +292,7 @@ export default function ProfilePage() {
         {/* Right: Forms */}
         <div className="lg:col-span-2 flex flex-col gap-4">
           {/* Academic & Personal */}
-          <div className="bg-white rounded-2xl p-5 border border-[#CDC7AA]/30 shadow-sm">
+          <div className="bg-white dark:bg-[#141822] rounded-2xl p-5 border border-[#CDC7AA]/30 dark:border-white/10 shadow-sm">
             <h3 className="font-heading text-base font-black text-[#1A1A1A] mb-4">
               Academic & Personal Details
             </h3>
@@ -350,11 +350,11 @@ export default function ProfilePage() {
               ] as { label: string; value: string; setter: (v: string) => void; icon: React.ReactNode; type: string }[]).map(
                 (field) => (
                   <div key={field.label} className="flex flex-col gap-1">
-                    <label className="text-[11px] font-bold text-[#7C775F] uppercase tracking-wider">
+                    <label className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider">
                       {field.label}
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7C775F]">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7C775F] dark:text-[#8F8875]">
                         {field.icon}
                       </span>
                       <input
@@ -369,11 +369,11 @@ export default function ProfilePage() {
               )}
               {/* Grad Year */}
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-bold text-[#7C775F] uppercase tracking-wider">
+                <label className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider">
                   Graduation Year
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7C775F]">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7C775F] dark:text-[#8F8875]">
                     <Calendar className="h-4 w-4" />
                   </span>
                   <select
@@ -394,10 +394,10 @@ export default function ProfilePage() {
           {/* Bio + Career Prefs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Bio */}
-            <div className="bg-white rounded-2xl p-4 border border-[#CDC7AA]/30 shadow-sm flex flex-col gap-3">
+            <div className="bg-white dark:bg-[#141822] rounded-2xl p-4 border border-[#CDC7AA]/30 dark:border-white/10 shadow-sm flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-sm text-[#1A1A1A]">Profile Bio</h3>
-                <span className="text-[11px] text-[#7C775F]">
+                <span className="text-[11px] text-[#7C775F] dark:text-[#8F8875]">
                   {bio.length}/280
                 </span>
               </div>
@@ -406,7 +406,7 @@ export default function ProfilePage() {
                 maxLength={280}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                className="w-full p-3 rounded-xl bg-[#FAF3DF]/60 text-[#1E1C10] text-xs sm:text-sm resize-none border border-[#CDC7AA]/40 focus:bg-white focus:border-[#6A5F00] outline-none transition-colors leading-relaxed"
+                className="w-full p-3 rounded-xl bg-[#FAF3DF]/60 dark:bg-[#12151E]/60 text-[#1E1C10] dark:text-[#F5F0E1] text-xs sm:text-sm resize-none border border-[#CDC7AA]/40 dark:border-white/10 focus:bg-white dark:focus:bg-[#1E2332] focus:border-[#6A5F00] outline-none transition-colors leading-relaxed"
               />
               <button
                 type="button"
@@ -422,17 +422,17 @@ export default function ProfilePage() {
             </div>
 
             {/* Career Prefs */}
-            <div className="bg-white rounded-2xl p-4 border border-[#CDC7AA]/30 shadow-sm flex flex-col gap-4">
+            <div className="bg-white dark:bg-[#141822] rounded-2xl p-4 border border-[#CDC7AA]/30 dark:border-white/10 shadow-sm flex flex-col gap-4">
               <h3 className="font-bold text-sm text-[#1A1A1A]">
                 Career Preferences
               </h3>
 
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-bold text-[#7C775F] uppercase tracking-wider">
+                <label className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider">
                   Target Role
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7C775F]">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7C775F] dark:text-[#8F8875]">
                     <Briefcase className="h-4 w-4" />
                   </span>
                   <input
@@ -446,10 +446,10 @@ export default function ProfilePage() {
 
               <div className="flex flex-col gap-1">
                 <div className="flex justify-between">
-                  <label className="text-[11px] font-bold text-[#7C775F] uppercase tracking-wider">
+                  <label className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider">
                     Expected CTC
                   </label>
-                  <span className="text-xs font-black text-[#006B5B]">
+                  <span className="text-xs font-black text-[#006B5B] dark:text-[#00F5D4]">
                     {Math.max(6, ctcValue - 4)}&ndash;{ctcValue} LPA
                   </span>
                 </div>
@@ -465,14 +465,14 @@ export default function ProfilePage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold text-[#7C775F] uppercase tracking-wider">
+                <label className="text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider">
                   Preferred Locations
                 </label>
                 <div className="flex flex-wrap gap-1.5">
                   {locations.map((loc) => (
                     <span
                       key={loc}
-                      className="px-2.5 py-1 rounded-full bg-[#FAF3DF] text-[#1E1C10] font-bold text-[11px] flex items-center gap-1 border border-[#CDC7AA]/30"
+                      className="px-2.5 py-1 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#1E1C10] dark:text-[#F5F0E1] font-bold text-[11px] flex items-center gap-1 border border-[#CDC7AA]/30 dark:border-white/10"
                     >
                       {loc}
                       <button
@@ -493,7 +493,7 @@ export default function ProfilePage() {
                         value={newCity}
                         onChange={(e) => setNewCity(e.target.value)}
                         placeholder="City..."
-                        className="px-2.5 py-1 text-xs rounded-full bg-white border border-[#CDC7AA] outline-none w-20"
+                        className="px-2.5 py-1 text-xs rounded-full bg-white dark:bg-[#141822] border border-[#CDC7AA] dark:border-white/15 outline-none w-20"
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             if (
@@ -522,14 +522,14 @@ export default function ProfilePage() {
                         type="button"
                         onClick={() => setShowAddCity(false)}
                       >
-                        <X className="h-3.5 w-3.5 text-[#7C775F]" />
+                        <X className="h-3.5 w-3.5 text-[#7C775F] dark:text-[#8F8875]" />
                       </button>
                     </div>
                   ) : (
                     <button
                       type="button"
                       onClick={() => setShowAddCity(true)}
-                      className="px-2.5 py-1 rounded-full bg-white text-[#6A5F00] font-bold text-[11px] flex items-center gap-1 border border-[#CDC7AA]/40 hover:bg-[#FAF3DF] transition-colors"
+                      className="px-2.5 py-1 rounded-full bg-white dark:bg-[#141822] text-[#6A5F00] dark:text-[#FFE600] font-bold text-[11px] flex items-center gap-1 border border-[#CDC7AA]/40 dark:border-white/10 hover:bg-[#FAF3DF] dark:hover:bg-[#181C28] transition-colors"
                     >
                       <Plus className="h-3 w-3" /> Add
                     </button>
@@ -537,12 +537,12 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAF3DF] border border-[#CDC7AA]/30">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/30 dark:border-white/10">
                 <div>
                   <p className="text-xs font-bold text-[#1A1A1A]">
                     Open to Internships
                   </p>
-                  <p className="text-[11px] text-[#7C775F]">
+                  <p className="text-[11px] text-[#7C775F] dark:text-[#8F8875]">
                     Jan&ndash;Jun 2026 (6 months)
                   </p>
                 </div>
@@ -560,7 +560,7 @@ export default function ProfilePage() {
           </div>
 
           {/* Verification Banner */}
-          <div className="bg-[#FAF3DF] rounded-2xl p-4 border border-[#CDC7AA]/30 flex items-center justify-between gap-3">
+          <div className="bg-[#FAF3DF] dark:bg-[#12151E] rounded-2xl p-4 border border-[#CDC7AA]/30 dark:border-white/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-[#26FEDC] flex items-center justify-center text-[#007261] shrink-0">
                 <Verified className="h-4 w-4" />
@@ -569,7 +569,7 @@ export default function ProfilePage() {
                 <p className="text-xs font-bold text-[#1A1A1A]">
                   College Verification
                 </p>
-                <p className="text-[11px] text-[#4B4731]">
+                <p className="text-[11px] text-[#4B4731] dark:text-[#C4BDA8]">
                   Verified by TPO &middot; Training & Placement Cell, NITC
                 </p>
               </div>
@@ -577,7 +577,7 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => showToast('Certificate downloaded!')}
-              className="px-3.5 py-1.5 rounded-full bg-white text-[#1E1C10] font-bold text-xs border border-[#CDC7AA]/40 hover:bg-white/80 active:scale-95 transition-all shrink-0"
+              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#141822] text-[#1E1C10] dark:text-[#F5F0E1] font-bold text-xs border border-[#CDC7AA]/40 dark:border-white/10 hover:bg-white/80 dark:hover:bg-[#1E2332]/80 active:scale-95 transition-all shrink-0"
             >
               View Cert
             </button>

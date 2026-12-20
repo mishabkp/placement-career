@@ -1,13 +1,16 @@
 import AppRouter from './routes';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { SmoothCursor } from './components/ui/SmoothCursor';
 
 function App() {
   return (
-    <AuthProvider>
-      <SmoothCursor />
-      <AppRouter />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <SmoothCursor />
+        <AppRouter />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

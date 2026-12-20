@@ -23,11 +23,11 @@ export function PageHeader({ title, description, icon, actions, badge, className
         )}
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl sm:text-3xl font-heading font-black text-[#1E1C10] tracking-tight">{title}</h1>
+            <h1 className="text-2xl sm:text-3xl font-heading font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">{title}</h1>
             {badge}
           </div>
           {description && (
-            <p className="mt-1 text-xs sm:text-sm text-[#4B4731] font-medium max-w-2xl leading-relaxed">{description}</p>
+            <p className="mt-1 text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium max-w-2xl leading-relaxed">{description}</p>
           )}
         </div>
       </div>

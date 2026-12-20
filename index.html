@@ -11,9 +11,14 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet" />
+  <script>
+    if (localStorage.getItem('ai-coach-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
 </head>
 
-<body class="bg-[#FFF9E9] text-[#1E1C10] font-sans antialiased selection:bg-[#FFE600] selection:text-[#726600]">
+<body class="bg-[#FFF9E9] dark:bg-[#0B0D12] text-[#1E1C10] dark:text-[#F5F0E1] font-sans antialiased selection:bg-[#FFE600] selection:text-[#726600] transition-colors duration-200">
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

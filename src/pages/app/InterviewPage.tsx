@@ -447,7 +447,7 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
       <PageHeader
         title="AI Mock Interview"
         description="Practice branch-tailored technical and behavioral interview questions with instant, structured AI evaluation."
-        icon={<Mic className="h-6 w-6 text-[#726600]" />}
+        icon={<Mic className="h-6 w-6 text-[#726600] dark:text-[#FFE600]" />}
         badge={<Badge variant="default">{studentBranch || 'Engineering'} Track</Badge>}
         actions={
           !isSessionActive && (
@@ -464,43 +464,43 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
 
       {/* ─── CASE 1: ACTIVE INTERVIEW SESSION ─── */}
       {isSessionActive ? (
-        <div className="bg-[#FAF3DF] border border-[#CDC7AA]/60 rounded-3xl p-6 sm:p-8 shadow-xs animate-fadeIn space-y-6">
+        <div className="bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/60 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-xs animate-fadeIn space-y-6">
           {sessionCompleted ? (
             /* Completion Card */
             <div className="text-center py-8 max-w-lg mx-auto space-y-5">
               <div className="w-16 h-16 rounded-full bg-[#FFE600] text-[#1E1C10] flex items-center justify-center mx-auto shadow-sm">
-                <Award className="w-8 h-8 text-[#6A5F00]" />
+                <Award className="w-8 h-8 text-[#6A5F00] dark:text-[#FFE600]" />
               </div>
 
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#7C775F]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#7C775F] dark:text-[#8F8875]">
                   Session Complete
                 </span>
-                <h2 className="text-2xl font-black text-[#1E1C10] font-heading mt-1">
+                <h2 className="text-2xl font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading mt-1">
                   Great Practice Session!
                 </h2>
-                <p className="text-xs text-[#4B4731] mt-1">
-                  You completed the <strong className="text-[#1E1C10]">{focusLabel}</strong> interview for{' '}
-                  <strong className="text-[#1E1C10]">{selectedRole}</strong>.
+                <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] mt-1">
+                  You completed the <strong className="text-[#1E1C10] dark:text-[#F5F0E1]">{focusLabel}</strong> interview for{' '}
+                  <strong className="text-[#1E1C10] dark:text-[#F5F0E1]">{selectedRole}</strong>.
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 p-4 bg-white rounded-2xl border border-[#CDC7AA]/50 text-center">
+              <div className="grid grid-cols-3 gap-3 p-4 bg-white dark:bg-[#141822] rounded-2xl border border-[#CDC7AA]/50 dark:border-white/10 text-center">
                 <div>
-                  <span className="text-[10px] text-[#7C775F] font-bold uppercase block">Overall Score</span>
-                  <span className="text-xl font-black text-[#006B5B] block mt-0.5">
+                  <span className="text-[10px] text-[#7C775F] dark:text-[#8F8875] font-bold uppercase block">Overall Score</span>
+                  <span className="text-xl font-black text-[#006B5B] dark:text-[#00F5D4] block mt-0.5">
                     {overallScorePercent} / 100
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#7C775F] font-bold uppercase block">Questions</span>
-                  <span className="text-xl font-black text-[#1E1C10] block mt-0.5">
+                  <span className="text-[10px] text-[#7C775F] dark:text-[#8F8875] font-bold uppercase block">Questions</span>
+                  <span className="text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1] block mt-0.5">
                     {answersSubmitted} / {questions.length}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#7C775F] font-bold uppercase block">Focus</span>
-                  <span className="text-sm font-black text-[#6A5F00] block mt-1">
+                  <span className="text-[10px] text-[#7C775F] dark:text-[#8F8875] font-bold uppercase block">Focus</span>
+                  <span className="text-sm font-black text-[#6A5F00] dark:text-[#FFE600] block mt-1">
                     {interviewType === 'behavioral' ? 'STAR Method' : 'Technical'}
                   </span>
                 </div>
@@ -516,7 +516,7 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
                 </button>
                 <button
                   onClick={handleExitSession}
-                  className="px-5 py-2.5 bg-white border border-[#CDC7AA]/60 text-[#1E1C10] text-xs font-bold rounded-full shadow-xs hover:bg-[#FAF3DF] transition-all cursor-pointer"
+                  className="px-5 py-2.5 bg-white dark:bg-[#141822] border border-[#CDC7AA]/60 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1] text-xs font-bold rounded-full shadow-xs hover:bg-[#FAF3DF] dark:hover:bg-[#181C28] transition-all cursor-pointer"
                 >
                   Back to Dashboard
                 </button>
@@ -526,7 +526,7 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
             /* Active Question Flow */
             <>
               {/* Stepper Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#CDC7AA]/40">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#CDC7AA]/40 dark:border-white/10">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold text-[#6A5F00] bg-[#FFE600]/40 px-3 py-1 rounded-full">
                     {selectedRole}
@@ -534,7 +534,7 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
                   <span className="text-xs font-bold text-[#006B5B] bg-[#00F5D4]/20 px-3 py-1 rounded-full">
                     {focusLabel}
                   </span>
-                  <span className="text-xs text-[#7C775F] font-medium">
+                  <span className="text-xs text-[#7C775F] dark:text-[#8F8875] font-medium">
                     Question {currentQuestionIndex + 1} of {questions.length}
                   </span>
                 </div>
@@ -557,7 +557,7 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
 
                   <button
                     onClick={handleExitSession}
-                    className="text-xs text-[#7C775F] hover:text-[#1E1C10] font-bold ml-2 cursor-pointer"
+                    className="text-xs text-[#7C775F] dark:text-[#8F8875] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1] font-bold ml-2 cursor-pointer"
                   >
                     Exit
                   </button>
@@ -565,35 +565,35 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
               </div>
 
               {/* Question Text Box */}
-              <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#CDC7AA]/50 shadow-xs space-y-3">
+              <div className="bg-white dark:bg-[#141822] p-5 sm:p-6 rounded-2xl border border-[#CDC7AA]/50 dark:border-white/10 shadow-xs space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C775F]">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C775F] dark:text-[#8F8875]">
                     {currentRoleData.category} • {interviewType === 'behavioral' ? 'STAR Behavioral' : 'Technical & Architecture'}
                   </span>
                   <button
                     onClick={() => setShowHint(!showHint)}
-                    className="text-xs text-[#6A5F00] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-xs text-[#6A5F00] dark:text-[#FFE600] font-bold hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <HelpCircle className="w-3.5 h-3.5" />
                     {showHint ? 'Hide Answering Tip' : 'Answering Tip'}
                   </button>
                 </div>
 
-                <p className="text-base sm:text-lg font-bold text-[#1E1C10] leading-snug">
+                <p className="text-base sm:text-lg font-bold text-[#1E1C10] dark:text-[#F5F0E1] leading-snug">
                   "{questions[currentQuestionIndex]}"
                 </p>
 
                 {showHint && (
-                  <div className="p-3 bg-[#FAF3DF] rounded-xl border border-[#CDC7AA]/40 text-xs text-[#4B4731] leading-relaxed">
+                  <div className="p-3 bg-[#FAF3DF] dark:bg-[#12151E] rounded-xl border border-[#CDC7AA]/40 dark:border-white/10 text-xs text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed">
                     {interviewType === 'behavioral' ? (
                       <>
-                        <strong className="text-[#1E1C10]">STAR Guidance:</strong> Frame your response with{' '}
+                        <strong className="text-[#1E1C10] dark:text-[#F5F0E1]">STAR Guidance:</strong> Frame your response with{' '}
                         <strong>Situation</strong> (project context), <strong>Task</strong> (your responsibility),{' '}
                         <strong>Action</strong> (specific steps you took), and <strong>Result</strong> (measurable outcome or lesson).
                       </>
                     ) : (
                       <>
-                        <strong className="text-[#1E1C10]">Guidance:</strong> Start with a clear definition, walk through your practical approach step-by-step, and conclude with the trade-offs or a project example.
+                        <strong className="text-[#1E1C10] dark:text-[#F5F0E1]">Guidance:</strong> Start with a clear definition, walk through your practical approach step-by-step, and conclude with the trade-offs or a project example.
                       </>
                     )}
                   </div>
@@ -602,7 +602,7 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
 
               {/* User Answer Textarea */}
               <div className="space-y-3">
-                <label className="text-xs font-bold text-[#1E1C10] block">
+                <label className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] block">
                   Your Response:
                 </label>
 
@@ -616,17 +616,17 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
                       ? 'Structure your answer with Situation, Task, Action, and Result...'
                       : 'Type your response here...'
                   }
-                  className="w-full bg-white border border-[#CDC7AA]/60 rounded-2xl p-4 text-xs sm:text-sm text-[#1E1C10] focus:outline-none focus:border-[#6A5F00] transition-colors leading-relaxed placeholder-[#7C775F] disabled:bg-[#FAF3DF]/60"
+                  className="w-full bg-white dark:bg-[#141822] border border-[#CDC7AA]/60 dark:border-white/10 rounded-2xl p-4 text-xs sm:text-sm text-[#1E1C10] dark:text-[#F5F0E1] focus:outline-none focus:border-[#6A5F00] transition-colors leading-relaxed placeholder-[#7C775F] disabled:bg-[#FAF3DF]/60"
                 />
               </div>
 
               {/* AI Feedback Card (when submitted) */}
               {feedback && (
-                <div className="p-5 bg-white rounded-2xl border-2 border-[#FFE600] shadow-sm space-y-3 animate-fadeIn">
+                <div className="p-5 bg-white dark:bg-[#141822] rounded-2xl border-2 border-[#FFE600] shadow-sm space-y-3 animate-fadeIn">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-[#6A5F00]" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#1E1C10]">
+                      <Sparkles className="w-4 h-4 text-[#6A5F00] dark:text-[#FFE600]" />
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#1E1C10] dark:text-[#F5F0E1]">
                         AI Assessment
                       </span>
                     </div>
@@ -636,15 +636,15 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
                   </div>
 
                   <div className="space-y-1.5 text-xs">
-                    <div className="text-[#006B5B] font-medium">
-                      <strong className="text-[#1E1C10]">Strengths:</strong>
-                      <ul className="list-disc list-inside mt-0.5 space-y-0.5 text-[#4B4731]">
+                    <div className="text-[#006B5B] dark:text-[#00F5D4] font-medium">
+                      <strong className="text-[#1E1C10] dark:text-[#F5F0E1]">Strengths:</strong>
+                      <ul className="list-disc list-inside mt-0.5 space-y-0.5 text-[#4B4731] dark:text-[#C4BDA8]">
                         {feedback.strengths.map((s, idx) => (
                           <li key={idx}>{s}</li>
                         ))}
                       </ul>
                     </div>
-                    <div className="text-[#4B4731] pt-1 border-t border-[#CDC7AA]/30">
+                    <div className="text-[#4B4731] dark:text-[#C4BDA8] pt-1 border-t border-[#CDC7AA]/30 dark:border-white/10">
                       <strong className="text-[#B45309]">Improvement Suggestion:</strong> {feedback.improvement}
                     </div>
                   </div>
@@ -655,7 +655,7 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
               <div className="flex items-center justify-between pt-2">
                 <button
                   onClick={handleNextQuestion}
-                  className="text-xs font-bold text-[#7C775F] hover:text-[#1E1C10] cursor-pointer"
+                  className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1] cursor-pointer"
                 >
                   {feedback ? 'Skip Evaluation' : 'Skip Question →'}
                 </button>
@@ -669,12 +669,12 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
                     >
                       {isEvaluating ? (
                         <>
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#6A5F00]" />
+                          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#6A5F00] dark:text-[#FFE600]" />
                           Evaluating Answer...
                         </>
                       ) : (
                         <>
-                          <Sparkles className="w-3.5 h-3.5 text-[#6A5F00]" />
+                          <Sparkles className="w-3.5 h-3.5 text-[#6A5F00] dark:text-[#FFE600]" />
                           Submit for AI Review
                         </>
                       )}
@@ -697,22 +697,22 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
         /* ─── CASE 2: DASHBOARD & SETUP VIEW (Clean & Minimal) ─── */
         <div className="space-y-6">
           {/* Main Setup Card */}
-          <div className="bg-[#FAF3DF] border border-[#CDC7AA]/60 rounded-3xl p-6 sm:p-7 shadow-xs">
+          <div className="bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/60 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-xs">
             <div className="max-w-2xl mb-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#6A5F00] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#6A5F00] dark:text-[#FFE600] block mb-1">
                 Configure Your Session
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-[#1E1C10] font-heading mb-2">
+              <h2 className="text-xl sm:text-2xl font-black text-[#1E1C10] dark:text-[#F5F0E1] font-heading mb-2">
                 Select Your Target Role & Focus Area
               </h2>
-              <p className="text-xs sm:text-sm text-[#4B4731]">
+              <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8]">
                 Questions are calibrated specifically for {studentBranch} campus hiring assessments.
               </p>
             </div>
 
             {/* Role Selection Pills */}
             <div className="space-y-2 mb-5">
-              <label className="text-xs font-bold text-[#1E1C10] block">Specialization Track:</label>
+              <label className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] block">Specialization Track:</label>
               <div className="flex flex-wrap gap-2">
                 {availableRoles.map((roleObj) => (
                   <button
@@ -722,7 +722,7 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
                     className={`px-4 py-2 rounded-full text-xs font-bold cursor-pointer transition-all ${
                       selectedRole === roleObj.title
                         ? 'bg-[#FFE600] text-[#1E1C10] shadow-sm font-black'
-                        : 'bg-white border border-[#CDC7AA]/50 text-[#4B4731] hover:bg-[#FAF3DF]'
+                        : 'bg-white dark:bg-[#141822] border border-[#CDC7AA]/50 dark:border-white/10 text-[#4B4731] dark:text-[#C4BDA8] hover:bg-[#FAF3DF] dark:hover:bg-[#181C28]'
                     }`}
                   >
                     {roleObj.title}
@@ -733,19 +733,19 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
 
             {/* Focus Mode Selection */}
             <div className="space-y-2 mb-6">
-              <label className="text-xs font-bold text-[#1E1C10] block">Question Focus:</label>
+              <label className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] block">Question Focus:</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
                 <button
                   type="button"
                   onClick={() => setInterviewType('technical')}
                   className={`p-3.5 rounded-2xl border text-left cursor-pointer transition-all ${
                     interviewType === 'technical'
-                      ? 'bg-white border-[#FFE600] ring-2 ring-[#FFE600]/40 shadow-xs'
-                      : 'bg-white/60 border-[#CDC7AA]/40 hover:bg-white'
+                      ? 'bg-white dark:bg-[#141822] border-[#FFE600] ring-2 ring-[#FFE600]/40 shadow-xs'
+                      : 'bg-white/60 dark:bg-[#141822]/60 border-[#CDC7AA]/40 dark:border-white/10 hover:bg-white dark:hover:bg-[#1E2332]'
                   }`}
                 >
-                  <p className="text-xs font-bold text-[#1E1C10]">Technical & Architecture</p>
-                  <p className="text-[11px] text-[#7C775F] mt-0.5">
+                  <p className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1]">Technical & Architecture</p>
+                  <p className="text-[11px] text-[#7C775F] dark:text-[#8F8875] mt-0.5">
                     Core principles, system design, and implementation trade-offs.
                   </p>
                 </button>
@@ -755,12 +755,12 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
                   onClick={() => setInterviewType('behavioral')}
                   className={`p-3.5 rounded-2xl border text-left cursor-pointer transition-all ${
                     interviewType === 'behavioral'
-                      ? 'bg-white border-[#FFE600] ring-2 ring-[#FFE600]/40 shadow-xs'
-                      : 'bg-white/60 border-[#CDC7AA]/40 hover:bg-white'
+                      ? 'bg-white dark:bg-[#141822] border-[#FFE600] ring-2 ring-[#FFE600]/40 shadow-xs'
+                      : 'bg-white/60 dark:bg-[#141822]/60 border-[#CDC7AA]/40 dark:border-white/10 hover:bg-white dark:hover:bg-[#1E2332]'
                   }`}
                 >
-                  <p className="text-xs font-bold text-[#1E1C10]">Behavioral (STAR Method)</p>
-                  <p className="text-[11px] text-[#7C775F] mt-0.5">
+                  <p className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1]">Behavioral (STAR Method)</p>
+                  <p className="text-[11px] text-[#7C775F] dark:text-[#8F8875] mt-0.5">
                     Teamwork, conflict resolution, and project leadership.
                   </p>
                 </button>
@@ -768,9 +768,9 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
             </div>
 
             {/* Launch Banner */}
-            <div className="pt-4 border-t border-[#CDC7AA]/30 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-xs text-[#7C775F]">
-                <Clock className="w-4 h-4 text-[#6A5F00]" />
+            <div className="pt-4 border-t border-[#CDC7AA]/30 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-2 text-xs text-[#7C775F] dark:text-[#8F8875]">
+                <Clock className="w-4 h-4 text-[#6A5F00] dark:text-[#FFE600]" />
                 <span>5 {focusLabel} Questions • {selectedRole} • Approx. 15 mins</span>
               </div>
 
@@ -786,38 +786,38 @@ Evaluate this answer in valid JSON format only (no markdown fences, no explanato
 
           {/* 3 Preparation Principles (Clean & Educational) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white p-5 rounded-2xl border border-[#CDC7AA]/50 shadow-xs">
-              <div className="w-8 h-8 rounded-xl bg-[#FAF3DF] flex items-center justify-center text-[#6A5F00] font-bold text-xs mb-3">
+            <div className="bg-white dark:bg-[#141822] p-5 rounded-2xl border border-[#CDC7AA]/50 dark:border-white/10 shadow-xs">
+              <div className="w-8 h-8 rounded-xl bg-[#FAF3DF] dark:bg-[#12151E] flex items-center justify-center text-[#6A5F00] dark:text-[#FFE600] font-bold text-xs mb-3">
                 01
               </div>
-              <h3 className="text-xs font-bold text-[#1E1C10] uppercase tracking-wide">
+              <h3 className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] uppercase tracking-wide">
                 Structure Before Details
               </h3>
-              <p className="text-xs text-[#4B4731] mt-1 leading-relaxed">
+              <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] mt-1 leading-relaxed">
                 State your high-level approach first. Interviewers want to verify your problem breakdown before deep-diving into syntax.
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-[#CDC7AA]/50 shadow-xs">
-              <div className="w-8 h-8 rounded-xl bg-[#FAF3DF] flex items-center justify-center text-[#006B5B] font-bold text-xs mb-3">
+            <div className="bg-white dark:bg-[#141822] p-5 rounded-2xl border border-[#CDC7AA]/50 dark:border-white/10 shadow-xs">
+              <div className="w-8 h-8 rounded-xl bg-[#FAF3DF] dark:bg-[#12151E] flex items-center justify-center text-[#006B5B] dark:text-[#00F5D4] font-bold text-xs mb-3">
                 02
               </div>
-              <h3 className="text-xs font-bold text-[#1E1C10] uppercase tracking-wide">
+              <h3 className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] uppercase tracking-wide">
                 Use the STAR Framework
               </h3>
-              <p className="text-xs text-[#4B4731] mt-1 leading-relaxed">
+              <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] mt-1 leading-relaxed">
                 Frame project challenges as Situation, Task, Action, and Result with quantifiable outcomes.
               </p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-[#CDC7AA]/50 shadow-xs">
-              <div className="w-8 h-8 rounded-xl bg-[#FAF3DF] flex items-center justify-center text-[#B45309] font-bold text-xs mb-3">
+            <div className="bg-white dark:bg-[#141822] p-5 rounded-2xl border border-[#CDC7AA]/50 dark:border-white/10 shadow-xs">
+              <div className="w-8 h-8 rounded-xl bg-[#FAF3DF] dark:bg-[#12151E] flex items-center justify-center text-[#B45309] font-bold text-xs mb-3">
                 03
               </div>
-              <h3 className="text-xs font-bold text-[#1E1C10] uppercase tracking-wide">
+              <h3 className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] uppercase tracking-wide">
                 Discuss Trade-Offs
               </h3>
-              <p className="text-xs text-[#4B4731] mt-1 leading-relaxed">
+              <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] mt-1 leading-relaxed">
                 Highlight why you chose a specific data structure or design pattern over plausible alternatives.
               </p>
             </div>

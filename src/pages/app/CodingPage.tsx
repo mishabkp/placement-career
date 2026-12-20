@@ -660,8 +660,8 @@ export default function CodingPage() {
 
   return (
     <div
-      className={`space-y-6 pb-16 w-full font-sans text-[#1E1C10] ${
-        isFullscreen ? 'fixed inset-0 z-50 bg-[#FAF3DF] p-6 overflow-y-auto' : ''
+      className={`space-y-6 pb-16 w-full font-sans text-[#1E1C10] dark:text-[#F5F0E1] ${
+        isFullscreen ? 'fixed inset-0 z-50 bg-[#FAF3DF] dark:bg-[#12151E] p-6 overflow-y-auto' : ''
       }`}
     >
       {/* Toast Notification */}
@@ -675,50 +675,50 @@ export default function CodingPage() {
       {/* Assessment Scorecard Modal */}
       {showAssessmentReport && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#FAF3DF] rounded-3xl p-6 sm:p-8 max-w-md w-full border-2 border-[#1A1A1A] shadow-2xl space-y-5 animate-in fade-in zoom-in duration-200">
+          <div className="bg-[#FAF3DF] dark:bg-[#12151E] rounded-3xl p-6 sm:p-8 max-w-md w-full border-2 border-[#1A1A1A] shadow-2xl space-y-5 animate-in fade-in zoom-in duration-200">
             <div className="text-center space-y-2">
               <div className="w-16 h-16 bg-[#FFE600] rounded-full mx-auto flex items-center justify-center border-2 border-[#1A1A1A] shadow-md">
                 <Trophy className="h-8 w-8 text-[#1A1A1A]" />
               </div>
-              <h3 className="font-heading text-2xl font-black text-[#1E1C10]">
+              <h3 className="font-heading text-2xl font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                 Campus Assessment Scorecard 🎓
               </h3>
-              <p className="text-xs text-[#4B4731]">
+              <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8]">
                 Proctored Technical Benchmark Evaluation Result
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-4 border border-[#CDC7AA]/40 space-y-3">
+            <div className="bg-white dark:bg-[#141822] rounded-2xl p-4 border border-[#CDC7AA]/40 dark:border-white/10 space-y-3">
               <div className="flex justify-between items-center text-xs pb-2 border-b border-gray-100">
-                <span className="text-[#7C775F] font-bold">Problems Solved:</span>
-                <span className="font-bold text-[#1E1C10]">
+                <span className="text-[#7C775F] dark:text-[#8F8875] font-bold">Problems Solved:</span>
+                <span className="font-bold text-[#1E1C10] dark:text-[#F5F0E1]">
                   {assessmentSummary.solvedCount} solved ({assessmentSummary.attemptedProblems} attempted)
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs pb-2 border-b border-gray-100">
-                <span className="text-[#7C775F] font-bold">Accuracy Score:</span>
-                <span className={`font-bold ${assessmentSummary.accuracy >= 70 ? 'text-[#006B5B]' : 'text-[#B45309]'}`}>
+                <span className="text-[#7C775F] dark:text-[#8F8875] font-bold">Accuracy Score:</span>
+                <span className={`font-bold ${assessmentSummary.accuracy >= 70 ? 'text-[#006B5B] dark:text-[#00F5D4]' : 'text-[#B45309]'}`}>
                   {assessmentSummary.accuracy}%
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs pb-2 border-b border-gray-100">
-                <span className="text-[#7C775F] font-bold">Average Runtime:</span>
-                <span className="font-bold text-[#1E1C10]">
+                <span className="text-[#7C775F] dark:text-[#8F8875] font-bold">Average Runtime:</span>
+                <span className="font-bold text-[#1E1C10] dark:text-[#F5F0E1]">
                   {assessmentSummary.avgRuntime !== null ? `${assessmentSummary.avgRuntime} ms` : '—'}
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs pb-2 border-b border-gray-100">
-                <span className="text-[#7C775F] font-bold">Integrity / Tab Warnings:</span>
+                <span className="text-[#7C775F] dark:text-[#8F8875] font-bold">Integrity / Tab Warnings:</span>
                 <span
                   className={`font-bold ${
-                    tabSwitchWarnings === 0 ? 'text-[#006B5B]' : 'text-[#FF6B6B]'
+                    tabSwitchWarnings === 0 ? 'text-[#006B5B] dark:text-[#00F5D4]' : 'text-[#FF6B6B]'
                   }`}
                 >
                   {tabSwitchWarnings} Flag(s)
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs pt-1 gap-2">
-                <span className="text-[#7C775F] font-bold shrink-0">Placement Fit:</span>
+                <span className="text-[#7C775F] dark:text-[#8F8875] font-bold shrink-0">Placement Fit:</span>
                 <span className="bg-[#FFE600] text-[#1A1A1A] px-2.5 py-0.5 rounded-full font-extrabold text-[11px] text-right">
                   {assessmentSummary.placementFit}
                 </span>
@@ -780,7 +780,7 @@ export default function CodingPage() {
 
       {/* ─── 1. HERO & QUEST BANNER SECTION ─── */}
       {!isFullscreen && (
-        <div className="relative bg-[#F4EEDA] rounded-3xl p-6 sm:p-7 overflow-hidden shadow-sm border border-[#CDC7AA]/40">
+        <div className="relative bg-[#F4EEDA] dark:bg-[#181C28] rounded-3xl p-6 sm:p-7 overflow-hidden shadow-sm border border-[#CDC7AA]/40 dark:border-white/10">
           <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-[#FFE600]/25 blur-2xl pointer-events-none" />
           <div className="absolute -bottom-12 left-1/3 w-48 h-48 rounded-full bg-[#00F5D4]/20 blur-xl pointer-events-none" />
 
@@ -789,7 +789,7 @@ export default function CodingPage() {
             <div className="flex items-center gap-4 max-w-2xl">
               <div className="relative flex-shrink-0">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FFE600] p-1 shadow-md flex items-center justify-center border-2 border-[#FAF3DF] hover:rotate-6 transition-transform">
-                  <SmartToy className="h-9 w-9 sm:h-10 sm:w-10 text-[#6A5F00]" />
+                  <SmartToy className="h-9 w-9 sm:h-10 sm:w-10 text-[#6A5F00] dark:text-[#FFE600]" />
                 </div>
                 <span className="absolute -bottom-1 -right-1 bg-[#00F5D4] text-[#00201A] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#006B5B] animate-ping" />
@@ -798,16 +798,16 @@ export default function CodingPage() {
               </div>
 
               <div>
-                <div className="inline-flex items-center gap-2 bg-white/80 px-3 py-1 rounded-full mb-1 border border-[#CDC7AA]/30">
-                  <Sparkles className="h-3.5 w-3.5 text-[#6A5F00]" />
-                  <span className="text-xs font-bold text-[#7C775F]">
+                <div className="inline-flex items-center gap-2 bg-white/80 dark:bg-[#141822]/80 px-3 py-1 rounded-full mb-1 border border-[#CDC7AA]/30 dark:border-white/10">
+                  <Sparkles className="h-3.5 w-3.5 text-[#6A5F00] dark:text-[#FFE600]" />
+                  <span className="text-xs font-bold text-[#7C775F] dark:text-[#8F8875]">
                     DSA Practice • Visualizer & Mock Tests
                   </span>
                 </div>
-                <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#1E1C10] leading-tight">
+                <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#1E1C10] dark:text-[#F5F0E1] leading-tight">
                   Code Execution Sandbox ⚡
                 </h1>
-                <p className="text-xs sm:text-sm text-[#4B4731] font-medium mt-0.5">
+                <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium mt-0.5">
                   Code from scratch, step through animated data structures, and simulate real campus coding rounds.
                 </p>
               </div>
@@ -839,22 +839,22 @@ export default function CodingPage() {
                 </button>
               )}
 
-              <div className="bg-white rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-4 border border-[#CDC7AA]/40 min-w-[200px]">
+              <div className="bg-white dark:bg-[#141822] rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-4 border border-[#CDC7AA]/40 dark:border-white/10 min-w-[200px]">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#FF6B6B]/15 text-[#FF6B6B] flex items-center justify-center font-bold text-lg">
                     <Flame className="h-5 w-5 text-[#FF6B6B] fill-current" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-[#1E1C10]">{streakDays}-Day Streak</span>
+                      <span className="text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1]">{streakDays}-Day Streak</span>
                     </div>
-                    <div className="w-24 bg-[#FAF3DF] rounded-full h-2 mt-1.5 overflow-hidden">
+                    <div className="w-24 bg-[#FAF3DF] dark:bg-[#12151E] rounded-full h-2 mt-1.5 overflow-hidden">
                       <div className="bg-[#FFE600] h-full rounded-full w-[84%]" />
                     </div>
-                    <span className="text-[10px] font-semibold text-[#7C775F]">{userScore} XP</span>
+                    <span className="text-[10px] font-semibold text-[#7C775F] dark:text-[#8F8875]">{userScore} XP</span>
                   </div>
                 </div>
-                <Trophy className="h-6 w-6 text-[#6A5F00]" />
+                <Trophy className="h-6 w-6 text-[#6A5F00] dark:text-[#FFE600]" />
               </div>
             </div>
           </div>
@@ -890,7 +890,7 @@ export default function CodingPage() {
                   className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition-all cursor-pointer active:scale-95 ${
                     selectedDifficulty === diff
                       ? `${activeColors} shadow-sm`
-                      : 'bg-white hover:bg-[#FAF3DF] text-[#1E1C10] border-[#CDC7AA]/50'
+                      : 'bg-white dark:bg-[#141822] hover:bg-[#FAF3DF] dark:hover:bg-[#181C28] text-[#1E1C10] dark:text-[#F5F0E1] border-[#CDC7AA]/50 dark:border-white/10 dark:border-white/10'
                   }`}
                 >
                   {diff} ({solvedForDiff}/{totalForDiff})
@@ -901,13 +901,13 @@ export default function CodingPage() {
 
           {/* Search Input */}
           <div className="relative w-full sm:w-72">
-            <Search className="h-3.5 w-3.5 text-[#7C775F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="h-3.5 w-3.5 text-[#7C775F] dark:text-[#8F8875] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search ${challenges.length} problems, topics, companies...`}
-              className="w-full pl-9 pr-3 py-2 rounded-full bg-white border border-[#CDC7AA]/50 text-xs font-semibold text-[#1E1C10] placeholder:text-[#7C775F] focus:outline-none focus:ring-2 focus:ring-[#FFE600]"
+              className="w-full pl-9 pr-3 py-2 rounded-full bg-white dark:bg-[#141822] border border-[#CDC7AA]/50 dark:border-white/10 text-xs font-semibold text-[#1E1C10] dark:text-[#F5F0E1] placeholder:text-[#7C775F] dark:placeholder:text-[#8F8875] focus:outline-none focus:ring-2 focus:ring-[#FFE600]"
             />
           </div>
         </div>
@@ -921,7 +921,7 @@ export default function CodingPage() {
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap active:scale-95 cursor-pointer ${
                 selectedCategory === cat
                   ? 'bg-[#1A1A1A] text-white shadow-sm'
-                  : 'bg-[#F4EEDA] hover:bg-[#EEE8D4] text-[#1E1C10] border border-[#CDC7AA]/30'
+                  : 'bg-[#F4EEDA] dark:bg-[#181C28] hover:bg-[#EEE8D4] dark:hover:bg-[#252B3D] text-[#1E1C10] dark:text-[#F5F0E1] border border-[#CDC7AA]/30 dark:border-white/10'
               }`}
             >
               {cat} {cat === 'All' ? `(${challenges.length})` : `(${challenges.filter((c) => c.category === cat).length})`}
@@ -933,7 +933,7 @@ export default function CodingPage() {
       {/* ─── 3. PROBLEM SELECTOR SCROLLABLE GRID ─── */}
       <div className="max-h-[240px] overflow-y-auto pr-1 scrollbar-thin">
         {filteredChallenges.length === 0 ? (
-          <div className="p-6 rounded-2xl bg-white border border-[#CDC7AA]/40 text-center text-xs font-bold text-[#7C775F]">
+          <div className="p-6 rounded-2xl bg-white dark:bg-[#141822] border border-[#CDC7AA]/40 dark:border-white/10 text-center text-xs font-bold text-[#7C775F] dark:text-[#8F8875]">
             No problems match your current difficulty, category, or search filter.
           </div>
         ) : (
@@ -949,13 +949,13 @@ export default function CodingPage() {
                     isSelected
                       ? 'bg-[#FFE600]/20 border-[#6A5F00] shadow-md ring-2 ring-[#FFE600]'
                       : c.solved
-                      ? 'bg-white border-[#006B5B]/30 hover:border-[#006B5B]'
-                      : 'bg-white border-[#CDC7AA]/40 hover:border-[#CDC7AA] hover:bg-[#FAF3DF]/40'
+                      ? 'bg-white dark:bg-[#141822] border-[#006B5B]/30 hover:border-[#006B5B]'
+                      : 'bg-white dark:bg-[#141822] border-[#CDC7AA]/40 dark:border-white/10 hover:border-[#CDC7AA] hover:bg-[#FAF3DF]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5 gap-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[9px] font-mono font-bold text-[#7C775F]">
+                      <span className="text-[9px] font-mono font-bold text-[#7C775F] dark:text-[#8F8875]">
                         #{num}
                       </span>
                       <span
@@ -965,19 +965,19 @@ export default function CodingPage() {
                       </span>
                     </div>
                     {c.solved ? (
-                      <Check className="h-3.5 w-3.5 text-[#006B5B] stroke-[3]" />
+                      <Check className="h-3.5 w-3.5 text-[#006B5B] dark:text-[#00F5D4] stroke-[3]" />
                     ) : (
-                      <span className="text-[10px] font-bold text-[#6A5F00]">+{c.xp} XP</span>
+                      <span className="text-[10px] font-bold text-[#6A5F00] dark:text-[#FFE600]">+{c.xp} XP</span>
                     )}
                   </div>
-                  <h4 className="font-heading text-xs font-bold text-[#1E1C10] line-clamp-1">
+                  <h4 className="font-heading text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] line-clamp-1">
                     {c.title}
                   </h4>
                   <div className="flex items-center gap-1 mt-2 flex-wrap">
                     {c.companies.slice(0, 2).map((comp) => (
                       <span
                         key={comp}
-                        className="text-[8.5px] font-bold bg-[#FAF3DF] text-[#7C775F] px-1.5 py-0.5 rounded-md border border-[#CDC7AA]/30"
+                        className="text-[8.5px] font-bold bg-[#FAF3DF] dark:bg-[#12151E] text-[#7C775F] dark:text-[#8F8875] px-1.5 py-0.5 rounded-md border border-[#CDC7AA]/30 dark:border-white/10"
                       >
                         🏢 {comp}
                       </span>
@@ -994,12 +994,12 @@ export default function CodingPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN: PROBLEM DESCRIPTION, VISUALIZER, & AI TABS (5 Cols) */}
         <div ref={leftPanelRef} className="lg:col-span-5 flex flex-col gap-4">
-          <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-[#CDC7AA]/40 flex flex-col h-[780px] overflow-hidden">
+          <div className="bg-white dark:bg-[#141822] rounded-3xl p-5 sm:p-6 shadow-sm border border-[#CDC7AA]/40 dark:border-white/10 flex flex-col h-[780px] overflow-hidden">
             {/* Problem Title & Category Header */}
-            <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#CDC7AA]/30">
+            <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#CDC7AA]/30 dark:border-white/10">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C775F] bg-[#FAF3DF] px-2.5 py-0.5 rounded-full border border-[#CDC7AA]/30">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C775F] dark:text-[#8F8875] bg-[#FAF3DF] dark:bg-[#12151E] px-2.5 py-0.5 rounded-full border border-[#CDC7AA]/30 dark:border-white/10">
                     {activeChallenge.category}
                   </span>
                   <span
@@ -1008,7 +1008,7 @@ export default function CodingPage() {
                     {activeChallenge.difficulty}
                   </span>
                 </div>
-                <h2 className="font-heading text-xl font-black text-[#1E1C10]">
+                <h2 className="font-heading text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                   {activeChallenge.title}
                 </h2>
               </div>
@@ -1021,13 +1021,13 @@ export default function CodingPage() {
             </div>
 
             {/* Left Nav Tabs */}
-            <div className="flex items-center gap-1 pt-3 pb-2 border-b border-[#CDC7AA]/20 overflow-x-auto">
+            <div className="flex items-center gap-1 pt-3 pb-2 border-b border-[#CDC7AA]/20 dark:border-white/10 overflow-x-auto">
               <button
                 onClick={() => setLeftTab('problem')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   leftTab === 'problem'
                     ? 'bg-[#1A1A1A] text-white shadow-xs'
-                    : 'text-[#4B4731] hover:bg-[#FAF3DF]'
+                    : 'text-[#4B4731] dark:text-[#C4BDA8] hover:bg-[#FAF3DF] dark:hover:bg-[#181C28]'
                 }`}
               >
                 <CodeIcon className="h-3.5 w-3.5" />
@@ -1040,7 +1040,7 @@ export default function CodingPage() {
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   leftTab === 'visualizer'
                     ? 'bg-[#1A1A1A] text-[#00F5D4] shadow-xs'
-                    : 'text-[#4B4731] hover:bg-[#FAF3DF]'
+                    : 'text-[#4B4731] dark:text-[#C4BDA8] hover:bg-[#FAF3DF] dark:hover:bg-[#181C28]'
                 }`}
               >
                 <Activity className="h-3.5 w-3.5 text-[#00F5D4]" />
@@ -1052,10 +1052,10 @@ export default function CodingPage() {
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   leftTab === 'hints'
                     ? 'bg-[#1A1A1A] text-white shadow-xs'
-                    : 'text-[#4B4731] hover:bg-[#FAF3DF]'
+                    : 'text-[#4B4731] dark:text-[#C4BDA8] hover:bg-[#FAF3DF] dark:hover:bg-[#181C28]'
                 }`}
               >
-                <Lightbulb className="h-3.5 w-3.5 text-[#6A5F00]" />
+                <Lightbulb className="h-3.5 w-3.5 text-[#6A5F00] dark:text-[#FFE600]" />
                 Hints ({activeChallenge.aiHints.length})
               </button>
 
@@ -1064,10 +1064,10 @@ export default function CodingPage() {
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   leftTab === 'complexity'
                     ? 'bg-[#1A1A1A] text-white shadow-xs'
-                    : 'text-[#4B4731] hover:bg-[#FAF3DF]'
+                    : 'text-[#4B4731] dark:text-[#C4BDA8] hover:bg-[#FAF3DF] dark:hover:bg-[#181C28]'
                 }`}
               >
-                <AutoAwesome className="h-3.5 w-3.5 text-[#006B5B]" />
+                <AutoAwesome className="h-3.5 w-3.5 text-[#006B5B] dark:text-[#00F5D4]" />
                 Complexity
               </button>
             </div>
@@ -1076,20 +1076,20 @@ export default function CodingPage() {
             <div className="flex-1 overflow-y-auto pr-1 py-3 space-y-4 text-xs">
               {leftTab === 'problem' && (
                 <div className="space-y-4 text-[#333020] leading-relaxed">
-                  <p className="text-sm font-medium whitespace-pre-line text-[#1E1C10]">
+                  <p className="text-sm font-medium whitespace-pre-line text-[#1E1C10] dark:text-[#F5F0E1]">
                     {activeChallenge.desc}
                   </p>
 
                   {/* Company Tag Badges */}
                   <div className="space-y-1.5">
-                    <h4 className="font-heading font-extrabold text-[#7C775F] uppercase tracking-wider text-[10px] flex items-center gap-1">
+                    <h4 className="font-heading font-extrabold text-[#7C775F] dark:text-[#8F8875] uppercase tracking-wider text-[10px] flex items-center gap-1">
                       <Building className="h-3.5 w-3.5" /> Frequently Asked in Campus Rounds:
                     </h4>
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {activeChallenge.companies.map((co) => (
                         <span
                           key={co}
-                          className="bg-[#FAF3DF] text-[#1E1C10] font-bold text-[10px] px-2.5 py-1 rounded-xl border border-[#CDC7AA]/40 shadow-2xs"
+                          className="bg-[#FAF3DF] dark:bg-[#12151E] text-[#1E1C10] dark:text-[#F5F0E1] font-bold text-[10px] px-2.5 py-1 rounded-xl border border-[#CDC7AA]/40 dark:border-white/10 shadow-2xs"
                         >
                           {co}
                         </span>
@@ -1099,24 +1099,24 @@ export default function CodingPage() {
 
                   {/* Examples */}
                   <div className="space-y-3 pt-2">
-                    <h4 className="font-heading font-extrabold text-[#1E1C10] uppercase tracking-wider text-[11px]">
+                    <h4 className="font-heading font-extrabold text-[#1E1C10] dark:text-[#F5F0E1] uppercase tracking-wider text-[11px]">
                       Examples
                     </h4>
                     {activeChallenge.examples.map((ex, i) => (
                       <div
                         key={i}
-                        className="bg-[#FAF3DF]/70 rounded-2xl p-3 border border-[#CDC7AA]/30 space-y-1 font-mono text-[11px]"
+                        className="bg-[#FAF3DF]/70 dark:bg-[#12151E]/70 rounded-2xl p-3 border border-[#CDC7AA]/30 dark:border-white/10 space-y-1 font-mono text-[11px]"
                       >
                         <div>
-                          <strong className="text-[#1E1C10] font-sans">Input:</strong>{' '}
-                          <span className="text-[#4B4731]">{ex.input}</span>
+                          <strong className="text-[#1E1C10] dark:text-[#F5F0E1] font-sans">Input:</strong>{' '}
+                          <span className="text-[#4B4731] dark:text-[#C4BDA8]">{ex.input}</span>
                         </div>
                         <div>
-                          <strong className="text-[#1E1C10] font-sans">Output:</strong>{' '}
-                          <span className="text-[#006B5B] font-bold">{ex.output}</span>
+                          <strong className="text-[#1E1C10] dark:text-[#F5F0E1] font-sans">Output:</strong>{' '}
+                          <span className="text-[#006B5B] dark:text-[#00F5D4] font-bold">{ex.output}</span>
                         </div>
                         {ex.explanation && (
-                          <div className="text-[10px] text-[#7C775F] font-sans pt-1 border-t border-[#CDC7AA]/20">
+                          <div className="text-[10px] text-[#7C775F] dark:text-[#8F8875] font-sans pt-1 border-t border-[#CDC7AA]/20 dark:border-white/10">
                             <strong>Explanation:</strong> {ex.explanation}
                           </div>
                         )}
@@ -1126,10 +1126,10 @@ export default function CodingPage() {
 
                   {/* Constraints */}
                   <div className="pt-2">
-                    <h4 className="font-heading font-extrabold text-[#1E1C10] uppercase tracking-wider text-[11px] mb-2">
+                    <h4 className="font-heading font-extrabold text-[#1E1C10] dark:text-[#F5F0E1] uppercase tracking-wider text-[11px] mb-2">
                       Constraints
                     </h4>
-                    <ul className="list-disc list-inside space-y-1 text-[#4B4731] font-mono text-[11px] bg-[#FAF3DF]/40 p-3 rounded-2xl border border-[#CDC7AA]/20">
+                    <ul className="list-disc list-inside space-y-1 text-[#4B4731] dark:text-[#C4BDA8] font-mono text-[11px] bg-[#FAF3DF]/40 dark:bg-[#12151E]/40 p-3 rounded-2xl border border-[#CDC7AA]/20 dark:border-white/10">
                       {activeChallenge.constraints.map((c, i) => (
                         <li key={i}>{c}</li>
                       ))}
@@ -1332,12 +1332,12 @@ export default function CodingPage() {
                         key={idx}
                         className={`p-3.5 rounded-2xl border transition-all ${
                           isUnlocked
-                            ? 'bg-[#FAF3DF]/80 border-[#CDC7AA]/40 text-[#1E1C10]'
+                            ? 'bg-[#FAF3DF]/80 dark:bg-[#12151E]/80 border-[#CDC7AA]/40 dark:border-white/10 text-[#1E1C10] dark:text-[#F5F0E1]'
                             : 'bg-gray-50 border-gray-200 opacity-80'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="font-bold text-[11px] text-[#6A5F00] flex items-center gap-1">
+                          <span className="font-bold text-[11px] text-[#6A5F00] dark:text-[#FFE600] flex items-center gap-1">
                             <Lightbulb className="h-3.5 w-3.5" /> Hint {idx + 1}
                           </span>
                           {!isUnlocked && (
@@ -1363,36 +1363,36 @@ export default function CodingPage() {
               {leftTab === 'complexity' && (
                 <div className="space-y-4">
                   <div className="bg-[#00F5D4]/15 p-4 rounded-2xl border border-[#006B5B]/30 space-y-2">
-                    <div className="flex items-center gap-2 text-[#006B5B] font-bold text-xs">
+                    <div className="flex items-center gap-2 text-[#006B5B] dark:text-[#00F5D4] font-bold text-xs">
                       <Sparkles className="h-4 w-4" />
                       <span>Optimal Algorithmic Target</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 pt-2">
-                      <div className="bg-white p-3 rounded-xl border border-[#006B5B]/20">
-                        <span className="text-[10px] font-bold uppercase text-[#7C775F] block">
+                      <div className="bg-white dark:bg-[#141822] p-3 rounded-xl border border-[#006B5B]/20">
+                        <span className="text-[10px] font-bold uppercase text-[#7C775F] dark:text-[#8F8875] block">
                           Time Complexity
                         </span>
-                        <span className="text-xs font-mono font-bold text-[#1E1C10]">
+                        <span className="text-xs font-mono font-bold text-[#1E1C10] dark:text-[#F5F0E1]">
                           {activeChallenge.complexity.time.split(' — ')[0]}
                         </span>
                       </div>
-                      <div className="bg-white p-3 rounded-xl border border-[#006B5B]/20">
-                        <span className="text-[10px] font-bold uppercase text-[#7C775F] block">
+                      <div className="bg-white dark:bg-[#141822] p-3 rounded-xl border border-[#006B5B]/20">
+                        <span className="text-[10px] font-bold uppercase text-[#7C775F] dark:text-[#8F8875] block">
                           Space Complexity
                         </span>
-                        <span className="text-xs font-mono font-bold text-[#1E1C10]">
+                        <span className="text-xs font-mono font-bold text-[#1E1C10] dark:text-[#F5F0E1]">
                           {activeChallenge.complexity.space.split(' — ')[0]}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#FAF3DF]/70 rounded-2xl border border-[#CDC7AA]/30 space-y-2">
-                    <h4 className="font-bold text-[#1E1C10] text-xs">Approach Breakdown</h4>
-                    <p className="text-[#4B4731] leading-relaxed">
+                  <div className="p-4 bg-[#FAF3DF]/70 dark:bg-[#12151E]/70 rounded-2xl border border-[#CDC7AA]/30 dark:border-white/10 space-y-2">
+                    <h4 className="font-bold text-[#1E1C10] dark:text-[#F5F0E1] text-xs">Approach Breakdown</h4>
+                    <p className="text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed">
                       {activeChallenge.complexity.approach}
                     </p>
-                    <div className="pt-2 text-[11px] text-[#7C775F] space-y-1">
+                    <div className="pt-2 text-[11px] text-[#7C775F] dark:text-[#8F8875] space-y-1">
                       <div>
                         <strong>Time:</strong> {activeChallenge.complexity.time}
                       </div>
@@ -1441,7 +1441,7 @@ export default function CodingPage() {
                   onClick={() => setEditorMode('practice')}
                   className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     editorMode === 'practice'
-                      ? 'bg-white text-[#1A1A1A] shadow-sm'
+                      ? 'bg-white dark:bg-[#141822] text-[#1A1A1A] shadow-sm'
                       : 'text-gray-400 hover:text-white'
                   }`}
                 >

@@ -204,7 +204,7 @@ export function HeroScrollAnimation() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full bg-[#FFF9E9]"
+      className="relative w-full bg-[#FFF9E9] dark:bg-[#0B0D12] transition-colors"
       style={{ height: '450vh' }}
     >
       {/* Sticky Viewport under Navbar */}
@@ -221,7 +221,7 @@ export function HeroScrollAnimation() {
 
         {/* Loading Indicator */}
         {loadedCount < 30 && (
-          <div className="absolute top-20 right-6 z-30 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-[#CDC7AA]/40 text-[11px] font-bold text-[#6A5F00] shadow-xs flex items-center gap-2">
+          <div className="absolute top-20 right-6 z-30 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-[#141822]/85 backdrop-blur-md border border-[#CDC7AA]/40 dark:border-white/15 text-[11px] font-bold text-[#6A5F00] dark:text-[#FFE600] shadow-xs flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#FFE600] animate-ping" />
             <span>Loading ({Math.min(100, Math.round((loadedCount / 30) * 100))}%)</span>
           </div>
@@ -239,8 +239,8 @@ export function HeroScrollAnimation() {
               <div
                 key={idx}
                 className={`w-2 h-2 rounded-full transition-all duration-300 ${isActive
-                    ? 'bg-[#1E1C10] scale-125 ring-2 ring-[#FFE600]'
-                    : 'bg-[#CDC7AA]/50'
+                    ? 'bg-[#1E1C10] dark:bg-[#FFE600] scale-125 ring-2 ring-[#FFE600]'
+                    : 'bg-[#CDC7AA]/50 dark:bg-white/25'
                   }`}
               />
             );
@@ -256,11 +256,11 @@ export function HeroScrollAnimation() {
             pointerEvents: stage1Opacity > 0.4 ? 'auto' : 'none',
           }}
         >
-          <div className="w-full sm:w-auto px-5 py-3 rounded-2xl sm:rounded-full bg-white/85 backdrop-blur-md border border-[#CDC7AA]/60 shadow-lg flex items-center justify-between sm:justify-center gap-3">
+          <div className="w-full sm:w-auto px-5 py-3 rounded-2xl sm:rounded-full bg-white/85 dark:bg-[#141822]/90 backdrop-blur-md border border-[#CDC7AA]/60 dark:border-white/15 shadow-lg flex items-center justify-between sm:justify-center gap-3">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#00F5D4] animate-ping shrink-0" />
-              <SmartToy className="h-4 w-4 text-[#6A5F00] shrink-0" />
-              <p className="text-xs sm:text-sm font-extrabold text-[#1E1C10] whitespace-nowrap">
+              <SmartToy className="h-4 w-4 text-[#6A5F00] dark:text-[#FFE600] shrink-0" />
+              <p className="text-xs sm:text-sm font-extrabold text-[#1E1C10] dark:text-[#F5F0E1] whitespace-nowrap">
                 Crack Dream Campus Placements with <span className="bg-[#FFE600] px-1.5 py-0.5 rounded-md text-[#1A1A1A]">Pal-Bot</span>
               </p>
             </div>
@@ -274,7 +274,7 @@ export function HeroScrollAnimation() {
               <span>Launch Audit</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-            <div className="hidden sm:flex items-center gap-1 px-3 py-3 rounded-full bg-white/70 backdrop-blur-md text-[#7C775F] text-[11px] font-bold border border-[#CDC7AA]/40">
+            <div className="hidden sm:flex items-center gap-1 px-3 py-3 rounded-full bg-white/70 dark:bg-[#141822]/80 backdrop-blur-md text-[#7C775F] dark:text-[#C4BDA8] text-[11px] font-bold border border-[#CDC7AA]/40 dark:border-white/15">
               <span>Scroll</span>
               <ChevronDown className="h-3.5 w-3.5 animate-bounce" />
             </div>
@@ -290,13 +290,13 @@ export function HeroScrollAnimation() {
             pointerEvents: stage2Opacity > 0.4 ? 'auto' : 'none',
           }}
         >
-          <div className="px-5 py-3 rounded-2xl sm:rounded-full bg-white/85 backdrop-blur-md border border-[#CDC7AA]/60 shadow-lg flex items-center gap-3">
+          <div className="px-5 py-3 rounded-2xl sm:rounded-full bg-white/85 dark:bg-[#141822]/90 backdrop-blur-md border border-[#CDC7AA]/60 dark:border-white/15 shadow-lg flex items-center gap-3">
             <div className="w-7 h-7 rounded-xl bg-[#FFE600] flex items-center justify-center shrink-0">
               <FileText className="h-4 w-4 text-[#1A1A1A]" />
             </div>
             <div>
-              <p className="text-xs sm:text-sm font-extrabold text-[#1E1C10]">
-                Precision ATS AI · <span className="text-[#6A5F00] font-bold">Auto-matches Tier-1 Recruiter Keywords</span>
+              <p className="text-xs sm:text-sm font-extrabold text-[#1E1C10] dark:text-[#F5F0E1]">
+                Precision ATS AI · <span className="text-[#6A5F00] dark:text-[#FFE600] font-bold">Auto-matches Tier-1 Recruiter Keywords</span>
               </p>
             </div>
           </div>
@@ -311,13 +311,13 @@ export function HeroScrollAnimation() {
             pointerEvents: stage3Opacity > 0.4 ? 'auto' : 'none',
           }}
         >
-          <div className="px-5 py-3 rounded-2xl sm:rounded-full bg-white/85 backdrop-blur-md border border-[#CDC7AA]/60 shadow-lg flex items-center gap-3">
+          <div className="px-5 py-3 rounded-2xl sm:rounded-full bg-white/85 dark:bg-[#141822]/90 backdrop-blur-md border border-[#CDC7AA]/60 dark:border-white/15 shadow-lg flex items-center gap-3">
             <div className="w-7 h-7 rounded-xl bg-[#00F5D4] flex items-center justify-center shrink-0">
               <Mic className="h-4 w-4 text-[#006B5B]" />
             </div>
             <div>
-              <p className="text-xs sm:text-sm font-extrabold text-[#1E1C10]">
-                AI Voice & Tech Mocks · <span className="text-[#006B5B] font-bold">Live pace & algorithmic feedback</span>
+              <p className="text-xs sm:text-sm font-extrabold text-[#1E1C10] dark:text-[#F5F0E1]">
+                AI Voice & Tech Mocks · <span className="text-[#006B5B] dark:text-[#00F5D4] font-bold">Live pace & algorithmic feedback</span>
               </p>
             </div>
           </div>
@@ -341,9 +341,9 @@ export function HeroScrollAnimation() {
           </Link>
           <a
             href="#mini-audit"
-            className="px-4 py-3 rounded-full bg-white/85 hover:bg-white text-[#1E1C10] font-bold text-xs shadow-sm transition-all border border-[#CDC7AA]/40 flex items-center gap-1.5"
+            className="px-4 py-3 rounded-full bg-white/85 dark:bg-[#141822]/90 hover:bg-white dark:hover:bg-[#1E2332] text-[#1E1C10] dark:text-[#F5F0E1] font-bold text-xs shadow-sm transition-all border border-[#CDC7AA]/40 dark:border-white/15 flex items-center gap-1.5"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#6A5F00]" />
+            <Sparkles className="h-3.5 w-3.5 text-[#6A5F00] dark:text-[#FFE600]" />
             <span>Explore ↓</span>
           </a>
         </div>

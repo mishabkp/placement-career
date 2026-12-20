@@ -68,7 +68,7 @@ function ScoreRing({ score }: { score: number }) {
 function getPriorityStyle(priority: string) {
   const p = priority.toLowerCase();
   if (p.includes('critical')) return 'bg-rose-500/15 text-rose-700 border-rose-300';
-  if (p.includes('high')) return 'bg-amber-400/25 text-[#6A5F00] border-amber-400/50';
+  if (p.includes('high')) return 'bg-amber-400/25 text-[#6A5F00] dark:text-[#FFE600] border-amber-400/50';
   if (p.includes('quick')) return 'bg-[#00F5D4]/25 text-[#006B5B] border-[#00F5D4]/50';
   return 'bg-slate-100 text-slate-700 border-slate-200';
 }
@@ -178,7 +178,7 @@ export default function LinkedinPage() {
     : 0;
 
   return (
-    <div className="space-y-6 pb-16 w-full font-sans text-[#1E1C10]">
+    <div className="space-y-6 pb-16 w-full font-sans text-[#1E1C10] dark:text-[#F5F0E1]">
       {/* ─── 1. EXECUTIVE COMMAND HEADER & SEARCH BAR ─── */}
       <section className="relative rounded-3xl bg-[#141820] text-white p-6 sm:p-8 shadow-xl border border-white/10 overflow-hidden">
         <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#0A66C2]/25 blur-3xl pointer-events-none" />
@@ -368,21 +368,21 @@ export default function LinkedinPage() {
             return (
               <div
                 key={card.step}
-                className="bg-white rounded-3xl p-6 border border-[#CDC7AA]/40 shadow-sm flex flex-col justify-between gap-4"
+                className="bg-white dark:bg-[#141822] rounded-3xl p-6 border border-[#CDC7AA]/40 dark:border-white/10 shadow-sm flex flex-col justify-between gap-4"
               >
                 <div className="flex items-center justify-between">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${card.accent}`}>
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-stat text-xs font-black text-[#7C775F]">
+                  <span className="font-stat text-xs font-black text-[#7C775F] dark:text-[#8F8875]">
                     STEP {card.step}
                   </span>
                 </div>
                 <div>
-                  <h2 className="font-heading text-base font-black text-[#1E1C10]">
+                  <h2 className="font-heading text-base font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                     {card.title}
                   </h2>
-                  <p className="text-xs text-[#4B4731] mt-1.5 leading-relaxed">
+                  <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] mt-1.5 leading-relaxed">
                     {card.desc}
                   </p>
                 </div>
@@ -394,12 +394,12 @@ export default function LinkedinPage() {
 
       {/* ─── 3. LOADING SKELETON ─── */}
       {loading && (
-        <div className="bg-white rounded-3xl p-10 border border-[#CDC7AA]/40 shadow-sm flex flex-col items-center justify-center text-center space-y-3">
+        <div className="bg-white dark:bg-[#141822] rounded-3xl p-10 border border-[#CDC7AA]/40 dark:border-white/10 shadow-sm flex flex-col items-center justify-center text-center space-y-3">
           <Loader2 className="h-8 w-8 animate-spin text-[#0A66C2]" />
-          <p className="font-heading text-sm font-black text-[#1E1C10]">
+          <p className="font-heading text-sm font-black text-[#1E1C10] dark:text-[#F5F0E1]">
             Auditing profile signals for "{query}"...
           </p>
-          <p className="text-xs text-[#7C775F]">
+          <p className="text-xs text-[#7C775F] dark:text-[#8F8875]">
             Evaluating keyword match, headline structure, and role alignment for {targetRole}.
           </p>
         </div>
@@ -461,12 +461,12 @@ export default function LinkedinPage() {
             </div>
 
             {/* Interactive Checklist */}
-            <div className="bg-white rounded-3xl p-5 border border-[#CDC7AA]/40 shadow-sm space-y-3">
+            <div className="bg-white dark:bg-[#141822] rounded-3xl p-5 border border-[#CDC7AA]/40 dark:border-white/10 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-heading text-sm font-black text-[#1E1C10]">
+                <h3 className="font-heading text-sm font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                   Action Checklist
                 </h3>
-                <span className="font-stat text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF3DF] text-[#6A5F00]">
+                <span className="font-stat text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#6A5F00] dark:text-[#FFE600]">
                   {completedChecklistCount}/{result.checklist.length} Done
                 </span>
               </div>
@@ -482,18 +482,18 @@ export default function LinkedinPage() {
                       className={`w-full text-left p-3 rounded-2xl border transition-all flex items-start gap-2.5 cursor-pointer ${
                         done
                           ? 'bg-[#00F5D4]/10 border-[#006B5B]/30'
-                          : 'bg-[#FAF3DF]/50 border-[#CDC7AA]/30 hover:bg-[#FAF3DF]'
+                          : 'bg-[#FAF3DF]/50 dark:bg-[#12151E]/50 border-[#CDC7AA]/30 dark:border-white/10 hover:bg-[#FAF3DF] dark:hover:bg-[#181C28]'
                       }`}
                     >
                       <CheckCircle2
                         className={`h-4 w-4 mt-0.5 shrink-0 ${
-                          done ? 'text-[#006B5B]' : 'text-[#CDC7AA]'
+                          done ? 'text-[#006B5B] dark:text-[#00F5D4]' : 'text-[#CDC7AA]'
                         }`}
                       />
                       <div className="flex-1 min-w-0">
                         <p
                           className={`text-xs font-semibold leading-snug ${
-                            done ? 'line-through text-[#7C775F]' : 'text-[#1E1C10]'
+                            done ? 'line-through text-[#7C775F] dark:text-[#8F8875]' : 'text-[#1E1C10] dark:text-[#F5F0E1]'
                           }`}
                         >
                           {item.task}
@@ -514,10 +514,10 @@ export default function LinkedinPage() {
           </div>
 
           {/* RIGHT STUDIO: TABBED OPTIMIZATION WORKSPACE */}
-          <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-7 border border-[#CDC7AA]/40 shadow-sm space-y-6">
+          <div className="lg:col-span-8 bg-white dark:bg-[#141822] rounded-3xl p-6 sm:p-7 border border-[#CDC7AA]/40 dark:border-white/10 shadow-sm space-y-6">
             {/* Clean Tab Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#CDC7AA]/30">
-              <div className="flex items-center gap-1.5 bg-[#FAF3DF] p-1 rounded-2xl border border-[#CDC7AA]/30">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#CDC7AA]/30 dark:border-white/10">
+              <div className="flex items-center gap-1.5 bg-[#FAF3DF] dark:bg-[#12151E] p-1 rounded-2xl border border-[#CDC7AA]/30 dark:border-white/10">
                 {[
                   { id: 'audit' as const, label: 'What to Optimize' },
                   { id: 'rewrites' as const, label: 'Headline & About Rewrites' },
@@ -530,7 +530,7 @@ export default function LinkedinPage() {
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       activeTab === tab.id
                         ? 'bg-[#141820] text-white shadow-xs'
-                        : 'text-[#4B4731] hover:text-[#1E1C10]'
+                        : 'text-[#4B4731] dark:text-[#C4BDA8] hover:text-[#1E1C10] dark:hover:text-[#F5F0E1]'
                     }`}
                   >
                     {tab.label}
@@ -542,11 +542,11 @@ export default function LinkedinPage() {
             {/* TAB 1: WHAT TO OPTIMIZE */}
             {activeTab === 'audit' && (
               <div className="space-y-5">
-                <div className="p-4 rounded-2xl bg-[#FAF3DF]/80 border border-[#CDC7AA]/40">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#6A5F00] block mb-1">
+                <div className="p-4 rounded-2xl bg-[#FAF3DF]/80 dark:bg-[#12151E]/80 border border-[#CDC7AA]/40 dark:border-white/10">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#6A5F00] dark:text-[#FFE600] block mb-1">
                     Recruiter Visibility Diagnosis
                   </span>
-                  <p className="text-xs sm:text-sm text-[#1E1C10] font-medium leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#1E1C10] dark:text-[#F5F0E1] font-medium leading-relaxed">
                     {result.summary}
                   </p>
                 </div>
@@ -555,10 +555,10 @@ export default function LinkedinPage() {
                   {result.what_to_optimize.map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-2xl border border-[#CDC7AA]/40 bg-white hover:border-[#1E1C10]/30 transition-colors space-y-2"
+                      className="p-4 rounded-2xl border border-[#CDC7AA]/40 dark:border-white/10 bg-white dark:bg-[#141822] hover:border-[#1E1C10]/30 transition-colors space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-black text-[#1E1C10] uppercase tracking-wide">
+                        <span className="text-xs font-black text-[#1E1C10] dark:text-[#F5F0E1] uppercase tracking-wide">
                           {item.section}
                         </span>
                         <span
@@ -569,8 +569,8 @@ export default function LinkedinPage() {
                           {item.priority}
                         </span>
                       </div>
-                      <p className="text-xs text-[#7C775F] font-semibold">
-                        <strong className="text-[#1E1C10]">Gap:</strong> {item.issue}
+                      <p className="text-xs text-[#7C775F] dark:text-[#8F8875] font-semibold">
+                        <strong className="text-[#1E1C10] dark:text-[#F5F0E1]">Gap:</strong> {item.issue}
                       </p>
                       <div className="p-3 rounded-xl bg-[#00F5D4]/10 border border-[#006B5B]/20 text-xs text-[#004D40] font-semibold">
                         <strong>Recommended Fix:</strong> {item.action}
@@ -587,10 +587,10 @@ export default function LinkedinPage() {
                 {/* Editable Headline Workbench */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-heading text-sm font-black text-[#1E1C10]">
+                    <h3 className="font-heading text-sm font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                       Ready-to-Use Headline Studio
                     </h3>
-                    <span className="font-stat text-[11px] font-bold text-[#7C775F]">
+                    <span className="font-stat text-[11px] font-bold text-[#7C775F] dark:text-[#8F8875]">
                       {editableHeadline.length} / 220 chars
                     </span>
                   </div>
@@ -631,13 +631,13 @@ export default function LinkedinPage() {
                         className={`text-left p-3.5 rounded-2xl border transition-all flex flex-col justify-between gap-2 cursor-pointer ${
                           editableHeadline === opt.text
                             ? 'bg-[#FFE600]/20 border-[#6A5F00]'
-                            : 'bg-[#FAF3DF]/50 border-[#CDC7AA]/40 hover:bg-[#FAF3DF]'
+                            : 'bg-[#FAF3DF]/50 dark:bg-[#12151E]/50 border-[#CDC7AA]/40 dark:border-white/10 hover:bg-[#FAF3DF] dark:hover:bg-[#181C28]'
                         }`}
                       >
                         <span className="text-[10px] font-black uppercase tracking-wider text-[#0A66C2]">
                           {opt.style}
                         </span>
-                        <p className="text-xs text-[#1E1C10] font-medium leading-relaxed">
+                        <p className="text-xs text-[#1E1C10] dark:text-[#F5F0E1] font-medium leading-relaxed">
                           {opt.text}
                         </p>
                       </button>
@@ -646,25 +646,25 @@ export default function LinkedinPage() {
                 </div>
 
                 {/* About Bio Rewrite */}
-                <div className="space-y-2.5 pt-2 border-t border-[#CDC7AA]/30">
+                <div className="space-y-2.5 pt-2 border-t border-[#CDC7AA]/30 dark:border-white/10">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-heading text-sm font-black text-[#1E1C10]">
+                    <h3 className="font-heading text-sm font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                       Optimized "About" Summary Draft
                     </h3>
                     <button
                       type="button"
                       onClick={() => copyText(result.about_draft, 'about')}
-                      className="px-3 py-1.5 rounded-xl bg-[#FAF3DF] hover:bg-[#FFE600] border border-[#CDC7AA]/40 text-xs font-bold text-[#1E1C10] flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[#FAF3DF] dark:bg-[#12151E] hover:bg-[#FFE600] border border-[#CDC7AA]/40 dark:border-white/10 text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       {copiedKey === 'about' ? (
-                        <Check className="h-3.5 w-3.5 text-[#006B5B]" />
+                        <Check className="h-3.5 w-3.5 text-[#006B5B] dark:text-[#00F5D4]" />
                       ) : (
                         <Copy className="h-3.5 w-3.5" />
                       )}
                       <span>{copiedKey === 'about' ? 'Copied' : 'Copy Bio'}</span>
                     </button>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FAF3DF]/70 border border-[#CDC7AA]/40 text-xs sm:text-sm text-[#1E1C10] leading-relaxed whitespace-pre-line font-medium">
+                  <div className="p-4 rounded-2xl bg-[#FAF3DF]/70 dark:bg-[#12151E]/70 border border-[#CDC7AA]/40 dark:border-white/10 text-xs sm:text-sm text-[#1E1C10] dark:text-[#F5F0E1] leading-relaxed whitespace-pre-line font-medium">
                     {result.about_draft}
                   </div>
                 </div>
@@ -678,20 +678,20 @@ export default function LinkedinPage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="font-heading text-sm font-black text-[#1E1C10]">
+                      <h3 className="font-heading text-sm font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                         High-Signal Keywords to Add
                       </h3>
-                      <p className="text-xs text-[#7C775F]">
+                      <p className="text-xs text-[#7C775F] dark:text-[#8F8875]">
                         Add these exact terms to your Skills, Headline, and Experience bullets for {result.target_role}.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => copyText(result.keywords_to_add.join(', '), 'keywords')}
-                      className="px-3 py-1.5 rounded-xl bg-[#FAF3DF] hover:bg-[#FFE600] border border-[#CDC7AA]/40 text-xs font-bold text-[#1E1C10] flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                      className="px-3 py-1.5 rounded-xl bg-[#FAF3DF] dark:bg-[#12151E] hover:bg-[#FFE600] border border-[#CDC7AA]/40 dark:border-white/10 text-xs font-bold text-[#1E1C10] dark:text-[#F5F0E1] flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
                     >
                       {copiedKey === 'keywords' ? (
-                        <Check className="h-3.5 w-3.5 text-[#006B5B]" />
+                        <Check className="h-3.5 w-3.5 text-[#006B5B] dark:text-[#00F5D4]" />
                       ) : (
                         <Copy className="h-3.5 w-3.5" />
                       )}
@@ -712,20 +712,20 @@ export default function LinkedinPage() {
                 </div>
 
                 {/* Featured Section Plan */}
-                <div className="space-y-3 pt-4 border-t border-[#CDC7AA]/30">
-                  <h3 className="font-heading text-sm font-black text-[#1E1C10]">
+                <div className="space-y-3 pt-4 border-t border-[#CDC7AA]/30 dark:border-white/10">
+                  <h3 className="font-heading text-sm font-black text-[#1E1C10] dark:text-[#F5F0E1]">
                     What to Pin in LinkedIn "Featured" Section
                   </h3>
                   <div className="space-y-2.5">
                     {result.featured_ideas.map((idea, idx) => (
                       <div
                         key={idx}
-                        className="p-3.5 rounded-2xl bg-[#FAF3DF]/60 border border-[#CDC7AA]/40 flex items-start gap-3"
+                        className="p-3.5 rounded-2xl bg-[#FAF3DF]/60 dark:bg-[#12151E]/60 border border-[#CDC7AA]/40 dark:border-white/10 flex items-start gap-3"
                       >
                         <span className="w-6 h-6 rounded-lg bg-[#141820] text-[#FFE600] font-stat text-xs font-black flex items-center justify-center shrink-0">
                           {idx + 1}
                         </span>
-                        <p className="text-xs sm:text-sm text-[#1E1C10] font-medium leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#1E1C10] dark:text-[#F5F0E1] font-medium leading-relaxed">
                           {idea}
                         </p>
                       </div>
