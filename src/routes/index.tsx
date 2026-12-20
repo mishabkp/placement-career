@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 
 // Public pages
 import LandingPage from '../pages/public/LandingPage';
+import JourneyPage from '../pages/public/JourneyPage';
 import AboutPage from '../pages/public/AboutPage';
 import FeaturesPage from '../pages/public/FeaturesPage';
 import ContactPage from '../pages/public/ContactPage';
@@ -55,6 +56,9 @@ export default function AppRouter() {
     <Routes>
       {/* Landing page with its standalone full layout */}
       <Route path="/" element={<LandingPage />} />
+
+      {/* KVART-inspired 3D Graduation Cap Journey showcase */}
+      <Route path="/journey" element={<JourneyPage />} />
 
       {/* Standalone marketing & standalone tool pages */}
       <Route path="/about" element={<AboutPage />} />

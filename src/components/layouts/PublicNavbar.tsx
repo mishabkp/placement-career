@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
+  { label: 'Journey', to: '/journey' },
   { label: 'About', to: '/about' },
   { label: 'Features', to: '/features' },
   { label: 'Contact', to: '/contact' },
@@ -62,16 +63,16 @@ export function PublicNavbar() {
         </div>
 
         {/* CTA Buttons */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3 shrink-0">
           <Link
             to="/login"
-            className="px-4 py-2 rounded-full font-bold text-xs text-[#1E1C10] hover:bg-[#FAF3DF] transition-colors"
+            className="px-4 py-2 rounded-full font-bold text-xs text-[#1E1C10] hover:bg-[#FAF3DF] transition-colors whitespace-nowrap"
           >
             Sign In
           </Link>
           <Link
             to="/register"
-            className="px-5 py-2.5 rounded-full bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] font-extrabold text-xs shadow-md flex items-center gap-1.5 transition-transform active:scale-95 border border-[#CDC7AA]/40"
+            className="px-5 py-2.5 rounded-full bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] font-extrabold text-xs shadow-md flex items-center gap-1.5 transition-transform active:scale-95 border border-[#CDC7AA]/40 whitespace-nowrap"
           >
             <span>Get Started Free</span>
             <ArrowRight className="h-3.5 w-3.5" />
