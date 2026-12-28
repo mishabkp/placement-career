@@ -29,6 +29,7 @@ import {
   type CareerTrack,
   type Milestone,
 } from '../../data/roadmapTracks';
+import { RoadmapCertificateSection } from '../../components/sections/RoadmapCertificateSection';
 
 const DEFAULT_BRANCH_TRACKS: Record<string, string> = {
   CSE: 'frontend',
@@ -562,6 +563,15 @@ export default function CareerRoadmapPage() {
           })}
         </div>
       </section>
+
+      {/* ─── 3b. DOWNLOADABLE ROADMAP CERTIFICATE & LINKEDIN SHARE ─── */}
+      <RoadmapCertificateSection
+        trackTitle={currentTrack.title}
+        branch={studentBranch || 'CSE'}
+        progressPercent={overallProgressPercent}
+        completedSubtasks={completedSubtasks}
+        totalSubtasks={totalSubtasks}
+      />
 
       {/* ─── 4. INTERACTIVE SYLLABUS & RESOURCES DRAWER / MODAL (Feature 2 & 3) ─── */}
       {selectedMilestoneForDrawer && (
