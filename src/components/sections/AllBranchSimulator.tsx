@@ -263,17 +263,17 @@ export function AllBranchSimulator() {
           </div>
         </div>
 
-        {/* ══════════════ SINGLE-FOCUS MINIMAL STAGE ══════════════ */}
-        <div className="relative z-10 mt-10 sm:mt-12 max-w-3xl mx-auto min-h-[260px] flex flex-col items-center justify-center">
-          {/* STAGE 1: BRANCH */}
+        {/* ══════════════ SINGLE-FOCUS SPACIOUS STAGE ══════════════ */}
+        <div className="relative z-10 mt-12 sm:mt-14 max-w-5xl mx-auto min-h-[280px] flex flex-col items-center justify-center">
+          {/* STAGE 1: BRANCH (Spacious 5-Column Vertical Glass Tiles) */}
           {stage === 'branch' && (
-            <div className="w-full space-y-6 text-center">
-              <p className="text-sm sm:text-base font-medium text-[#F5EBE0]">
+            <div className="w-full space-y-7 text-center">
+              <p className="text-sm sm:text-base font-medium text-[#F5EBE0] tracking-wide">
                 Which branch are you studying?
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                {BRANCHES.map((b) => {
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-5">
+                {BRANCHES.map((b, idx) => {
                   const Icon = b.icon;
                   const active = b.id === branchId;
                   return (
@@ -281,23 +281,38 @@ export function AllBranchSimulator() {
                       key={b.id}
                       type="button"
                       onClick={() => handleBranchSelect(b)}
-                      className={`group px-5 py-3.5 rounded-2xl border backdrop-blur-md transition-all duration-300 cursor-pointer flex items-center gap-3 min-w-[148px] sm:min-w-[170px] ${
+                      className={`group relative text-left p-5 sm:p-6 rounded-3xl border backdrop-blur-md transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[148px] sm:min-h-[168px] overflow-hidden ${
+                        idx === BRANCHES.length - 1 ? 'col-span-2 lg:col-span-1' : ''
+                      } ${
                         active
-                          ? 'bg-[#E6CCB2]/15 border-[#E6CCB2] text-white shadow-[0_12px_32px_rgba(212,163,115,0.22)] -translate-y-0.5'
-                          : 'bg-white/[0.04] border-[#E6CCB2]/15 text-[#E6CCB2] hover:bg-white/[0.09] hover:border-[#E6CCB2]/45 hover:-translate-y-0.5'
+                          ? 'bg-[#E6CCB2]/15 border-[#E6CCB2] text-white shadow-[0_16px_40px_-10px_rgba(212,163,115,0.28)] -translate-y-1'
+                          : 'bg-white/[0.04] border-[#E6CCB2]/15 text-[#E6CCB2] hover:bg-white/[0.08] hover:border-[#E6CCB2]/45 hover:-translate-y-1'
                       }`}
                     >
-                      <span className="w-9 h-9 rounded-xl bg-[#D4A373]/20 text-[#FFE600] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span className="text-left">
-                        <span className="block text-xs sm:text-sm font-semibold text-white">
+                      {/* Top Row: Index + Icon */}
+                      <div className="flex items-center justify-between w-full">
+                        <span className="font-mono text-[10px] font-bold tracking-widest text-[#B8A392]">
+                          0{idx + 1}
+                        </span>
+                        <span className="w-10 h-10 rounded-2xl bg-[#D4A373]/20 border border-[#D4A373]/25 text-[#FFE600] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                      </div>
+
+                      {/* Bottom Row: Label + Subtitle */}
+                      <div className="pt-5">
+                        <span className="block text-sm sm:text-base font-semibold text-white">
                           {b.label}
                         </span>
-                        <span className="block text-[10px] text-[#CBB8A6]">
+                        <span className="block text-[11px] text-[#CBB8A6] mt-1 leading-snug">
                           {b.subtitle}
                         </span>
-                      </span>
+                      </div>
+
+                      {/* Subtle Bottom Accent Bar */}
+                      {active && (
+                        <div className="absolute inset-x-0 bottom-0 h-[2.5px] bg-gradient-to-r from-[#D4A373] via-[#FFE600] to-[#00F5D4]" />
+                      )}
                     </button>
                   );
                 })}
@@ -305,9 +320,9 @@ export function AllBranchSimulator() {
             </div>
           )}
 
-          {/* STAGE 2: FOCUS */}
+          {/* STAGE 2: FOCUS (Spacious 2x2 Grid) */}
           {stage === 'focus' && (
-            <div className="w-full space-y-6 text-center">
+            <div className="w-full space-y-7 text-center max-w-3xl mx-auto">
               <div className="flex items-center justify-center gap-3">
                 <button
                   type="button"
@@ -323,23 +338,28 @@ export function AllBranchSimulator() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
-                {branch.focusOptions.map((opt) => {
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                {branch.focusOptions.map((opt, idx) => {
                   const active = opt.id === focusId;
                   return (
                     <button
                       key={opt.id}
                       type="button"
                       onClick={() => handleFocusSelect(opt.id)}
-                      className={`text-left px-5 py-4 rounded-2xl border backdrop-blur-md transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 ${
+                      className={`text-left px-6 py-5 rounded-3xl border backdrop-blur-md transition-all duration-300 cursor-pointer flex items-center justify-between gap-4 ${
                         active
                           ? 'bg-[#E6CCB2]/15 border-[#E6CCB2] shadow-lg -translate-y-0.5'
                           : 'bg-white/[0.04] border-[#E6CCB2]/15 hover:bg-white/[0.09] hover:border-[#E6CCB2]/45 hover:-translate-y-0.5'
                       }`}
                     >
-                      <div>
-                        <div className="text-sm font-semibold text-white">{opt.title}</div>
-                        <div className="text-[11px] text-[#CBB8A6] mt-0.5">{opt.desc}</div>
+                      <div className="space-y-1">
+                        <span className="block font-mono text-[10px] font-bold text-[#B8A392]">
+                          0{idx + 1}
+                        </span>
+                        <div className="text-sm sm:text-[15px] font-semibold text-white">
+                          {opt.title}
+                        </div>
+                        <div className="text-xs text-[#CBB8A6]">{opt.desc}</div>
                       </div>
                       {active && <CheckCircle2 className="h-4 w-4 text-[#FFE600] shrink-0" />}
                     </button>
@@ -351,7 +371,7 @@ export function AllBranchSimulator() {
 
           {/* STAGE 3: TRACK + "WANT TO SEE YOUR BENCHMARK?" PROMPT */}
           {stage === 'track' && (
-            <div className="w-full space-y-6 text-center">
+            <div className="w-full space-y-7 text-center max-w-4xl mx-auto">
               <div className="flex items-center justify-center gap-3">
                 <button
                   type="button"
@@ -367,7 +387,7 @@ export function AllBranchSimulator() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
                 {branch.tracks.map((tr) => {
                   const active = tr.id === trackId;
                   return (
@@ -375,7 +395,7 @@ export function AllBranchSimulator() {
                       key={tr.id}
                       type="button"
                       onClick={() => handleTrackSelect(tr.id)}
-                      className={`text-center px-4 py-5 rounded-2xl border backdrop-blur-md transition-all duration-300 cursor-pointer flex flex-col items-center gap-1 ${
+                      className={`text-center px-6 py-6 rounded-3xl border backdrop-blur-md transition-all duration-300 cursor-pointer flex flex-col items-center gap-1.5 ${
                         active
                           ? 'bg-[#E6CCB2]/15 border-[#E6CCB2] shadow-lg -translate-y-0.5'
                           : 'bg-white/[0.04] border-[#E6CCB2]/15 hover:bg-white/[0.09] hover:border-[#E6CCB2]/45 hover:-translate-y-0.5'

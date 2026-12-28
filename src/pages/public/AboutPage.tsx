@@ -2,18 +2,21 @@ import { Link } from 'react-router-dom';
 import { useRef, useEffect, useState } from 'react';
 import { PublicNavbar } from '../../components/layouts/PublicNavbar';
 import { PublicFooter } from '../../components/layouts/PublicFooter';
+import { TeamBadges3D } from '../../components/sections/TeamBadges3D';
+import { HorizontalProjectTimeline } from '../../components/sections/HorizontalProjectTimeline';
+import {
+  ArchitectureCoffeeStage,
+  MissionCoffeeStage,
+} from '../../components/sections/AboutCoffeeSections';
 import { SmartToy } from '../../components/icons/StitchIcons';
 import {
   Award,
   GraduationCap,
   ArrowRight,
   School,
-  CheckCircle2,
-  MessageCircle,
   Sparkles,
   Star,
 } from 'lucide-react';
-import { TEAM_MEMBERS } from '../../data/team';
 
 // Confetti particle data
 const CONFETTI = [
@@ -32,281 +35,6 @@ const CONFETTI = [
   { id: 12, x:  90, y: -80, r: 35,  color: '#FF6B6B', size: 9,  delay: 0.14 },
 ];
 
-
-const TIMELINE_PHASES = [
-  {
-    phase: '01',
-    title: 'Ideation',
-    period: 'Aug 2024',
-    desc: 'Identified the critical gap in campus placement prep. Brainstormed Placement Pal concept with faculty guidance.',
-    icon: '💡',
-    color: '#FFE600',
-    bg: 'bg-[#FFE600]',
-    textDark: 'text-[#1A1A1A]',
-    border: 'border-[#FFE600]',
-    glow: 'rgba(255,230,0,0.5)',
-    tags: ['Problem Discovery', 'Concept Mapping'],
-  },
-  {
-    phase: '02',
-    title: 'Research',
-    period: 'Sep 2024',
-    desc: 'Analyzed 50+ student failure patterns in placements. Studied ATS systems, interview rubrics, and DSA evaluation pipelines.',
-    icon: '🔬',
-    color: '#00F5D4',
-    bg: 'bg-[#00F5D4]',
-    textDark: 'text-[#006B5B] dark:text-[#00F5D4]',
-    border: 'border-[#00F5D4]',
-    glow: 'rgba(0,245,212,0.5)',
-    tags: ['User Research', 'Competitive Analysis'],
-  },
-  {
-    phase: '03',
-    title: 'Design',
-    period: 'Oct–Nov 2024',
-    desc: 'Created 80+ Figma wireframes. Established the cartoon vibrant design system with Stitch-generated components.',
-    icon: '🎨',
-    color: '#FF6B6B',
-    bg: 'bg-[#FF6B6B]',
-    textDark: 'text-white',
-    border: 'border-[#FF6B6B]',
-    glow: 'rgba(255,107,107,0.5)',
-    tags: ['UI/UX Design', 'Design System'],
-  },
-  {
-    phase: '04',
-    title: 'Development',
-    period: 'Dec 2024–Feb 2025',
-    desc: 'Built 14 intelligent modules in React + TypeScript. Integrated Google Gemini AI for resume parsing and mock interviews.',
-    icon: '⚙️',
-    color: '#9B5DE5',
-    bg: 'bg-[#9B5DE5]',
-    textDark: 'text-white',
-    border: 'border-[#9B5DE5]',
-    glow: 'rgba(155,93,229,0.5)',
-    tags: ['React + TypeScript', 'Gemini AI Integration'],
-  },
-  {
-    phase: '05',
-    title: 'Testing',
-    period: 'Mar 2025',
-    desc: 'Conducted UAT with 30+ engineering students. Refined AI feedback accuracy and ATS scoring algorithm performance.',
-    icon: '🧪',
-    color: '#FFE600',
-    bg: 'bg-[#FFE600]',
-    textDark: 'text-[#1A1A1A]',
-    border: 'border-[#FFE600]',
-    glow: 'rgba(255,230,0,0.5)',
-    tags: ['UAT Testing', 'Performance Tuning'],
-  },
-  {
-    phase: '06',
-    title: 'Launch',
-    period: 'Apr 2025',
-    desc: 'KTU capstone submission. Placement Pal deployed as a fully functional AI-powered campus placement companion.',
-    icon: '🚀',
-    color: '#00F5D4',
-    bg: 'bg-[#00F5D4]',
-    textDark: 'text-[#006B5B] dark:text-[#00F5D4]',
-    border: 'border-[#00F5D4]',
-    glow: 'rgba(0,245,212,0.5)',
-    tags: ['KTU Submission', 'Live Deployment'],
-  },
-];
-
-function ProjectTimeline() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [activeCount, setActiveCount] = useState(0);
-  const [started, setStarted] = useState(false);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started) {
-          setStarted(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [started]);
-
-  // Stagger cards one by one
-  useEffect(() => {
-    if (!started) return;
-    let count = 0;
-    const id = setInterval(() => {
-      count += 1;
-      setActiveCount(count);
-      if (count >= TIMELINE_PHASES.length) clearInterval(id);
-    }, 220);
-    return () => clearInterval(id);
-  }, [started]);
-
-  return (
-    <section ref={sectionRef} className="py-16 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full">
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-14">
-        <span className="px-4 py-1.5 rounded-full bg-[#1A1A1A] text-[#FFE600] font-black text-xs border border-[#FFE600]/40 inline-block mb-3 uppercase tracking-widest">
-          🗓️ Project Journey
-        </span>
-        <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">
-          From Idea to Impact — Our Development Timeline
-        </h2>
-        <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium mt-2">
-          Six months of focused engineering, design, and AI integration — one semester, one mission.
-        </p>
-      </div>
-
-      {/* Timeline Container */}
-      <div className="relative">
-        {/* ── Connecting line (desktop) ── */}
-        <div className="hidden lg:block absolute top-[52px] left-0 right-0 h-0.5 bg-[#CDC7AA]/30 z-0">
-          {/* Animated fill */}
-          <div
-            className="h-full bg-gradient-to-r from-[#FFE600] via-[#FF6B6B] to-[#00F5D4] rounded-full transition-all duration-[1600ms] ease-out"
-            style={{ width: started ? `${(activeCount / TIMELINE_PHASES.length) * 100}%` : '0%' }}
-          />
-        </div>
-
-        {/* ── Phase Cards Grid ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 relative z-10">
-          {TIMELINE_PHASES.map((phase, i) => {
-            const isActive = i < activeCount;
-            return (
-              <div
-                key={phase.phase}
-                className="flex flex-col items-center text-center"
-                style={{
-                  opacity: isActive ? 1 : 0,
-                  transform: isActive ? 'translateY(0) scale(1)' : 'translateY(28px) scale(0.92)',
-                  transition: `opacity 500ms cubic-bezier(0.34,1.56,0.64,1), transform 500ms cubic-bezier(0.34,1.56,0.64,1)`,
-                  transitionDelay: `${i * 40}ms`,
-                }}
-              >
-                {/* Dot + Icon */}
-                <div className="relative mb-4">
-                  {/* Outer pulsing ring */}
-                  {isActive && (
-                    <div
-                      className="absolute -inset-2 rounded-full opacity-40 animate-ping"
-                      style={{ background: phase.glow }}
-                    />
-                  )}
-                  {/* Glow halo */}
-                  <div
-                    className="absolute -inset-1 rounded-full blur-md transition-opacity duration-700"
-                    style={{ background: phase.glow, opacity: isActive ? 0.6 : 0 }}
-                  />
-                  {/* Main circle */}
-                  <div
-                    className={`relative w-[52px] h-[52px] rounded-full ${phase.bg} flex items-center justify-center text-xl shadow-lg border-4 border-white transition-all duration-500`}
-                    style={{
-                      boxShadow: isActive ? `0 0 20px ${phase.glow}, 0 4px 14px rgba(0,0,0,0.12)` : '0 4px 14px rgba(0,0,0,0.08)',
-                    }}
-                  >
-                    <span role="img" aria-label={phase.title}>{phase.icon}</span>
-                  </div>
-                </div>
-
-                {/* Card Body */}
-                <div
-                  className="w-full rounded-3xl p-5 bg-white dark:bg-[#141822] border-2 border-[#CDC7AA]/40 dark:border-white/10 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col gap-2.5 text-left"
-                  style={{
-                    borderColor: isActive ? `${phase.color}55` : undefined,
-                    boxShadow: isActive ? `0 0 0 2px ${phase.color}22, 0 4px 20px rgba(0,0,0,0.06)` : undefined,
-                  }}
-                >
-                  {/* Phase number + period */}
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full"
-                      style={{ background: `${phase.color}22`, color: phase.color === '#FFE600' ? '#6A5F00' : phase.color }}
-                    >
-                      Phase {phase.phase}
-                    </span>
-                    <span className="text-[9px] font-bold text-[#7C775F] dark:text-[#8F8875]">{phase.period}</span>
-                  </div>
-
-                  {/* Title */}
-                  <h4 className="font-heading font-black text-base text-[#1E1C10] dark:text-[#F5F0E1]">{phase.title}</h4>
-
-                  {/* Description */}
-                  <p className="text-[11px] text-[#4B4731] dark:text-[#C4BDA8] font-medium leading-relaxed">{phase.desc}</p>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1 pt-1 border-t border-[#CDC7AA]/20 dark:border-white/10">
-                    {phase.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#6A5F00] dark:text-[#FFE600] border border-[#CDC7AA]/30 dark:border-white/10"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* CheckCircle if complete */}
-                  {isActive && i < TIMELINE_PHASES.length - 1 && (
-                    <div className="flex items-center gap-1 text-[10px] font-bold text-[#006B5B] dark:text-[#00F5D4] mt-1">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>Completed</span>
-                    </div>
-                  )}
-                  {isActive && i === TIMELINE_PHASES.length - 1 && (
-                    <div className="flex items-center gap-1 text-[10px] font-black text-[#9B5DE5] mt-1">
-                      <span className="w-2 h-2 rounded-full bg-[#9B5DE5] animate-pulse" />
-                      <span>Live Now ✨</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Mobile vertical connector */}
-        <div className="lg:hidden absolute left-[50%] top-0 bottom-0 w-0.5 bg-[#CDC7AA]/30 -z-0 ml-[-1px]">
-          <div
-            className="w-full bg-gradient-to-b from-[#FFE600] via-[#FF6B6B] to-[#00F5D4] rounded-full transition-all duration-[1600ms] ease-out"
-            style={{ height: started ? `${(activeCount / TIMELINE_PHASES.length) * 100}%` : '0%' }}
-          />
-        </div>
-      </div>
-
-      {/* Stats row */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12">
-        {[
-          { val: '8', unit: 'Months', label: 'Development', color: '#FFE600', bg: 'bg-[#FFE600]/15' },
-          { val: '14', unit: 'Modules', label: 'AI Features Built', color: '#00F5D4', bg: 'bg-[#00F5D4]/15' },
-          { val: '30+', unit: 'Students', label: 'Beta Testers', color: '#FF6B6B', bg: 'bg-[#FF6B6B]/15' },
-          { val: '100%', unit: 'KTU', label: 'Capstone Approved', color: '#9B5DE5', bg: 'bg-[#9B5DE5]/15' },
-        ].map((stat, i) => (
-          <div
-            key={stat.label}
-            className={`rounded-3xl p-5 ${stat.bg} border border-white/60 text-center`}
-            style={{
-              opacity: activeCount > i * 1.5 ? 1 : 0,
-              transform: activeCount > i * 1.5 ? 'translateY(0)' : 'translateY(16px)',
-              transition: 'all 600ms cubic-bezier(0.34,1.56,0.64,1)',
-              transitionDelay: `${i * 100}ms`,
-            }}
-          >
-            <div className="font-heading text-3xl font-black" style={{ color: stat.color === '#FFE600' ? '#6A5F00' : stat.color }}>
-              {stat.val}
-            </div>
-            <div className="text-[10px] font-black uppercase tracking-wider text-[#7C775F] dark:text-[#8F8875] mt-0.5">{stat.unit}</div>
-            <div className="text-xs text-[#4B4731] dark:text-[#C4BDA8] font-semibold mt-1">{stat.label}</div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 function FacultyRevealSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -626,37 +354,6 @@ function FacultyRevealSection() {
   );
 }
 
-const TECH_STACK = [
-  {
-    category: 'Frontend Client',
-    tech: 'React 19 + TypeScript + Vite',
-    desc: 'Ultra-fast HMR, component-driven UI with fluid responsive layouts.',
-    badge: 'Lightning ⚡',
-    badgeColor: 'bg-[#FFE600] text-[#1A1A1A]',
-  },
-  {
-    category: 'Styling & Design System',
-    tech: 'Tailwind CSS + Stitch Tokens',
-    desc: 'Tactile cartoon aesthetic, bubbly pill geometry, and vibrant color harmonies.',
-    badge: 'Cartoon Vibrant 🎨',
-    badgeColor: 'bg-[#00F5D4]/40 text-[#006B5B]',
-  },
-  {
-    category: 'AI & Intelligence Core',
-    tech: 'Google Gemini Flash + ATS Parser',
-    desc: 'Context-aware speech evaluation, DSA hint generation, and resume scoring.',
-    badge: 'LLM Powered 🤖',
-    badgeColor: 'bg-[#9B5DE5]/20 text-[#6B21A8]',
-  },
-  {
-    category: 'Campus Recruiter Engine',
-    tech: 'NITC & Tier-1 SDE Benchmarks',
-    desc: 'Data-driven hiring rubrics tailored for Day-1 product engineering drives.',
-    badge: 'Campus Ready 🎯',
-    badgeColor: 'bg-[#FFDAD6] text-[#BA1A1A]',
-  },
-];
-
 export default function AboutPage() {
 
   return (
@@ -711,202 +408,20 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ══════════════ 2. ORIGIN & MISSION BENTO ══════════════ */}
-        <section className="py-12 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Story Card (7 cols) */}
-            <div className="lg:col-span-7 bg-white dark:bg-[#141822] rounded-3xl p-8 sm:p-10 border-2 border-[#CDC7AA]/50 dark:border-white/10 shadow-sm flex flex-col justify-between gap-6 relative overflow-hidden">
-              <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#6A5F00] dark:text-[#FFE600] font-black text-xs border border-[#CDC7AA]/40 dark:border-white/10">
-                    OUR MISSION & INSPIRATION
-                  </span>
-                </div>
-                <h2 className="font-heading text-2xl sm:text-3xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">
-                  Solving the Engineering Placement Dilemma
-                </h2>
-                <div className="space-y-4 text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium leading-relaxed mt-4">
-                  <p>
-                    Every year, thousands of talented engineering students across colleges in Kerala prepare tirelessly for campus placements. Yet, they face sudden rejections due to un-optimized ATS resumes, lack of structured mock interview practice, or subtle DSA concept gaps.
-                  </p>
-                  <p>
-                    We realized students don't need another generic job board or intimidating exam portal. They need a <strong>warm, encouraging, cartoon-powered companion</strong> that gives them accurate feedback 24/7 without judgment.
-                  </p>
-                  <p>
-                    That is why we created <strong>Placement Pal</strong> and its friendly robot buddy <strong>Pal-Bot</strong> — turning tedious preparation into an engaging, milestone-driven adventure.
-                  </p>
-                </div>
-              </div>
+        {/* ══════════════ 2. COFFEE-THEMED MINIMAL MISSION STAGE ══════════════ */}
+        <MissionCoffeeStage />
 
-              {/* Pal-Bot Callout Box */}
-              <div className="p-4 rounded-2xl bg-[#FAF3DF] dark:bg-[#12151E] border border-[#CDC7AA]/30 dark:border-white/10 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#FFE600] flex items-center justify-center text-[#1A1A1A] shrink-0 shadow-xs">
-                  <SmartToy className="h-7 w-7 text-[#1A1A1A]" />
-                </div>
-                <p className="text-xs text-[#1E1C10] dark:text-[#F5F0E1] font-bold leading-relaxed">
-                  "No student should walk into their dream placement interview feeling underprepared. Pal-Bot is here to guide every step!"
-                </p>
-              </div>
-            </div>
-
-            {/* Impact Highlights Bento (5 cols) */}
-            <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="bg-white dark:bg-[#141822] rounded-3xl p-6 sm:p-7 border-2 border-[#CDC7AA]/50 dark:border-white/10 shadow-sm flex-1 flex flex-col justify-between">
-                <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#7C775F] dark:text-[#8F8875] bg-[#FAF3DF] dark:bg-[#12151E] px-2.5 py-0.5 rounded-full">
-                    Key Pillar 01
-                  </span>
-                  <h3 className="font-heading text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1] mt-2 mb-1">
-                    AI Speech & STAR Feedback
-                  </h3>
-                  <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed">
-                    Sub-second speech pace analysis and structural evaluation for behavioral and technical mock rounds.
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-[#006B5B] dark:text-[#00F5D4] pt-4 border-t border-[#CDC7AA]/20 dark:border-white/10">
-                  <CheckCircle2 className="h-4 w-4" />
-                  <span>Real-time voice tone & latency radar</span>
-                </div>
-              </div>
-
-              <div className="bg-white dark:bg-[#141822] rounded-3xl p-6 sm:p-7 border-2 border-[#CDC7AA]/50 dark:border-white/10 shadow-sm flex-1 flex flex-col justify-between">
-                <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#7C775F] dark:text-[#8F8875] bg-[#FAF3DF] dark:bg-[#12151E] px-2.5 py-0.5 rounded-full">
-                    Key Pillar 02
-                  </span>
-                  <h3 className="font-heading text-xl font-black text-[#1E1C10] dark:text-[#F5F0E1] mt-2 mb-1">
-                    ATS Keyword Synthesizer
-                  </h3>
-                  <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] leading-relaxed">
-                    Parses student PDF resumes and benchmarks them against verified job postings from Flipkart, PhonePe, and Google.
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-[#6A5F00] dark:text-[#FFE600] pt-4 border-t border-[#CDC7AA]/20 dark:border-white/10">
-                  <CheckCircle2 className="h-4 w-4" />
-                  <span>Quantified impact bullet points boost</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ══════════════ 3. CORE TEAM MEMBERS ══════════════ */}
-        <section className="py-16 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="px-4 py-1.5 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#6A5F00] dark:text-[#FFE600] font-black text-xs border border-[#CDC7AA]/40 dark:border-white/10 inline-block mb-3">
-              MEET THE BUILDERS
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">
-              Core Development Team
-            </h2>
-            <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium mt-1">
-              Final-year B.Tech Computer Science & Engineering students at MGM College of Engineering.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {TEAM_MEMBERS.map((member) => (
-              <div
-                key={member.name}
-                className="bg-white dark:bg-[#141822] rounded-3xl p-6 sm:p-7 border-2 border-[#CDC7AA]/40 dark:border-white/10 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center justify-between group hover:-translate-y-1"
-              >
-                <div>
-                  {/* Member Photo or Initial with Gradient Ring */}
-                  <div className="relative w-28 h-28 rounded-3xl p-1 bg-gradient-to-tr from-[#FFE600] via-[#FAF3DF] to-[#00F5D4] shadow-md mb-4 group-hover:scale-105 transition-transform">
-                    <div className="w-full h-full rounded-2xl bg-[#FAF3DF] dark:bg-[#12151E] overflow-hidden flex items-center justify-center relative">
-                      <span className="font-heading text-3xl font-black text-[#1E1C10] dark:text-[#F5F0E1]">
-                        {member.initial}
-                      </span>
-                      <img
-                        src={member.image}
-                        alt={member.name}
-                        className="absolute inset-0 w-full h-full object-cover object-top"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).style.display = 'none';
-                        }}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Member Name & Role */}
-                  <h3 className="font-heading text-lg font-black text-[#1E1C10] dark:text-[#F5F0E1]">
-                    {member.name}
-                  </h3>
-                  <span className="inline-block mt-1 px-3 py-1 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#6A5F00] dark:text-[#FFE600] font-bold text-xs border border-[#CDC7AA]/30 dark:border-white/10">
-                    {member.role}
-                  </span>
-
-                  <p className="text-xs text-[#7C775F] dark:text-[#8F8875] font-semibold mt-2">
-                    {member.dept}
-                  </p>
-                </div>
-
-                {/* Bottom Tag & Connect */}
-                <div className="w-full pt-4 mt-4 border-t border-[#CDC7AA]/20 dark:border-white/10 flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#00F5D4]/20 text-[#006B5B] font-extrabold text-[10px]">
-                    Engineering
-                  </span>
-                  <a
-                    href={`https://wa.me/${member.phone.replace(/[^0-9]/g, '')}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-2 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] hover:bg-[#FFE600] text-[#1A1A1A] transition-colors border border-[#CDC7AA]/40 dark:border-white/10 shadow-xs"
-                    title={`Contact ${member.name}`}
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* ══════════════ 3. 3D FLIP & INSPECT HANGING TEAM BADGES ══════════════ */}
+        <TeamBadges3D />
 
         {/* ══════════════ 4. FACULTY GUIDE SPOTLIGHT — CURTAIN REVEAL ══════════════ */}
         <FacultyRevealSection />
 
-        {/* ══════════════ 4b. PROJECT JOURNEY TIMELINE ══════════════ */}
-        <ProjectTimeline />
+        {/* ══════════════ 4b. HORIZONTAL SCROLL PROJECT TIMELINE ══════════════ */}
+        <HorizontalProjectTimeline />
 
-        {/* ══════════════ 5. TECHNOLOGY ARCHITECTURE BENTO ══════════════ */}
-        <section className="py-16 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="px-4 py-1.5 rounded-full bg-[#FAF3DF] dark:bg-[#12151E] text-[#006B5B] dark:text-[#00F5D4] font-black text-xs border border-[#CDC7AA]/40 dark:border-white/10 inline-block mb-3">
-              SYSTEM ARCHITECTURE
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-black text-[#1E1C10] dark:text-[#F5F0E1] tracking-tight">
-              Built on Modern Engineering Standards
-            </h2>
-            <p className="text-xs sm:text-sm text-[#4B4731] dark:text-[#C4BDA8] font-medium mt-1">
-              Clean modular code with reactive component hierarchies and low-latency AI integrations.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {TECH_STACK.map((item) => (
-              <div
-                key={item.category}
-                className="bg-white dark:bg-[#141822] p-6 sm:p-7 rounded-3xl border-2 border-[#CDC7AA]/40 dark:border-white/10 shadow-sm flex flex-col justify-between hover:shadow-md transition-all"
-              >
-                <div>
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${item.badgeColor}`}>
-                    {item.badge}
-                  </span>
-                  <h4 className="font-heading text-base font-black text-[#1E1C10] dark:text-[#F5F0E1] mt-3 mb-1">
-                    {item.category}
-                  </h4>
-                  <p className="text-xs font-bold text-[#6A5F00] dark:text-[#FFE600]">{item.tech}</p>
-                  <p className="text-xs text-[#4B4731] dark:text-[#C4BDA8] mt-2 leading-relaxed font-medium">
-                    {item.desc}
-                  </p>
-                </div>
-                <div className="pt-4 mt-3 border-t border-[#CDC7AA]/20 dark:border-white/10 flex items-center gap-1.5 text-[11px] font-bold text-[#006B5B] dark:text-[#00F5D4]">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  <span>Production Verified</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* ══════════════ 5. COFFEE-THEMED SYSTEM ARCHITECTURE STAGE ══════════════ */}
+        <ArchitectureCoffeeStage />
 
         {/* ══════════════ 6. INVITATION CTA ══════════════ */}
         <section className="py-14 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full">
