@@ -14,6 +14,7 @@ import {
 import { SmartToy, Github, Linkedin } from '../../components/icons/StitchIcons';
 import { PublicNavbar } from '../../components/layouts/PublicNavbar';
 import { PublicFooter } from '../../components/layouts/PublicFooter';
+import { CampusMap3D } from '../../components/sections/CampusMap3D';
 import { TEAM_MEMBERS } from '../../data/team';
 
 // Card accent color & glassmorphic styles matching Placement Pal theme
@@ -366,6 +367,9 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Compact 3D Campus & Surroundings Map (MGM College, Valanchery) */}
+              <CampusMap3D />
             </div>
 
             {/* Right: Glassmorphism Message Form (7 cols) */}
