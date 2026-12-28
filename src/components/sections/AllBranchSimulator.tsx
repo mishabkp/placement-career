@@ -1,20 +1,21 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowRight,
+  Building2,
   CheckCircle2,
-  ChevronRight,
-  Coffee,
-  Cpu,
+  Code2,
   Cog,
   Compass,
-  Code2,
-  Zap,
+  Cpu,
+  RotateCcw,
   Sparkles,
-  Building2,
+  Zap,
 } from 'lucide-react';
 
 type BranchKey = 'cse' | 'ece' | 'eee' | 'mech' | 'civil';
+type Stage = 'branch' | 'focus' | 'track' | 'benchmark';
 
 interface BranchConfig {
   id: BranchKey;
@@ -22,7 +23,6 @@ interface BranchConfig {
   short: string;
   subtitle: string;
   icon: typeof Code2;
-  accent: string;
   focusOptions: {
     id: string;
     title: string;
@@ -33,6 +33,7 @@ interface BranchConfig {
   tracks: {
     id: string;
     title: string;
+    package: string;
     desc: string;
     boost: number;
   }[];
@@ -43,109 +44,107 @@ const BRANCHES: BranchConfig[] = [
     id: 'cse',
     label: 'CSE / IT',
     short: 'CSE/IT',
-    subtitle: 'Software, AI, Cloud & Product',
+    subtitle: 'Software · AI · Cloud',
     icon: Code2,
-    accent: 'from-[#D4A373] to-[#FFE600]',
     focusOptions: [
-      { id: 'dsa', title: 'DSA & Problem Solving', desc: '150+ LeetCode, Trees, Graphs & DP', boost: 28 },
-      { id: 'fullstack', title: 'Fullstack & Cloud', desc: 'React, Node/Python, SQL & Docker', boost: 24 },
-      { id: 'ai', title: 'AI / ML & Data', desc: 'PyTorch, LLMs, Pandas & Feature Engg', boost: 26 },
-      { id: 'starter', title: 'Building Foundations', desc: 'Starting OOP, Git & Core CS', boost: 16 },
+      { id: 'dsa', title: 'DSA & Algorithms', desc: 'Trees, Graphs & DP', boost: 28 },
+      { id: 'fullstack', title: 'Fullstack & Cloud', desc: 'React, Node & Docker', boost: 24 },
+      { id: 'ai', title: 'AI / ML & Data', desc: 'PyTorch, LLMs & SQL', boost: 26 },
+      { id: 'starter', title: 'Core Foundations', desc: 'OOP, Git & DBMS', boost: 16 },
     ],
     companies: ['Atlassian', 'Google India', 'Razorpay', 'PhonePe'],
     tracks: [
-      { id: 'product', title: 'Product SDE (₹16–32 LPA)', desc: 'High-scale systems & DSA rounds', boost: 18 },
-      { id: 'startup', title: 'Fast-Growth Startup (₹10–18 LPA)', desc: 'Fullstack shipping & ownership', boost: 16 },
-      { id: 'mnc', title: 'Global Tech MNC (₹7–14 LPA)', desc: 'Aptitude, CS Core & Coding', boost: 14 },
+      { id: 'product', title: 'Product SDE', package: '₹16–32 LPA', desc: 'High-scale systems & DSA', boost: 18 },
+      { id: 'startup', title: 'High-Growth Startup', package: '₹10–18 LPA', desc: 'Fullstack shipping', boost: 16 },
+      { id: 'mnc', title: 'Global Tech MNC', package: '₹7–14 LPA', desc: 'Aptitude & CS Core', boost: 14 },
     ],
   },
   {
     id: 'ece',
     label: 'ECE',
     short: 'ECE',
-    subtitle: 'VLSI, Embedded, IoT & Telecom',
+    subtitle: 'VLSI · Embedded · IoT',
     icon: Cpu,
-    accent: 'from-[#D4A373] to-[#00F5D4]',
     focusOptions: [
-      { id: 'vlsi', title: 'VLSI & Digital Design', desc: 'Verilog, SystemVerilog, CMOS & Timing', boost: 28 },
-      { id: 'embedded', title: 'Embedded & Firmware', desc: 'Embedded C, RTOS, ARM & Microcontrollers', boost: 26 },
-      { id: 'signals', title: 'Signals & Comm Systems', desc: 'MATLAB, DSP, RF & 5G Fundamentals', boost: 22 },
-      { id: 'starter', title: 'Core + IT Hybrid', desc: 'Basic C/Python & Circuit Theory', boost: 17 },
+      { id: 'vlsi', title: 'VLSI & Digital', desc: 'Verilog, CMOS & Timing', boost: 28 },
+      { id: 'embedded', title: 'Embedded Systems', desc: 'Embedded C, RTOS & ARM', boost: 26 },
+      { id: 'signals', title: 'Signals & Comm', desc: 'MATLAB, DSP & 5G', boost: 22 },
+      { id: 'starter', title: 'Hybrid Core + IT', desc: 'Circuits & Python', boost: 17 },
     ],
     companies: ['Qualcomm', 'Texas Instruments', 'Intel', 'Bosch'],
     tracks: [
-      { id: 'semicon', title: 'Core Semiconductor (₹14–28 LPA)', desc: 'ASIC, RTL & Embedded R&D', boost: 18 },
-      { id: 'automotive', title: 'Automotive Electronics (₹8–15 LPA)', desc: 'ECU, CAN bus & IoT systems', boost: 16 },
-      { id: 'hybrid', title: 'Tech + Core Dual Track (₹7–14 LPA)', desc: 'Software + Hardware roles', boost: 14 },
+      { id: 'semicon', title: 'Semiconductor R&D', package: '₹14–28 LPA', desc: 'ASIC, RTL & Firmware', boost: 18 },
+      { id: 'automotive', title: 'Auto Electronics', package: '₹8–15 LPA', desc: 'ECU, CAN bus & IoT', boost: 16 },
+      { id: 'hybrid', title: 'Core + Tech Hybrid', package: '₹7–14 LPA', desc: 'Hardware & software', boost: 14 },
     ],
   },
   {
     id: 'eee',
     label: 'EEE',
     short: 'EEE',
-    subtitle: 'Power Systems, EV, PLC & Control',
+    subtitle: 'Power · EV · PLC',
     icon: Zap,
-    accent: 'from-[#E6CCB2] to-[#FFE600]',
     focusOptions: [
-      { id: 'power', title: 'Power & Smart Grids', desc: 'Power Electronics, Switchgear & Machines', boost: 27 },
-      { id: 'automation', title: 'PLC, SCADA & Automation', desc: 'Industrial Control, Ladder Logic & HMI', boost: 26 },
-      { id: 'ev', title: 'EV & Battery Systems', desc: 'BMS, Motor Drives & Simulink', boost: 25 },
-      { id: 'starter', title: 'Core Fundamentals', desc: 'Circuit Analysis, Machines & Aptitude', boost: 17 },
+      { id: 'power', title: 'Power & Smart Grids', desc: 'Switchgear & Machines', boost: 27 },
+      { id: 'automation', title: 'PLC & SCADA', desc: 'Industrial Control & HMI', boost: 26 },
+      { id: 'ev', title: 'EV & Drives', desc: 'BMS & Simulink', boost: 25 },
+      { id: 'starter', title: 'Core Fundamentals', desc: 'Circuits & Aptitude', boost: 17 },
     ],
     companies: ['Schneider Electric', 'ABB', 'Siemens', 'Tata Power'],
     tracks: [
-      { id: 'core_mnc', title: 'Core Energy & EV (₹9–18 LPA)', desc: 'R&D, Drives & Grid Engineering', boost: 18 },
-      { id: 'psu', title: 'PSU & Industrial (₹10–16 LPA)', desc: 'GATE-aligned Core & Plant Ops', boost: 16 },
-      { id: 'analytics', title: 'Energy Tech & IT (₹7–12 LPA)', desc: 'Automation + Data Analytics', boost: 14 },
+      { id: 'core_mnc', title: 'Energy & EV R&D', package: '₹9–18 LPA', desc: 'Drives & Grid Engg', boost: 18 },
+      { id: 'psu', title: 'PSU & Industrial', package: '₹10–16 LPA', desc: 'GATE-aligned Core', boost: 16 },
+      { id: 'analytics', title: 'Automation Tech', package: '₹7–12 LPA', desc: 'Control & Analytics', boost: 14 },
     ],
   },
   {
     id: 'mech',
     label: 'Mechanical',
     short: 'MECH',
-    subtitle: 'CAD/FEA, Thermal, Robotics & Auto',
+    subtitle: 'CAD · Thermal · Auto',
     icon: Cog,
-    accent: 'from-[#DDB892] to-[#FF9F68]',
     focusOptions: [
-      { id: 'cad', title: 'CAD / CAM & FEA', desc: 'SolidWorks, ANSYS, GD&T & Tolerance', boost: 27 },
-      { id: 'thermal', title: 'Thermal & Fluid Systems', desc: 'CFD, HVAC, IC Engines & Thermodynamics', boost: 24 },
-      { id: 'robotics', title: 'Mechatronics & Manufacturing', desc: 'CNC, Six Sigma, Lean & Robotics', boost: 26 },
-      { id: 'starter', title: 'Design & Core Basics', desc: 'SOM, TOM & Engineering Drawing', boost: 16 },
+      { id: 'cad', title: 'CAD / CAM & FEA', desc: 'SolidWorks & ANSYS', boost: 27 },
+      { id: 'thermal', title: 'Thermal & CFD', desc: 'HVAC & Engines', boost: 24 },
+      { id: 'robotics', title: 'Mechatronics', desc: 'CNC, Lean & Robotics', boost: 26 },
+      { id: 'starter', title: 'Design Basics', desc: 'SOM, TOM & Drawing', boost: 16 },
     ],
     companies: ['Tata Motors', 'Mahindra', 'L&T', 'Mercedes-Benz R&D'],
     tracks: [
-      { id: 'auto_rd', title: 'Automotive & Aerospace R&D (₹9–18 LPA)', desc: 'Design, Simulation & Testing', boost: 18 },
-      { id: 'manufacturing', title: 'Core Manufacturing & GET (₹6–12 LPA)', desc: 'Production, Quality & Supply Chain', boost: 15 },
-      { id: 'digital_twin', title: 'Digital Twin & PLM Tech (₹8–14 LPA)', desc: 'CAD Automation + Python', boost: 15 },
+      { id: 'auto_rd', title: 'Auto & Aero R&D', package: '₹9–18 LPA', desc: 'Design & Simulation', boost: 18 },
+      { id: 'manufacturing', title: 'Core GET', package: '₹6–12 LPA', desc: 'Production & Quality', boost: 15 },
+      { id: 'digital_twin', title: 'PLM & Digital Twin', package: '₹8–14 LPA', desc: 'CAD Automation', boost: 15 },
     ],
   },
   {
     id: 'civil',
     label: 'Civil',
     short: 'CIVIL',
-    subtitle: 'Structural, BIM, Infra & Project Mgmt',
+    subtitle: 'Structural · BIM · Infra',
     icon: Compass,
-    accent: 'from-[#E6CCB2] to-[#00F5D4]',
     focusOptions: [
-      { id: 'structural', title: 'Structural & BIM Design', desc: 'STAAD.Pro, ETABS, Revit & RCC', boost: 27 },
-      { id: 'infra', title: 'Highway, Geo & Survey', desc: 'AutoCAD Civil 3D, Geotech & Surveying', boost: 24 },
-      { id: 'pm', title: 'Estimation & Construction PM', desc: 'BOQ, Primavera, Quantity Surveying', boost: 26 },
-      { id: 'starter', title: 'Core Civil Foundations', desc: 'SOM, Concrete Tech & IS Codes', boost: 16 },
+      { id: 'structural', title: 'Structural & BIM', desc: 'STAAD.Pro & Revit', boost: 27 },
+      { id: 'infra', title: 'Highway & Geo', desc: 'Civil 3D & Survey', boost: 24 },
+      { id: 'pm', title: 'Construction PM', desc: 'BOQ & Primavera', boost: 26 },
+      { id: 'starter', title: 'Core Foundations', desc: 'Concrete & IS Codes', boost: 16 },
     ],
     companies: ['L&T Construction', 'Tata Projects', 'AECOM', 'Shapoorji Pallonji'],
     tracks: [
-      { id: 'infra_mnc', title: 'Global Infra & BIM (₹8–16 LPA)', desc: 'Structural Consulting & Smart Cities', boost: 18 },
-      { id: 'site_get', title: 'Core Construction GET (₹6–11 LPA)', desc: 'Execution, Planning & QA/QC', boost: 15 },
-      { id: 'psu_eng', title: 'PSU & Gov Infra (₹9–15 LPA)', desc: 'Technical Core + Aptitude', boost: 16 },
+      { id: 'infra_mnc', title: 'Global Infra & BIM', package: '₹8–16 LPA', desc: 'Consulting & Smart Cities', boost: 18 },
+      { id: 'site_get', title: 'Construction GET', package: '₹6–11 LPA', desc: 'Execution & QA/QC', boost: 15 },
+      { id: 'psu_eng', title: 'PSU & Gov Infra', package: '₹9–15 LPA', desc: 'Core + Aptitude', boost: 16 },
     ],
   },
 ];
 
+const STAGE_ORDER: Stage[] = ['branch', 'focus', 'track', 'benchmark'];
+
 export function AllBranchSimulator() {
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [stage, setStage] = useState<Stage>('branch');
   const [branchId, setBranchId] = useState<BranchKey>('ece');
   const [focusId, setFocusId] = useState<string>('vlsi');
   const [trackId, setTrackId] = useState<string>('semicon');
+  const [trackChosen, setTrackChosen] = useState(false);
 
   const branch = useMemo(
     () => BRANCHES.find((b) => b.id === branchId) ?? BRANCHES[0],
@@ -162,12 +161,6 @@ export function AllBranchSimulator() {
     [branch, trackId]
   );
 
-  const handleBranchSelect = (b: BranchConfig) => {
-    setBranchId(b.id);
-    setFocusId(b.focusOptions[0].id);
-    setTrackId(b.tracks[0].id);
-  };
-
   const readinessScore = useMemo(() => {
     const base = 46;
     return Math.min(98, base + selectedFocus.boost + selectedTrack.boost);
@@ -180,273 +173,329 @@ export function AllBranchSimulator() {
       ? 'Interview Shortlist Ready'
       : 'Foundation Builder';
 
+  const handleBranchSelect = (b: BranchConfig) => {
+    setBranchId(b.id);
+    setFocusId(b.focusOptions[0].id);
+    setTrackId(b.tracks[0].id);
+    setTrackChosen(false);
+    setStage('focus');
+  };
+
+  const handleFocusSelect = (id: string) => {
+    setFocusId(id);
+    setStage('track');
+  };
+
+  const handleTrackSelect = (id: string) => {
+    setTrackId(id);
+    setTrackChosen(true);
+  };
+
+  const handleRestart = () => {
+    setTrackChosen(false);
+    setStage('branch');
+  };
+
   return (
-    <section className="py-16 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full">
-      {/* Coffee-Themed Glassmorphic Container */}
-      <div className="relative rounded-[2.25rem] overflow-hidden border border-[#D4A373]/35 dark:border-[#D4A373]/25 bg-gradient-to-br from-[#231712] via-[#2F1F18] to-[#1A110D] text-[#FAF3EB] shadow-[0_24px_70px_-15px_rgba(35,23,18,0.55)] p-6 sm:p-10 lg:p-12">
-        {/* Warm Coffee & Caramel Ambient Glass Orbs */}
-        <div className="absolute -top-24 -left-20 w-80 h-80 bg-[#D4A373]/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-28 right-10 w-96 h-96 bg-[#FFE600]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#9C6644]/15 rounded-full blur-[110px] pointer-events-none" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E6CCB2]/50 to-transparent pointer-events-none" />
+    <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full overflow-x-clip">
+      {/* Aviator-Inspired Roasted Coffee Container */}
+      <div
+        className="relative rounded-[2.25rem] sm:rounded-[2.75rem] border border-[#D4A373]/30 shadow-[0_32px_95px_-22px_rgba(24,14,10,0.72)] px-5 sm:px-10 lg:px-14 py-12 sm:py-16 overflow-hidden text-[#FAF3EB]"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 60% at 50% 20%, #4A2F22 0%, #2B1B14 44%, #1A110D 82%, #110B08 100%)',
+        }}
+      >
+        {/* Warm Caramel Hairline & Soft Glows */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E6CCB2]/55 to-transparent" />
+        <div className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[620px] h-[280px] rounded-full bg-[#D4A373]/20 blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-28 right-1/4 w-[420px] h-[240px] rounded-full bg-[#FFE600]/[0.08] blur-[110px]" />
 
-        {/* Top Centered Minimal Header */}
-        <div className="relative z-10 flex flex-col items-center text-center gap-4 pb-8 border-b border-[#E6CCB2]/15">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#E6CCB2]/20 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#E6CCB2]">
-            <Coffee className="h-3.5 w-3.5 text-[#D4A373]" />
-            <span>All-Branch Placement Simulator</span>
-          </div>
+        {/* ══════════════ AVIATOR-STYLE GIANT CENTERED TYPOGRAPHY ══════════════ */}
+        <div className="relative z-10 flex flex-col items-center text-center">
+          <span className="font-heading text-[11px] sm:text-xs font-black uppercase tracking-[0.38em] text-[#E6CCB2]/85 mb-1">
+            Total Engineering
+          </span>
 
-          <div className="space-y-2 max-w-2xl">
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white">
-              Simulate Your <span className="text-[#E6CCB2]">Total Engineering</span> Readiness
-            </h2>
-            <p className="text-xs sm:text-sm text-[#D5C3B3]/90 font-normal">
-              CSE/IT · ECE · EEE · Mechanical · Civil — pick your branch, focus &amp; target track in 3 steps.
-            </p>
-          </div>
+          <h2
+            className="font-heading font-black uppercase text-[#FFF9E9] tracking-[0.04em] leading-[0.88] drop-shadow-[0_16px_40px_rgba(0,0,0,0.5)] select-none"
+            style={{ fontSize: 'clamp(2.8rem, 9.5vw, 7.6rem)' }}
+          >
+            {stage === 'benchmark' ? 'Benchmark' : 'Readiness'}
+          </h2>
 
-          {/* Centered Minimal 3-Step Glass Pill Switcher */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-black/30 backdrop-blur-xl border border-[#E6CCB2]/20 mt-1">
+          <p className="mt-4 text-xs sm:text-[13px] text-[#D5C3B3]/80 font-normal max-w-md leading-relaxed">
+            {stage === 'benchmark'
+              ? `Tailored placement snapshot for ${branch.label} · ${selectedFocus.title}`
+              : 'CSE/IT · ECE · EEE · Mechanical · Civil — three minimal questions.'}
+          </p>
+
+          {/* Ultra-Minimal Step Dots */}
+          <div className="mt-6 inline-flex items-center gap-2 p-1 rounded-full bg-black/25 backdrop-blur-md border border-[#E6CCB2]/15">
             {[
-              { n: 1 as const, label: '1. Branch' },
-              { n: 2 as const, label: '2. Focus' },
-              { n: 3 as const, label: '3. Track' },
-            ].map((s) => (
-              <button
-                key={s.n}
-                type="button"
-                onClick={() => setStep(s.n)}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                  step === s.n
-                    ? 'bg-[#E6CCB2] text-[#231712] font-semibold shadow-sm'
-                    : 'text-[#D5C3B3] hover:text-white hover:bg-white/10'
-                }`}
-              >
-                {s.label}
-              </button>
-            ))}
+              { id: 'branch' as Stage, label: '01 Branch' },
+              { id: 'focus' as Stage, label: '02 Focus' },
+              { id: 'track' as Stage, label: '03 Track' },
+              { id: 'benchmark' as Stage, label: '04 Result' },
+            ].map((item) => {
+              const currentIdx = STAGE_ORDER.indexOf(stage);
+              const itemIdx = STAGE_ORDER.indexOf(item.id);
+              const isActive = stage === item.id;
+              const isDone = itemIdx < currentIdx;
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setStage(item.id)}
+                  className={`px-3 sm:px-3.5 py-1 rounded-full text-[10px] sm:text-[11px] font-medium tracking-wide transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-[#E6CCB2] text-[#231712] font-semibold shadow-sm'
+                      : isDone
+                      ? 'text-[#FFE600]/90 hover:bg-white/10'
+                      : 'text-[#B8A392] hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Main 2-Column Simulator Grid */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 items-start">
-          {/* Left Interactive Step Area */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full bg-[#D4A373]/20 border border-[#D4A373]/30 text-[10px] font-black uppercase tracking-wider text-[#E6CCB2]">
-                Step {step} of 3
-              </span>
-              {step < 3 ? (
-                <button
-                  type="button"
-                  onClick={() => setStep((s) => (s < 3 ? ((s + 1) as 1 | 2 | 3) : s))}
-                  className="text-xs font-black text-[#E6CCB2] hover:text-[#FFE600] flex items-center gap-1 transition-colors cursor-pointer"
-                >
-                  <span>Next step</span>
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  className="text-xs font-bold text-[#D5C3B3] hover:text-white cursor-pointer"
-                >
-                  Change Branch
-                </button>
-              )}
-            </div>
+        {/* ══════════════ SINGLE-FOCUS MINIMAL STAGE ══════════════ */}
+        <div className="relative z-10 mt-10 sm:mt-12 max-w-3xl mx-auto min-h-[260px] flex flex-col items-center justify-center">
+          {/* STAGE 1: BRANCH */}
+          {stage === 'branch' && (
+            <div className="w-full space-y-6 text-center">
+              <p className="text-sm sm:text-base font-medium text-[#F5EBE0]">
+                Which branch are you studying?
+              </p>
 
-            {/* STEP 1: ENGINEERING BRANCH */}
-            {step === 1 && (
-              <div className="space-y-4">
-                <h3 className="font-heading text-xl sm:text-2xl font-black text-white">
-                  Which engineering branch are you from?
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {BRANCHES.map((b) => {
-                    const Icon = b.icon;
-                    const active = b.id === branchId;
-                    return (
-                      <button
-                        key={b.id}
-                        type="button"
-                        onClick={() => {
-                          handleBranchSelect(b);
-                          setStep(2);
-                        }}
-                        className={`group text-left p-4 rounded-2xl backdrop-blur-md border transition-all duration-200 cursor-pointer flex items-start gap-3.5 ${
-                          active
-                            ? 'bg-white/15 border-[#E6CCB2] shadow-[0_8px_30px_rgba(212,163,115,0.2)]'
-                            : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-[#D4A373]/50'
-                        }`}
-                      >
-                        <div
-                          className={`w-10 h-10 rounded-xl bg-gradient-to-br ${b.accent} text-[#1A110D] flex items-center justify-center shrink-0 shadow-sm`}
-                        >
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-heading font-black text-sm text-white">
-                              {b.label}
-                            </span>
-                            {active && <CheckCircle2 className="h-4 w-4 text-[#FFE600] shrink-0" />}
-                          </div>
-                          <p className="text-[11px] text-[#D5C3B3] mt-0.5 truncate">
-                            {b.subtitle}
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* STEP 2: CORE / TECH FOCUS */}
-            {step === 2 && (
-              <div className="space-y-4">
-                <h3 className="font-heading text-xl sm:text-2xl font-black text-white">
-                  What is your strongest <span className="text-[#E6CCB2]">{branch.label}</span> domain?
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {branch.focusOptions.map((opt) => {
-                    const active = opt.id === focusId;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => {
-                          setFocusId(opt.id);
-                          setStep(3);
-                        }}
-                        className={`text-left p-4 rounded-2xl backdrop-blur-md border transition-all duration-200 cursor-pointer ${
-                          active
-                            ? 'bg-white/15 border-[#E6CCB2] shadow-lg'
-                            : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-[#D4A373]/50'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-heading font-black text-sm text-white">
-                            {opt.title}
-                          </span>
-                          {active && <CheckCircle2 className="h-4 w-4 text-[#FFE600] shrink-0" />}
-                        </div>
-                        <p className="text-[11px] text-[#D5C3B3] mt-1 leading-relaxed">
-                          {opt.desc}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* STEP 3: TARGET TRACK */}
-            {step === 3 && (
-              <div className="space-y-4">
-                <h3 className="font-heading text-xl sm:text-2xl font-black text-white">
-                  Pick your target <span className="text-[#E6CCB2]">{branch.label}</span> placement track
-                </h3>
-                <div className="space-y-3">
-                  {branch.tracks.map((tr) => {
-                    const active = tr.id === trackId;
-                    return (
-                      <button
-                        key={tr.id}
-                        type="button"
-                        onClick={() => setTrackId(tr.id)}
-                        className={`w-full text-left p-4 rounded-2xl backdrop-blur-md border transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 ${
-                          active
-                            ? 'bg-white/15 border-[#E6CCB2] shadow-lg'
-                            : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-[#D4A373]/50'
-                        }`}
-                      >
-                        <div>
-                          <div className="font-heading font-black text-sm text-white">
-                            {tr.title}
-                          </div>
-                          <p className="text-[11px] text-[#D5C3B3] mt-0.5">{tr.desc}</p>
-                        </div>
-                        {active && <CheckCircle2 className="h-5 w-5 text-[#FFE600] shrink-0" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Bottom Selection Summary Chips */}
-            <div className="pt-2 flex flex-wrap items-center gap-2 text-[11px]">
-              <span className="text-[#B8A392] font-bold">Your profile:</span>
-              <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 font-black text-[#FFE600]">
-                {branch.label}
-              </span>
-              <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 font-bold text-[#FAF3EB]">
-                {selectedFocus.title}
-              </span>
-              <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 font-bold text-[#E6CCB2]">
-                {selectedTrack.title.split('(')[0].trim()}
-              </span>
-            </div>
-          </div>
-
-          {/* Right Premium Glassmorphic Benchmark Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-white/10 backdrop-blur-xl border border-[#E6CCB2]/30 p-6 sm:p-7 shadow-2xl space-y-5 relative overflow-hidden">
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent" />
-
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#D4A373]">
-                    Live Branch Benchmark
-                  </span>
-                  <div className="flex items-baseline gap-3 mt-1">
-                    <span className="font-heading text-5xl font-black text-white">
-                      {readinessScore}%
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#00F5D4]/20 border border-[#00F5D4]/30 text-[#00F5D4] text-[11px] font-black">
-                      {tierLabel}
-                    </span>
-                  </div>
-                </div>
-                <div className="w-11 h-11 rounded-2xl bg-[#FFE600] text-[#1A1A1A] flex items-center justify-center shadow-lg shrink-0">
-                  <Sparkles className="h-5 w-5" />
-                </div>
-              </div>
-
-              {/* Top Recruiters for Selected Branch */}
-              <div className="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-2.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#E6CCB2]">
-                  <Building2 className="h-3.5 w-3.5 text-[#D4A373]" />
-                  <span>Top {branch.short} Recruiters</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {branch.companies.map((c) => (
-                    <span
-                      key={c}
-                      className="px-2.5 py-1 rounded-full bg-white/10 text-white text-[11px] font-bold border border-white/10"
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {BRANCHES.map((b) => {
+                  const Icon = b.icon;
+                  const active = b.id === branchId;
+                  return (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => handleBranchSelect(b)}
+                      className={`group px-5 py-3.5 rounded-2xl border backdrop-blur-md transition-all duration-300 cursor-pointer flex items-center gap-3 min-w-[148px] sm:min-w-[170px] ${
+                        active
+                          ? 'bg-[#E6CCB2]/15 border-[#E6CCB2] text-white shadow-[0_12px_32px_rgba(212,163,115,0.22)] -translate-y-0.5'
+                          : 'bg-white/[0.04] border-[#E6CCB2]/15 text-[#E6CCB2] hover:bg-white/[0.09] hover:border-[#E6CCB2]/45 hover:-translate-y-0.5'
+                      }`}
                     >
-                      {c}
-                    </span>
-                  ))}
-                </div>
-                <p className="text-[11px] text-[#D5C3B3] leading-relaxed pt-1">
-                  Tailored <strong className="text-white">{branch.label}</strong> mock interviews, ATS keyword checks &amp; core skill roadmaps ready for{' '}
-                  <span className="text-[#FFE600] font-bold">{selectedFocus.title}</span>.
+                      <span className="w-9 h-9 rounded-xl bg-[#D4A373]/20 text-[#FFE600] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <span className="text-left">
+                        <span className="block text-xs sm:text-sm font-semibold text-white">
+                          {b.label}
+                        </span>
+                        <span className="block text-[10px] text-[#CBB8A6]">
+                          {b.subtitle}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* STAGE 2: FOCUS */}
+          {stage === 'focus' && (
+            <div className="w-full space-y-6 text-center">
+              <div className="flex items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setStage('branch')}
+                  className="text-[11px] text-[#CBB8A6] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>{branch.short}</span>
+                </button>
+                <span className="text-[#D4A373]/40">·</span>
+                <p className="text-sm sm:text-base font-medium text-[#F5EBE0]">
+                  Pick your strongest domain
                 </p>
               </div>
 
-              <Link
-                to="/register"
-                className="w-full py-3.5 px-5 rounded-full bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] font-black text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2 transition-transform active:scale-95"
-              >
-                <span>Unlock {branch.short} Roadmap &amp; Mocks</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+                {branch.focusOptions.map((opt) => {
+                  const active = opt.id === focusId;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => handleFocusSelect(opt.id)}
+                      className={`text-left px-5 py-4 rounded-2xl border backdrop-blur-md transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 ${
+                        active
+                          ? 'bg-[#E6CCB2]/15 border-[#E6CCB2] shadow-lg -translate-y-0.5'
+                          : 'bg-white/[0.04] border-[#E6CCB2]/15 hover:bg-white/[0.09] hover:border-[#E6CCB2]/45 hover:-translate-y-0.5'
+                      }`}
+                    >
+                      <div>
+                        <div className="text-sm font-semibold text-white">{opt.title}</div>
+                        <div className="text-[11px] text-[#CBB8A6] mt-0.5">{opt.desc}</div>
+                      </div>
+                      {active && <CheckCircle2 className="h-4 w-4 text-[#FFE600] shrink-0" />}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
+
+          {/* STAGE 3: TRACK + "WANT TO SEE YOUR BENCHMARK?" PROMPT */}
+          {stage === 'track' && (
+            <div className="w-full space-y-6 text-center">
+              <div className="flex items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setStage('focus')}
+                  className="text-[11px] text-[#CBB8A6] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>{selectedFocus.title}</span>
+                </button>
+                <span className="text-[#D4A373]/40">·</span>
+                <p className="text-sm sm:text-base font-medium text-[#F5EBE0]">
+                  Choose your target track
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {branch.tracks.map((tr) => {
+                  const active = tr.id === trackId;
+                  return (
+                    <button
+                      key={tr.id}
+                      type="button"
+                      onClick={() => handleTrackSelect(tr.id)}
+                      className={`text-center px-4 py-5 rounded-2xl border backdrop-blur-md transition-all duration-300 cursor-pointer flex flex-col items-center gap-1 ${
+                        active
+                          ? 'bg-[#E6CCB2]/15 border-[#E6CCB2] shadow-lg -translate-y-0.5'
+                          : 'bg-white/[0.04] border-[#E6CCB2]/15 hover:bg-white/[0.09] hover:border-[#E6CCB2]/45 hover:-translate-y-0.5'
+                      }`}
+                    >
+                      <span className="text-xs sm:text-sm font-semibold text-white">
+                        {tr.title}
+                      </span>
+                      <span className="text-[11px] font-medium text-[#FFE600]">
+                        {tr.package}
+                      </span>
+                      <span className="text-[10px] text-[#CBB8A6] mt-0.5">{tr.desc}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Clean Benchmark Reveal Prompt */}
+              <div className="pt-3 flex flex-col items-center gap-3">
+                <p className="text-xs text-[#CBB8A6]">
+                  {trackChosen
+                    ? 'Ready — would you like to view your live benchmark?'
+                    : 'Select a track above to preview your live benchmark.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStage('benchmark')}
+                  className="group px-7 py-3.5 rounded-full bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] font-bold text-xs sm:text-sm shadow-[0_14px_38px_rgba(255,230,0,0.28)] inline-flex items-center gap-2 transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
+                >
+                  <Sparkles className="h-4 w-4" />
+                  <span>Click here to reveal my benchmark</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* STAGE 4: DEDICATED LUXURY BENCHMARK VIEW */}
+          {stage === 'benchmark' && (
+            <div className="w-full max-w-xl mx-auto">
+              <div className="relative rounded-[2rem] bg-white/[0.06] backdrop-blur-2xl border border-[#E6CCB2]/30 p-7 sm:p-9 text-center shadow-[0_24px_70px_-15px_rgba(0,0,0,0.55)] space-y-6 overflow-hidden">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+
+                {/* Profile Micro Pills */}
+                <div className="flex flex-wrap items-center justify-center gap-2 text-[10px] font-medium text-[#E6CCB2]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10">
+                    {branch.label}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10">
+                    {selectedFocus.title}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10">
+                    {selectedTrack.package}
+                  </span>
+                </div>
+
+                {/* Big Crisp Readiness Percentage */}
+                <div className="space-y-2">
+                  <div
+                    className="font-heading font-black text-[#FFF9E9] leading-none drop-shadow-[0_10px_28px_rgba(255,230,0,0.2)]"
+                    style={{ fontSize: 'clamp(3.6rem, 11vw, 5.5rem)' }}
+                  >
+                    {readinessScore}%
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#00F5D4]/15 border border-[#00F5D4]/30 text-[#00F5D4] text-[11px] font-semibold">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>{tierLabel}</span>
+                  </div>
+
+                  {/* Minimal Progress Track */}
+                  <div className="max-w-xs mx-auto pt-2">
+                    <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#D4A373] via-[#FFE600] to-[#00F5D4] transition-all duration-700"
+                        style={{ width: `${readinessScore}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Top Recruiters */}
+                <div className="space-y-2.5 pt-2 border-t border-white/10">
+                  <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4A373]">
+                    <Building2 className="h-3.5 w-3.5" />
+                    <span>Top {branch.short} Recruiters</span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    {branch.companies.map((c) => (
+                      <span
+                        key={c}
+                        className="px-3 py-1 rounded-full bg-black/25 border border-[#E6CCB2]/15 text-[11px] font-medium text-[#FAF3EB]"
+                      >
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <Link
+                    to="/register"
+                    className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] font-bold text-xs sm:text-sm shadow-[0_12px_32px_rgba(255,230,0,0.28)] inline-flex items-center justify-center gap-2 transition-transform active:scale-95"
+                  >
+                    <span>Unlock {branch.short} Roadmap &amp; Mocks</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={handleRestart}
+                    className="w-full sm:w-auto px-5 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-[#E6CCB2]/20 text-[#E6CCB2] font-medium text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    <span>Try again</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

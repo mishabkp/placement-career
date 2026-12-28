@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Sparkles, FileText, Mic } from 'lucide-react';
+import { ArrowRight, ChevronDown, FileText, Mic } from 'lucide-react';
 import { SmartToy } from '../icons/StitchIcons';
 
 const TOTAL_FRAMES = 300;
@@ -359,13 +359,6 @@ export function HeroScrollAnimation() {
             <span>Get Started Free</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
-          <a
-            href="#mini-audit"
-            className="px-4 py-3 rounded-full bg-white/85 dark:bg-[#141822]/90 hover:bg-white dark:hover:bg-[#1E2332] text-[#1E1C10] dark:text-[#F5F0E1] font-bold text-xs shadow-sm transition-all border border-[#CDC7AA]/40 dark:border-white/15 flex items-center gap-1.5"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#6A5F00] dark:text-[#FFE600]" />
-            <span>Explore ↓</span>
-          </a>
         </div>
       </div>
     </div>
