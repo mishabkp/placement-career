@@ -890,29 +890,29 @@ export function FeatureCubesClaw() {
 
   return (
     <div className="mb-20 space-y-5 relative">
-      {/* ══════════════ AVIATOR-GRADE 3D CLAW ARENA ══════════════ */}
+      {/* ══════════════ JOURNEY COFFEE-THEMED 3D CLAW ARENA ══════════════ */}
       <div
-        className="relative rounded-[2.5rem] border-2 border-[#FFE600]/25 shadow-[0_32px_95px_-22px_rgba(0,0,0,0.85)] overflow-hidden"
+        className="relative rounded-[2.5rem] border border-[#d4a36a]/30 shadow-[0_32px_95px_-22px_rgba(12,7,5,0.9)] overflow-hidden"
         style={{
           background:
-            'radial-gradient(ellipse 80% 60% at 50% 24%, #005B4E 0%, #152220 42%, #13120E 82%, #090B0E 100%)',
+            'radial-gradient(ellipse 80% 60% at 50% 24%, #4a2d20 0%, #2c1d16 44%, #221611 80%, #160e0a 100%)',
         }}
       >
-        {/* Top Highlight Hairline & Soft Ambient Mist */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFE600]/60 to-transparent" />
-        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[300px] rounded-full bg-[#00F5D4]/18 blur-[120px]" />
-        <div className="pointer-events-none absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#090B0E]/90 to-transparent" />
+        {/* Top Highlight Hairline & Soft Caramel Ambient Mist */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d4a36a]/65 to-transparent" />
+        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[300px] rounded-full bg-[#b86e4b]/22 blur-[120px]" />
+        <div className="pointer-events-none absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#160e0a]/90 to-transparent" />
 
         {/* Giant Aviator-Style Background Editorial Typography */}
         <div
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-x-0 top-14 sm:top-10 flex flex-col items-center justify-center text-center z-0"
         >
-          <span className="font-heading text-xs sm:text-sm font-black tracking-[0.38em] text-[#FFF9E9]/70 uppercase mb-0.5">
+          <span className="font-heading text-xs sm:text-sm font-black tracking-[0.38em] text-[#d4a36a]/85 uppercase mb-0.5">
             THE
           </span>
           <span
-            className="font-heading font-black uppercase text-[#FFF9E9]/[0.12] tracking-[0.06em] leading-[0.86]"
+            className="font-heading font-black uppercase text-[#ebdcc5]/[0.13] tracking-[0.06em] leading-[0.86]"
             style={{ fontSize: 'clamp(2.8rem, 13.5vw, 10.5rem)' }}
           >
             MODULES
@@ -921,12 +921,12 @@ export function FeatureCubesClaw() {
 
         {/* Sleek Top Arcade Console Bar */}
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 pt-5 sm:pt-6">
-          <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-black/35 backdrop-blur-xl border border-[#FFF9E9]/15 shadow-sm">
+          <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#160e0a]/55 backdrop-blur-xl border border-[#ebdcc5]/15 shadow-sm">
             <span
-              className={`w-2 h-2 rounded-full ${active ? 'animate-ping' : 'opacity-70'}`}
-              style={{ backgroundColor: active ? active.color : '#00F5D4' }}
+              className={`w-2 h-2 rounded-full ${active ? 'animate-ping' : 'opacity-80'}`}
+              style={{ backgroundColor: active ? active.color : '#d4a36a' }}
             />
-            <span className="text-[11px] font-semibold tracking-wide text-[#FFF9E9]">
+            <span className="text-[11px] font-semibold tracking-wide text-[#ebdcc5]">
               {grabbingCube
                 ? `Launching ${grabbingCube.shortTitle}...`
                 : hoveredCube
@@ -935,10 +935,10 @@ export function FeatureCubesClaw() {
             </span>
           </div>
 
-          <div className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-[10px] font-mono uppercase tracking-[0.16em] text-[#EDE6D3]/80">
-            <Crosshair className="h-3.5 w-3.5 text-[#FFE600]" />
+          <div className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#160e0a]/45 backdrop-blur-md border border-[#ebdcc5]/15 text-[10px] font-mono uppercase tracking-[0.16em] text-[#ebdcc5]/80">
+            <Crosshair className="h-3.5 w-3.5 text-[#d4a36a]" />
             <span>Click or</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-white/10 border border-white/15 text-[#FFE600] font-bold">
+            <kbd className="px-1.5 py-0.5 rounded bg-[#ebdcc5]/10 border border-[#ebdcc5]/20 text-[#d4a36a] font-bold">
               Space
             </kbd>
             <span>to grab</span>
