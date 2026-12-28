@@ -187,14 +187,15 @@ export default function GamesPage() {
       />
 
       {/* Top HUD Bar */}
-      <header className="absolute top-0 inset-x-0 z-20 p-4 sm:p-6 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
-        <div className="flex items-center gap-3 pointer-events-auto">
+      <header className="absolute top-0 inset-x-0 z-20 p-3 sm:p-6 flex flex-wrap items-center justify-between gap-2 sm:gap-3 pointer-events-none">
+        <div className="flex items-center gap-2 sm:gap-3 pointer-events-auto">
           <Link
             to="/"
-            className="px-4 py-2.5 rounded-full bg-[#1A1A1A]/85 hover:bg-[#1A1A1A] text-white text-xs font-bold backdrop-blur-md border border-white/15 flex items-center gap-2 shadow-lg transition-transform active:scale-95"
+            className="px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#1A1A1A]/85 hover:bg-[#1A1A1A] text-white text-xs font-bold backdrop-blur-md border border-white/15 flex items-center gap-1.5 sm:gap-2 shadow-lg transition-transform active:scale-95"
           >
             <ArrowLeft className="h-4 w-4 text-[#FFE600]" />
-            <span>Back to Home</span>
+            <span className="hidden sm:inline">Back to Home</span>
+            <span className="sm:hidden">Home</span>
           </Link>
 
           <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 dark:bg-[#141822]/85 backdrop-blur-md border border-[#CDC7AA]/50 dark:border-white/15 shadow-md">
@@ -260,8 +261,8 @@ export default function GamesPage() {
 
       {/* ══════════════ IDLE / START OVERLAY ══════════════ */}
       {status === 'idle' && (
-        <div className="absolute inset-0 z-30 flex items-center justify-center p-4 bg-black/30 backdrop-blur-[3px]">
-          <div className="max-w-lg w-full bg-[#FFF9E9] dark:bg-[#141822] rounded-3xl p-7 sm:p-9 shadow-2xl border-2 border-[#FFE600] text-center space-y-6">
+        <div className="absolute inset-0 z-30 flex items-center justify-center p-4 bg-black/30 backdrop-blur-[3px] overflow-y-auto">
+          <div className="max-w-lg w-full my-auto bg-[#FFF9E9] dark:bg-[#141822] rounded-3xl p-6 sm:p-9 shadow-2xl border-2 border-[#FFE600] text-center space-y-5 sm:space-y-6">
             <div className="w-16 h-16 rounded-3xl bg-[#FFE600] text-[#1A1A1A] mx-auto flex items-center justify-center shadow-lg -rotate-6">
               <Plane className="h-8 w-8" />
             </div>
@@ -284,7 +285,7 @@ export default function GamesPage() {
             </div>
 
             {/* Mode Cards */}
-            <div className="grid grid-cols-2 gap-3 text-left">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
               <button
                 type="button"
                 onClick={() => handleStart('blitz')}
@@ -329,8 +330,8 @@ export default function GamesPage() {
 
       {/* ══════════════ REVIVE QUIZ MODAL ══════════════ */}
       {status === 'paused_quiz' && activeQuestion && (
-        <div className="absolute inset-0 z-40 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
-          <div className="max-w-lg w-full bg-[#FFF9E9] dark:bg-[#141822] rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-[#FFE600] space-y-5">
+        <div className="absolute inset-0 z-40 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md overflow-y-auto">
+          <div className="max-w-lg w-full my-auto bg-[#FFF9E9] dark:bg-[#141822] rounded-3xl p-5 sm:p-8 shadow-2xl border-2 border-[#FFE600] space-y-4 sm:space-y-5">
             {/* Header */}
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">

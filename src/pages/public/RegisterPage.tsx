@@ -134,8 +134,8 @@ export default function RegisterPage() {
           ))}
         </div>
 
-        {/* Password & Confirm Side by Side */}
-        <div className="grid grid-cols-2 gap-2">
+        {/* Password & Confirm Side by Side on sm+, stacked on ultra-narrow mobile */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-2">
           <div className="relative">
             <input
               type={showPassword ? 'text' : 'password'}

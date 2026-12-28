@@ -169,7 +169,7 @@ export function AviatorShowcaseCard() {
   };
 
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full overflow-visible">
+    <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 xl:px-16 max-w-[1600px] mx-auto w-full overflow-x-clip">
       <div
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -206,7 +206,7 @@ export function AviatorShowcaseCard() {
             <h2
               className="font-heading font-black uppercase text-[#FFF9E9] tracking-[0.04em] leading-[0.88] drop-shadow-[0_18px_45px_rgba(0,0,0,0.55)] z-10"
               style={{
-                fontSize: 'clamp(4.2rem, 15.5vw, 12.5rem)',
+                fontSize: 'clamp(3.2rem, 15.5vw, 12.5rem)',
               }}
             >
               AVIATOR
@@ -215,17 +215,17 @@ export function AviatorShowcaseCard() {
             {/* 3D Sculpted Aviator + Pilot Canvas Overlapping & Popping OUT of the Card */}
             <div
               ref={canvasHostRef}
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[44%] w-[122%] sm:w-[115%] max-w-[1050px] h-[380px] sm:h-[470px] lg:h-[520px] z-20"
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[44%] w-full sm:w-[115%] max-w-[1050px] h-[270px] sm:h-[470px] lg:h-[520px] z-20"
             />
           </div>
 
           {/* Subtitle positioned below the plane */}
-          <p className="relative z-30 mt-20 sm:mt-24 text-xs sm:text-sm text-[#EDE6D3]/85 font-medium max-w-md leading-relaxed">
+          <p className="relative z-30 mt-16 sm:mt-24 text-xs sm:text-sm text-[#EDE6D3]/85 font-medium max-w-md px-2 leading-relaxed">
             Dodge bugs &amp; TLEs, collect Skill Orbs for <strong className="text-[#FFE600]">₹25 income each</strong>, and answer quick placement quizzes to revive!
           </p>
 
           {/* Centered Dual Glass Mode Bar (matching FLY CHILL | SHOOT 'EM UP!) */}
-          <div className="relative z-30 mt-6 inline-flex flex-col sm:flex-row items-stretch rounded-2xl sm:rounded-full overflow-hidden border border-[#FFF9E9]/30 bg-black/35 backdrop-blur-xl shadow-[0_16px_45px_rgba(0,0,0,0.45)]">
+          <div className="relative z-30 mt-6 w-full max-w-xs sm:w-auto sm:max-w-none inline-flex flex-col sm:flex-row items-stretch rounded-2xl sm:rounded-full overflow-hidden border border-[#FFF9E9]/30 bg-black/35 backdrop-blur-xl shadow-[0_16px_45px_rgba(0,0,0,0.45)]">
             <button
               type="button"
               disabled={Boolean(takeOffMode)}

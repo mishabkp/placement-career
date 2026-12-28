@@ -913,15 +913,15 @@ export function FeatureCubesClaw() {
           </span>
           <span
             className="font-heading font-black uppercase text-[#FFF9E9]/[0.12] tracking-[0.06em] leading-[0.86]"
-            style={{ fontSize: 'clamp(4.4rem, 13.5vw, 10.5rem)' }}
+            style={{ fontSize: 'clamp(2.8rem, 13.5vw, 10.5rem)' }}
           >
             MODULES
           </span>
         </div>
 
         {/* Sleek Top Arcade Console Bar */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-6 sm:px-8 pt-6">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/35 backdrop-blur-xl border border-[#FFF9E9]/15 shadow-sm">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 pt-5 sm:pt-6">
+          <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-black/35 backdrop-blur-xl border border-[#FFF9E9]/15 shadow-sm">
             <span
               className={`w-2 h-2 rounded-full ${active ? 'animate-ping' : 'opacity-70'}`}
               style={{ backgroundColor: active ? active.color : '#00F5D4' }}
@@ -935,7 +935,7 @@ export function FeatureCubesClaw() {
             </span>
           </div>
 
-          <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-[10px] font-mono uppercase tracking-[0.16em] text-[#EDE6D3]/80">
+          <div className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-[10px] font-mono uppercase tracking-[0.16em] text-[#EDE6D3]/80">
             <Crosshair className="h-3.5 w-3.5 text-[#FFE600]" />
             <span>Click or</span>
             <kbd className="px-1.5 py-0.5 rounded bg-white/10 border border-white/15 text-[#FFE600] font-bold">
@@ -945,13 +945,49 @@ export function FeatureCubesClaw() {
           </div>
         </div>
 
-        {/* 3D WebGL Claw Canvas */}
-        <div ref={hostRef} className="relative z-10 w-full h-[380px] sm:h-[450px] lg:h-[500px]" />
+        {/* Desktop / Tablet 3D WebGL Claw Canvas */}
+        <div ref={hostRef} className="hidden md:block relative z-10 w-full h-[440px] lg:h-[500px]" />
+
+        {/* Mobile Tactile Glossy 2x3 Cube Grid (crisp & thumb-friendly on phones) */}
+        <div className="md:hidden relative z-10 grid grid-cols-2 gap-3 px-4 pt-6 pb-4">
+          {FEATURE_CUBES.map((cube) => {
+            const Icon = cube.icon;
+            return (
+              <button
+                key={cube.id}
+                type="button"
+                onClick={() => {
+                  setTransitionFlash(cube.color);
+                  setTimeout(() => navigate(cube.link), 220);
+                }}
+                style={{ backgroundColor: cube.color, color: cube.textColor }}
+                className="relative rounded-3xl p-4 aspect-square flex flex-col justify-between text-left shadow-[0_12px_28px_-8px_rgba(0,0,0,0.45)] border border-white/35 active:scale-95 transition-transform cursor-pointer overflow-hidden"
+              >
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent" />
+                <div className="relative z-10 flex items-center justify-between text-[10px] font-mono font-bold opacity-70">
+                  <span>{cube.num}</span>
+                  <span className="font-sans tracking-wider">{cube.tag}</span>
+                </div>
+                <div className="relative z-10 my-auto flex flex-col items-center text-center gap-1.5">
+                  <div className="w-10 h-10 rounded-xl bg-black/10 flex items-center justify-center">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="font-heading font-black text-xs leading-tight tracking-tight uppercase">
+                    {cube.title}
+                  </div>
+                  <div className="text-[10px] font-semibold opacity-75 leading-tight">
+                    {cube.subtitle}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
 
         {/* Subtle Bottom Status Strip inside Frame */}
-        <div className="relative z-10 px-6 pb-5 flex items-center justify-center">
-          <div className="inline-flex items-center gap-2 text-[11px] font-medium text-[#D8D1BF]/80">
-            <Sparkles className="h-3.5 w-3.5 text-[#FFE600]" />
+        <div className="relative z-10 px-4 sm:px-6 pb-5 flex items-center justify-center">
+          <div className="inline-flex items-center gap-2 text-[11px] font-medium text-[#D8D1BF]/80 text-center">
+            <Sparkles className="h-3.5 w-3.5 text-[#FFE600] shrink-0" />
             <span>
               {active
                 ? `${active.title} — ${active.subtitle}`

@@ -248,7 +248,7 @@ export function CampusToppersShowcase() {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className={`relative flex items-center justify-center min-h-[390px] sm:min-h-[410px] select-none touch-pan-y ${
+        className={`relative flex items-center justify-center min-h-[430px] sm:min-h-[410px] select-none touch-pan-y ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
         style={{ perspective: '1400px' }}
@@ -269,7 +269,7 @@ export function CampusToppersShowcase() {
         />
 
         {/* Continuous 3D Card Arc */}
-        <div className="relative w-full max-w-[680px] h-[360px] sm:h-[370px] flex items-center justify-center">
+        <div className="relative w-full max-w-[680px] min-h-[400px] sm:h-[375px] flex items-center justify-center">
           {STORIES.map((story, idx) => {
             const offset = wrapOffset(idx, renderPos, count);
             const absOffset = Math.abs(offset);
@@ -299,7 +299,7 @@ export function CampusToppersShowcase() {
                   pointerEvents: absOffset < 1.6 ? 'auto' : 'none',
                   willChange: 'transform, opacity',
                 }}
-                className={`absolute inset-x-0 mx-auto w-[92%] sm:w-[620px] rounded-[2rem] bg-white/95 dark:bg-[#141822]/95 backdrop-blur-xl px-6 sm:px-10 pt-11 pb-7 text-center border transition-shadow duration-300 ${
+                className={`absolute inset-x-0 mx-auto w-[94%] sm:w-[620px] rounded-[2rem] bg-white/95 dark:bg-[#141822]/95 backdrop-blur-xl px-5 sm:px-10 pt-10 sm:pt-11 pb-6 sm:pb-7 text-center border transition-shadow duration-300 ${
                   isCenter
                     ? 'border-[#1E1C10]/15 dark:border-[#FFE600]/30 shadow-[0_24px_70px_-20px_rgba(30,28,16,0.22)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)]'
                     : 'border-[#CDC7AA]/40 dark:border-white/10 shadow-md cursor-pointer'
