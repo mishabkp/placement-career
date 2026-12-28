@@ -16,11 +16,11 @@ export function HeroScrollAnimation() {
   const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_FRAMES).fill(null));
 
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [loadedCount, setLoadedCount] = useState(0);
-  const [isInitialReady, setIsInitialReady] = useState(false);
+  const [loadPercent, setLoadPercent] = useState(0);
 
   const currentFrameRef = useRef(0);
   const targetFrameRef = useRef(0);
+  const lastDrawnFrameRef = useRef(-1);
   const rafIdRef = useRef<number | null>(null);
 
   // 1. Draw frame to canvas with crisp scaling
@@ -30,19 +30,25 @@ export function HeroScrollAnimation() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Find closest loaded image if target isn't ready
+    // Find closest loaded image across the full range if target isn't ready yet
     let img = imagesRef.current[frameIdx];
     if (!img || !img.complete || img.naturalWidth === 0) {
-      for (let offset = 1; offset < 20; offset++) {
-        const prev = imagesRef.current[Math.max(0, frameIdx - offset)];
-        if (prev && prev.complete && prev.naturalWidth > 0) {
-          img = prev;
-          break;
+      for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+        const prevIdx = frameIdx - offset;
+        if (prevIdx >= 0) {
+          const prev = imagesRef.current[prevIdx];
+          if (prev && prev.complete && prev.naturalWidth > 0) {
+            img = prev;
+            break;
+          }
         }
-        const next = imagesRef.current[Math.min(TOTAL_FRAMES - 1, frameIdx + offset)];
-        if (next && next.complete && next.naturalWidth > 0) {
-          img = next;
-          break;
+        const nextIdx = frameIdx + offset;
+        if (nextIdx < TOTAL_FRAMES) {
+          const next = imagesRef.current[nextIdx];
+          if (next && next.complete && next.naturalWidth > 0) {
+            img = next;
+            break;
+          }
         }
       }
     }
@@ -92,62 +98,72 @@ export function HeroScrollAnimation() {
     ctx.restore();
   }, []);
 
-  // 2. Preload frames
+  // 2. Preload frames in progressive waves (keyframes across full scroll first, then fill in)
   useEffect(() => {
     let isCancelled = false;
     let localLoaded = 0;
+    let lastReportedPct = -1;
+    let initialDrawn = false;
 
-    const priorityIndices = Array.from({ length: 25 }, (_, i) => i);
-    const keyIndices = Array.from({ length: 50 }, (_, i) => Math.min(TOTAL_FRAMES - 1, i * 6));
+    // Wave 1: Frame 0 + evenly spaced keyframes across all 300 frames so full scroll works immediately
+    const keyIndices = [0, ...Array.from({ length: 30 }, (_, i) => Math.min(TOTAL_FRAMES - 1, i * 10))];
+    // Wave 2: Every 2nd frame for smooth playback
+    const midIndices = Array.from({ length: Math.ceil(TOTAL_FRAMES / 2) }, (_, i) => i * 2);
+    // Wave 3: Remaining odd frames
     const allIndices = Array.from({ length: TOTAL_FRAMES }, (_, i) => i);
-    const queue = [...new Set([...priorityIndices, ...keyIndices, ...allIndices])];
+    const queue = [...new Set([...keyIndices, ...midIndices, ...allIndices])];
 
-    const loadNextBatch = (batchSize = 10) => {
-      if (isCancelled || queue.length === 0) return;
+    const CONCURRENCY = 8;
+    let cursor = 0;
 
-      const batch = queue.splice(0, batchSize);
-      let batchPending = batch.length;
+    const spawnWorker = () => {
+      if (isCancelled || cursor >= queue.length) return;
+      const idx = queue[cursor++];
 
-      batch.forEach((idx) => {
-        if (imagesRef.current[idx]) {
-          batchPending--;
-          if (batchPending === 0) loadNextBatch(batchSize);
-          return;
+      if (imagesRef.current[idx]) {
+        spawnWorker();
+        return;
+      }
+
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = getFramePath(idx);
+
+      const onDone = () => {
+        if (isCancelled) return;
+        imagesRef.current[idx] = img;
+        localLoaded++;
+
+        const pct = Math.min(100, Math.round((localLoaded / TOTAL_FRAMES) * 100));
+        if (pct >= lastReportedPct + 3 || pct === 100) {
+          lastReportedPct = pct;
+          setLoadPercent(pct);
         }
 
-        const img = new Image();
-        img.src = getFramePath(idx);
+        if (!initialDrawn && (idx === 0 || localLoaded === 1)) {
+          initialDrawn = true;
+          drawFrame(Math.round(currentFrameRef.current));
+        } else if (Math.abs(idx - Math.round(currentFrameRef.current)) <= 2) {
+          drawFrame(Math.round(currentFrameRef.current));
+        }
 
-        const onDone = () => {
-          if (isCancelled) return;
-          imagesRef.current[idx] = img;
-          localLoaded++;
-          setLoadedCount(localLoaded);
+        spawnWorker();
+      };
 
-          if (idx === 0 || !isInitialReady) {
-            setIsInitialReady(true);
-            drawFrame(0);
-          }
-
-          batchPending--;
-          if (batchPending === 0) {
-            setTimeout(() => loadNextBatch(batchSize), 10);
-          }
-        };
-
-        img.onload = onDone;
-        img.onerror = onDone;
-      });
+      img.onload = onDone;
+      img.onerror = onDone;
     };
 
-    loadNextBatch(12);
+    for (let w = 0; w < CONCURRENCY; w++) {
+      spawnWorker();
+    }
 
     return () => {
       isCancelled = true;
     };
-  }, [drawFrame, isInitialReady]);
+  }, [drawFrame]);
 
-  // 3. Scroll tracking & lerp
+  // 3. Scroll tracking & smooth lerp
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current) return;
@@ -160,7 +176,7 @@ export function HeroScrollAnimation() {
       const progress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
 
       setScrollProgress(progress);
-      targetFrameRef.current = Math.min(TOTAL_FRAMES - 1, Math.floor(progress * (TOTAL_FRAMES - 1)));
+      targetFrameRef.current = Math.min(TOTAL_FRAMES - 1, progress * (TOTAL_FRAMES - 1));
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -169,13 +185,18 @@ export function HeroScrollAnimation() {
 
     const animate = () => {
       const diff = targetFrameRef.current - currentFrameRef.current;
-      if (Math.abs(diff) > 0.05) {
-        currentFrameRef.current += diff * 0.25;
-        drawFrame(Math.round(currentFrameRef.current));
-      } else if (Math.round(currentFrameRef.current) !== targetFrameRef.current) {
+      if (Math.abs(diff) > 0.02) {
+        currentFrameRef.current += diff * 0.16;
+      } else {
         currentFrameRef.current = targetFrameRef.current;
-        drawFrame(targetFrameRef.current);
       }
+
+      const frameToDraw = Math.round(currentFrameRef.current);
+      if (frameToDraw !== lastDrawnFrameRef.current) {
+        lastDrawnFrameRef.current = frameToDraw;
+        drawFrame(frameToDraw);
+      }
+
       rafIdRef.current = requestAnimationFrame(animate);
     };
 
@@ -219,11 +240,10 @@ export function HeroScrollAnimation() {
           className="absolute inset-0 w-full h-full object-contain pointer-events-none z-0"
         />
 
-        {/* Loading Indicator */}
-        {loadedCount < 30 && (
-          <div className="absolute top-20 right-6 z-30 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-[#141822]/85 backdrop-blur-md border border-[#CDC7AA]/40 dark:border-white/15 text-[11px] font-bold text-[#6A5F00] dark:text-[#FFE600] shadow-xs flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#FFE600] animate-ping" />
-            <span>Loading ({Math.min(100, Math.round((loadedCount / 30) * 100))}%)</span>
+        {/* Subtle Corner Percentage Indicator */}
+        {loadPercent < 100 && (
+          <div className="absolute bottom-3 left-4 z-20 px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 text-[10px] font-mono font-bold text-[#7C775F]/70 dark:text-[#8F8875]/70 pointer-events-none">
+            {loadPercent}%
           </div>
         )}
 
