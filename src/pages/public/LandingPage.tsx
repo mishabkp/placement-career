@@ -6,6 +6,7 @@ import { HeroScrollAnimation } from '../../components/sections/HeroScrollAnimati
 import { AllBranchSimulator } from '../../components/sections/AllBranchSimulator';
 import { AviatorShowcaseCard } from '../../components/sections/AviatorShowcaseCard';
 import { CampusToppersShowcase } from '../../components/sections/CampusToppersShowcase';
+import { FocusSoundWidget } from '../../components/ui/FocusSoundWidget';
 import { SmartToy } from '../../components/icons/StitchIcons';
 import {
   ArrowRight,
@@ -180,6 +181,7 @@ export default function LandingPage() {
       </section>
 
       <PublicFooter />
+      <FocusSoundWidget />
     </div>
   );
 }
