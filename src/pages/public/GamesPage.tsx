@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 import {
   ArrowLeft,
@@ -39,8 +39,12 @@ const ROUND_LABELS = [
 ];
 
 export default function GamesPage() {
-  const [mode, setMode] = useState<GameMode>('blitz');
-  const [status, setStatus] = useState<GameStatus>('idle');
+  const [searchParams] = useSearchParams();
+  const initialMode: GameMode = searchParams.get('mode') === 'chill' ? 'chill' : 'blitz';
+  const [mode, setMode] = useState<GameMode>(initialMode);
+  const [status, setStatus] = useState<GameStatus>(
+    searchParams.get('mode') ? 'playing' : 'idle'
+  );
   const [reviveSignal, setReviveSignal] = useState(0);
   const [restartSignal, setRestartSignal] = useState(0);
 

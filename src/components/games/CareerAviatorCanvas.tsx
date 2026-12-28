@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { animateAviatorDetails, createAviatorModel } from './aviatorModel';
 
 export type GameMode = 'blitz' | 'chill';
 export type GameStatus = 'idle' | 'playing' | 'paused_quiz' | 'gameover';
@@ -43,113 +44,6 @@ const ROUND_THEMES = [
   { sky: 0xffd7b5, fog: 0xffc49b, sea: 0x008b7a }, // Round 2: DSA Sunset
   { sky: 0x13192b, fog: 0x1a2238, sea: 0x0d2538 }, // Round 3+: System Design Night
 ];
-
-function createAirplane(): {
-  group: THREE.Group;
-  propeller: THREE.Group;
-  shieldRing: THREE.Mesh;
-} {
-  const group = new THREE.Group();
-
-  // Fuselage (Placement Pal Yellow)
-  const cockpitGeo = new THREE.BoxGeometry(58, 28, 28);
-  const cockpitMat = new THREE.MeshPhongMaterial({
-    color: 0xffe600,
-    flatShading: true,
-  });
-  const cockpit = new THREE.Mesh(cockpitGeo, cockpitMat);
-  cockpit.castShadow = true;
-  cockpit.receiveShadow = true;
-  group.add(cockpit);
-
-  // Nose cone (Dark Charcoal)
-  const noseGeo = new THREE.BoxGeometry(18, 26, 26);
-  const noseMat = new THREE.MeshPhongMaterial({
-    color: 0x1a1a1a,
-    flatShading: true,
-  });
-  const nose = new THREE.Mesh(noseGeo, noseMat);
-  nose.position.x = 34;
-  nose.castShadow = true;
-  group.add(nose);
-
-  // Windshield (Teal)
-  const glassGeo = new THREE.BoxGeometry(18, 12, 20);
-  const glassMat = new THREE.MeshPhongMaterial({
-    color: 0x00f5d4,
-    transparent: true,
-    opacity: 0.85,
-    flatShading: true,
-  });
-  const glass = new THREE.Mesh(glassGeo, glassMat);
-  glass.position.set(8, 16, 0);
-  group.add(glass);
-
-  // Main Wings (Teal accent)
-  const wingGeo = new THREE.BoxGeometry(28, 6, 124);
-  const wingMat = new THREE.MeshPhongMaterial({
-    color: 0x00f5d4,
-    flatShading: true,
-  });
-  const wing = new THREE.Mesh(wingGeo, wingMat);
-  wing.position.set(4, 2, 0);
-  wing.castShadow = true;
-  group.add(wing);
-
-  // Tail fin
-  const tailGeo = new THREE.BoxGeometry(16, 20, 6);
-  const tailMat = new THREE.MeshPhongMaterial({
-    color: 0x9b5de5,
-    flatShading: true,
-  });
-  const tail = new THREE.Mesh(tailGeo, tailMat);
-  tail.position.set(-28, 14, 0);
-  tail.castShadow = true;
-  group.add(tail);
-
-  // Tail stabilizer
-  const stabGeo = new THREE.BoxGeometry(14, 4, 42);
-  const stab = new THREE.Mesh(stabGeo, wingMat);
-  stab.position.set(-26, 4, 0);
-  group.add(stab);
-
-  // Propeller
-  const propeller = new THREE.Group();
-  const hubGeo = new THREE.BoxGeometry(8, 8, 8);
-  const hub = new THREE.Mesh(hubGeo, noseMat);
-  propeller.add(hub);
-
-  const bladeGeo = new THREE.BoxGeometry(3, 48, 8);
-  const bladeMat = new THREE.MeshPhongMaterial({
-    color: 0xffffff,
-    flatShading: true,
-  });
-  const blade1 = new THREE.Mesh(bladeGeo, bladeMat);
-  blade1.position.x = 4;
-  propeller.add(blade1);
-
-  const blade2 = blade1.clone();
-  blade2.rotation.x = Math.PI / 2;
-  propeller.add(blade2);
-
-  propeller.position.set(45, 0, 0);
-  group.add(propeller);
-
-  // Revive Shield Halo
-  const shieldGeo = new THREE.TorusGeometry(54, 2.5, 10, 32);
-  const shieldMat = new THREE.MeshBasicMaterial({
-    color: 0x00f5d4,
-    transparent: true,
-    opacity: 0.75,
-  });
-  const shieldRing = new THREE.Mesh(shieldGeo, shieldMat);
-  shieldRing.rotation.y = Math.PI / 2;
-  shieldRing.visible = false;
-  group.add(shieldRing);
-
-  group.scale.set(0.32, 0.32, 0.32);
-  return { group, propeller, shieldRing };
-}
 
 function createCloud(): THREE.Group {
   const cloud = new THREE.Group();
@@ -298,8 +192,11 @@ export function CareerAviatorCanvas({
     }
     scene.add(skyGroup);
 
-    // Player Airplane
-    const { group: plane, propeller, shieldRing } = createAirplane();
+    // Player Airplane (shared sculpted Aviator + Pilot model)
+    const aviator = createAviatorModel({ includeShield: true });
+    const plane = aviator.group;
+    const shieldRing = aviator.shieldRing;
+    plane.scale.set(0.38, 0.38, 0.38);
     plane.position.set(-20, 105, 0);
     scene.add(plane);
 
@@ -467,7 +364,7 @@ export function CareerAviatorCanvas({
 
       // Idle hover animation
       if (currentStatus === 'idle') {
-        propeller.rotation.x += 0.35;
+        animateAviatorDetails(aviator, now * 0.001, { speedMultiplier: 0.9 });
         sea.rotation.z += 0.0025;
         skyGroup.rotation.z += 0.001;
         plane.position.y = 105 + Math.sin(now * 0.003) * 6;
@@ -483,7 +380,7 @@ export function CareerAviatorCanvas({
       }
 
       // --- PLAYING STATE ---
-      propeller.rotation.x += 0.45;
+      animateAviatorDetails(aviator, now * 0.001, { speedMultiplier: 1.4, boosting: gs.shieldTimer > 0 });
       if (gs.keys.up) gs.mouseY = Math.min(1, gs.mouseY + 1.8 * dt);
       if (gs.keys.down) gs.mouseY = Math.max(-1, gs.mouseY - 1.8 * dt);
       if (gs.keys.right) gs.mouseX = Math.min(1, gs.mouseX + 1.8 * dt);

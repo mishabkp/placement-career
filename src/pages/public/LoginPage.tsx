@@ -1,7 +1,13 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Button } from '../../components/ui/Button';
-import { Input } from '../../components/ui/Input';
-import { Eye, EyeOff, GraduationCap, AlertCircle, Loader2 } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+} from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -28,7 +34,6 @@ export default function LoginPage() {
       await login(email, password, 'student');
       navigate('/dashboard');
     } catch (err: unknown) {
-      // authError is already set by AuthContext
       const msg = err instanceof Error ? err.message : 'Login failed. Please try again.';
       setLocalError(msg);
     }
@@ -37,91 +42,115 @@ export default function LoginPage() {
   const displayError = localError || authError;
 
   return (
-    <div className="w-full max-w-md">
-      <div
-        className="bg-[#11151D] rounded-3xl border border-gray-800/90 p-8 space-y-6 shadow-[0_12px_40px_rgba(0,0,0,0.8),0_0_25px_rgba(245,158,11,0.1)]"
-      >
-        {/* Header */}
-        <div className="text-center space-y-1.5">
-          <div
-            className="mx-auto w-14 h-14 bg-amber-500 border border-amber-400 rounded-2xl flex items-center justify-center mb-4 shadow-glow-sm"
-          >
-            <GraduationCap className="h-7 w-7 text-black" />
+    <div className="w-full max-w-[440px] space-y-5">
+      {/* Compact Heading */}
+      <div className="space-y-1">
+        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+          Welcome back
+        </h2>
+        <p className="text-xs sm:text-sm text-[#9A9484]">
+          Sign in to continue your campus placement prep.
+        </p>
+      </div>
+
+      {/* Error Message */}
+      {displayError && (
+        <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-medium">
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{displayError}</span>
+        </div>
+      )}
+
+      <form className="space-y-4" onSubmit={handleLogin}>
+        {/* Email */}
+        <div className="space-y-1.5">
+          <label className="block text-[11px] font-medium text-[#CFC8B6] tracking-wide">
+            Student Email
+          </label>
+          <div className="relative">
+            <Mail className="h-4 w-4 text-[#7D7768] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="email"
+              placeholder="student@college.edu"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
+            />
           </div>
-          <h2 className="text-3xl font-extrabold text-white">Welcome back 👋</h2>
-          <p className="text-sm font-medium text-gray-400">
-            Student Portal — Login to continue your career preparation
-          </p>
         </div>
 
-        {/* Error Message */}
-        {displayError && (
-          <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-medium">
-            <AlertCircle className="h-4 w-4 flex-shrink-0" />
-            <span>{displayError}</span>
+        {/* Password */}
+        <div className="space-y-1.5">
+          <label className="block text-[11px] font-medium text-[#CFC8B6] tracking-wide">
+            Password
+          </label>
+          <div className="relative">
+            <Lock className="h-4 w-4 text-[#7D7768] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type={showPassword ? 'text' : 'password'}
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7D7768] hover:text-[#FFE600] transition-colors cursor-pointer"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
           </div>
-        )}
+        </div>
 
-        <form className="space-y-4" onSubmit={handleLogin}>
-          <Input
-            label="Student Email"
-            type="email"
-            placeholder="student@college.edu"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <Input
-            label="Password"
-            type={showPassword ? 'text' : 'password'}
-            placeholder="••••••••"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            rightIcon={
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="text-gray-400 hover:text-amber-400 focus:outline-none"
-              >
-                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
-            }
-          />
-
-          <div className="flex items-center justify-between text-xs pt-0.5 font-medium">
-            <label className="flex items-center gap-2 text-gray-300 cursor-pointer">
-              <input
-                type="checkbox"
-                className="rounded border-gray-700 bg-[#161B25] text-amber-500 focus:ring-amber-500/40 h-4 w-4"
-              />
-              Remember me
-            </label>
-            <Link to="#" className="font-semibold text-amber-400 hover:underline">
-              Forgot password?
-            </Link>
-          </div>
-
-          <div className="block pt-1">
-            <Button type="submit" fullWidth size="lg" disabled={isLoading}>
-              {isLoading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Logging in...
-                </span>
-              ) : (
-                'Login to Student Dashboard'
-              )}
-            </Button>
-          </div>
-        </form>
-
-        <p className="text-center text-sm font-medium text-gray-400 pt-2 border-t border-gray-800">
-          Don't have an account?{' '}
-          <Link to="/register" className="font-bold text-amber-400 hover:underline">
-            Create one free →
+        {/* Remember & Forgot */}
+        <div className="flex items-center justify-between text-xs pt-0.5">
+          <label className="flex items-center gap-2 text-[#A8A291] cursor-pointer">
+            <input
+              type="checkbox"
+              className="rounded border-white/20 bg-white/5 text-[#FFE600] focus:ring-[#FFE600]/30 h-3.5 w-3.5"
+            />
+            <span>Remember me</span>
+          </label>
+          <Link to="#" className="font-medium text-[#FFE600] hover:underline">
+            Forgot password?
           </Link>
-        </p>
+        </div>
+
+        {/* Primary CTA */}
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full py-3 rounded-xl bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] font-semibold text-sm shadow-[0_10px_30px_rgba(255,230,0,0.22)] flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+        >
+          {isLoading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Signing in...</span>
+            </>
+          ) : (
+            <>
+              <span>Sign In to Dashboard</span>
+              <ArrowRight className="h-4 w-4" />
+            </>
+          )}
+        </button>
+      </form>
+
+      {/* Bottom Switch */}
+      <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#9A9484]">
+        <span>
+          New here?{' '}
+          <Link to="/register" className="text-[#FFE600] font-medium hover:underline">
+            Create free account
+          </Link>
+        </span>
+        <Link to="/tpo-login" className="sm:hidden text-[#00F5D4] font-medium hover:underline">
+          Faculty Login →
+        </Link>
       </div>
     </div>
   );

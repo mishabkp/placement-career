@@ -1,7 +1,16 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Button } from '../../components/ui/Button';
-import { Input } from '../../components/ui/Input';
-import { Eye, EyeOff, GraduationCap, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+  User,
+} from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -46,88 +55,210 @@ export default function RegisterPage() {
   };
 
   const displayError = localError || authError;
+  const lenOk = password.length >= 6;
+  const matchOk = password === confirm && confirm.length > 0;
 
   return (
-    <div className="w-full max-w-md">
-      <div className="bg-[#11151D] rounded-3xl border border-gray-800/90 p-8 space-y-6 shadow-[0_12px_40px_rgba(0,0,0,0.8),0_0_25px_rgba(245,158,11,0.1)]">
-        {/* Header */}
-        <div className="text-center space-y-1.5">
-          <div className="mx-auto w-14 h-14 bg-amber-500 border border-amber-400 rounded-2xl flex items-center justify-center mb-4 shadow-glow-sm">
-            <GraduationCap className="h-7 w-7 text-black" />
+    <div className="w-full space-y-4">
+      {/* Compact Heading */}
+      <div className="space-y-0.5">
+        <h2 className="text-2xl sm:text-[26px] font-semibold tracking-tight text-white">
+          Create student account
+        </h2>
+        <p className="text-xs text-[#9A9484]">
+          Get your personalized roadmap, ATS checks &amp; AI mocks — all on one screen.
+        </p>
+      </div>
+
+      {/* Error */}
+      {displayError && (
+        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-medium">
+          <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+          <span>{displayError}</span>
+        </div>
+      )}
+
+      {/* Compact 2-Column Zero-Scroll Form */}
+      <form className="space-y-3" onSubmit={handleRegister}>
+        {/* Row 1: Name | Email */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="space-y-1">
+            <label className="block text-[11px] font-medium text-[#CFC8B6]">
+              Full Name
+            </label>
+            <div className="relative">
+              <User className="h-3.5 w-3.5 text-[#7D7768] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Arjun Menon"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
+              />
+            </div>
           </div>
-          <h2 className="text-3xl font-extrabold text-white">Create student account 🚀</h2>
-          <p className="text-sm font-medium text-gray-400">Start your AI-powered career journey today</p>
+
+          <div className="space-y-1">
+            <label className="block text-[11px] font-medium text-[#CFC8B6]">
+              Email Address
+            </label>
+            <div className="relative">
+              <Mail className="h-3.5 w-3.5 text-[#7D7768] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="email"
+                placeholder="arjun@college.edu"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Error */}
-        {displayError && (
-          <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-medium">
-            <AlertCircle className="h-4 w-4 flex-shrink-0" />
-            <span>{displayError}</span>
+        {/* Row 2: College Name */}
+        <div className="space-y-1">
+          <label className="block text-[11px] font-medium text-[#CFC8B6]">
+            College Name
+          </label>
+          <div className="relative">
+            <Building2 className="h-3.5 w-3.5 text-[#7D7768] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              placeholder="MGM College of Engineering"
+              value={college}
+              onChange={(e) => setCollege(e.target.value)}
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
+            />
           </div>
-        )}
+        </div>
 
-        <form className="space-y-4" onSubmit={handleRegister}>
-          <Input label="Full Name" type="text" placeholder="Arjun Menon" value={name} onChange={(e) => setName(e.target.value)} required />
-          <Input label="Email Address" type="email" placeholder="arjun@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <Input label="College Name" type="text" placeholder="MGM College of Engineering" value={college} onChange={(e) => setCollege(e.target.value)} />
+        {/* Row 3: Branch Selector */}
+        <div className="space-y-1.5">
+          <label className="block text-[11px] font-medium text-[#CFC8B6]">
+            Engineering Branch
+          </label>
+          <div className="grid grid-cols-5 gap-1.5">
+            {BRANCHES.map((b) => (
+              <button
+                key={b}
+                type="button"
+                onClick={() => setBranch(b)}
+                className={`py-1.5 rounded-xl text-[11px] font-semibold border transition-all cursor-pointer ${
+                  branch === b
+                    ? 'bg-[#FFE600] text-[#1A1A1A] border-[#FFE600] shadow-sm'
+                    : 'bg-white/[0.03] border-white/10 text-[#9A9484] hover:border-[#FFE600]/40 hover:text-white'
+                }`}
+              >
+                {b}
+              </button>
+            ))}
+          </div>
+        </div>
 
-          {/* Branch selector */}
+        {/* Row 4: Password | Confirm Password */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-gray-300">Branch</label>
-            <div className="flex flex-wrap gap-2">
-              {BRANCHES.map((b) => (
-                <button key={b} type="button" onClick={() => setBranch(b)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${branch === b ? 'bg-amber-400 text-black border-amber-400' : 'border-gray-700 text-gray-400 hover:border-amber-500 hover:text-white'}`}>
-                  {b}
-                </button>
-              ))}
+            <label className="block text-[11px] font-medium text-[#CFC8B6]">
+              Password
+            </label>
+            <div className="relative">
+              <Lock className="h-3.5 w-3.5 text-[#7D7768] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Min. 6 chars"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="w-full pl-9 pr-9 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7D7768] hover:text-[#FFE600] cursor-pointer"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+              </button>
             </div>
           </div>
 
-          <Input
-            label="Password" type={showPassword ? 'text' : 'password'} placeholder="Min. 6 characters"
-            value={password} onChange={(e) => setPassword(e.target.value)} required
-            rightIcon={
-              <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-gray-400 hover:text-amber-400 focus:outline-none">
-                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+          <div className="space-y-1">
+            <label className="block text-[11px] font-medium text-[#CFC8B6]">
+              Confirm Password
+            </label>
+            <div className="relative">
+              <Lock className="h-3.5 w-3.5 text-[#7D7768] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type={showConfirm ? 'text' : 'password'}
+                placeholder="Re-enter password"
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+                required
+                className="w-full pl-9 pr-9 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirm(!showConfirm)}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7D7768] hover:text-[#FFE600] cursor-pointer"
+                aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+              >
+                {showConfirm ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               </button>
-            }
-          />
-          <Input
-            label="Confirm Password" type={showConfirm ? 'text' : 'password'} placeholder="Re-enter password"
-            value={confirm} onChange={(e) => setConfirm(e.target.value)} required
-            rightIcon={
-              <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="text-gray-400 hover:text-amber-400 focus:outline-none">
-                {showConfirm ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
-            }
-          />
-
-          {/* Password hints */}
-          <div className="flex flex-wrap gap-4 p-3 rounded-xl bg-[#161B25] border border-gray-700/70">
-            <div className={`flex items-center gap-1.5 text-xs font-medium ${password.length >= 6 ? 'text-green-400' : 'text-gray-300'}`}>
-              <CheckCircle2 className="h-4 w-4" /> Min. 6 chars
-            </div>
-            <div className={`flex items-center gap-1.5 text-xs font-medium ${password === confirm && confirm.length > 0 ? 'text-green-400' : 'text-gray-300'}`}>
-              <CheckCircle2 className="h-4 w-4" /> Passwords match
             </div>
           </div>
+        </div>
 
-          <Button fullWidth size="lg" className="mt-2" disabled={isLoading}>
-            {isLoading ? (
-              <span className="flex items-center justify-center gap-2">
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Creating account...
-              </span>
-            ) : 'Create Account →'}
-          </Button>
-        </form>
+        {/* Slim Password Validation Strip */}
+        <div className="flex flex-wrap items-center gap-4 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+          <span
+            className={`inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+              lenOk ? 'text-[#00F5D4]' : 'text-[#8F8978]'
+            }`}
+          >
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            <span>6+ characters</span>
+          </span>
+          <span
+            className={`inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+              matchOk ? 'text-[#00F5D4]' : 'text-[#8F8978]'
+            }`}
+          >
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            <span>Passwords match</span>
+          </span>
+        </div>
 
-        <p className="text-center text-sm font-medium text-gray-400 pt-2 border-t border-gray-800">
+        {/* Primary CTA */}
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full py-2.5 sm:py-3 rounded-xl bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] font-semibold text-sm shadow-[0_10px_30px_rgba(255,230,0,0.22)] flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+        >
+          {isLoading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Creating account...</span>
+            </>
+          ) : (
+            <>
+              <span>Create Free Account</span>
+              <ArrowRight className="h-4 w-4" />
+            </>
+          )}
+        </button>
+      </form>
+
+      {/* Bottom Switch */}
+      <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#9A9484]">
+        <span>
           Already have an account?{' '}
-          <Link to="/login" className="font-bold text-amber-400 hover:underline">Login here</Link>
-        </p>
+          <Link to="/login" className="text-[#FFE600] font-medium hover:underline">
+            Sign in here
+          </Link>
+        </span>
+        <span className="text-[10px] text-[#7D7768]">No credit card required</span>
       </div>
     </div>
   );
