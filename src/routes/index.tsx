@@ -13,6 +13,7 @@ import LoginPage from '../pages/public/LoginPage';
 import FacultyLoginPage from '../pages/public/FacultyLoginPage';
 import RegisterPage from '../pages/public/RegisterPage';
 import AssessmentPortalPage from '../pages/public/AssessmentPortalPage';
+import GamesPage from '../pages/public/GamesPage';
 
 // Authenticated pages
 import DashboardPage from '../pages/app/DashboardPage';
@@ -59,6 +60,7 @@ export default function AppRouter() {
 
       {/* KVART-inspired 3D Graduation Cap Journey showcase */}
       <Route path="/journey" element={<JourneyPage />} />
+      <Route path="/games" element={<GamesPage />} />
 
       {/* Standalone marketing & standalone tool pages */}
       <Route path="/about" element={<AboutPage />} />

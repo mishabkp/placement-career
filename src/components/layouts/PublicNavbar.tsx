@@ -7,6 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Journey', to: '/journey' },
+  { label: 'Games', to: '/games' },
   { label: 'About', to: '/about' },
   { label: 'Features', to: '/features' },
   { label: 'Contact', to: '/contact' },

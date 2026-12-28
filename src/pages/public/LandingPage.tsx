@@ -14,6 +14,7 @@ import {
   Target,
   ChevronRight,
   Building2,
+  Plane,
 } from 'lucide-react';
 
 function useCounter(end: number, duration = 1800, start = false) {
@@ -435,6 +436,24 @@ export default function LandingPage() {
       </section>
 
       <PublicFooter />
+
+      {/* ══════════════ FLOATING ROUND PLAY GAME BUTTON ══════════════ */}
+      <Link
+        to="/games"
+        aria-label="Play Career Aviator Game"
+        className="fixed right-5 bottom-6 z-40 group flex items-center gap-2.5"
+      >
+        <span className="hidden sm:inline-block px-3.5 py-2 rounded-full bg-[#1A1A1A] text-[#FFE600] text-xs font-black shadow-lg border border-[#FFE600]/40 opacity-95 group-hover:opacity-100 group-hover:-translate-x-1 transition-all">
+          Play the Game
+        </span>
+        <div className="relative w-16 h-16 rounded-full bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] shadow-2xl border-2 border-[#1A1A1A] flex flex-col items-center justify-center transition-transform group-hover:scale-110 active:scale-95">
+          <span className="absolute inset-0 rounded-full bg-[#FFE600] animate-ping opacity-25 pointer-events-none" />
+          <Plane className="h-6 w-6 -rotate-12 group-hover:rotate-0 transition-transform" />
+          <span className="text-[9px] font-black uppercase tracking-tighter leading-none mt-0.5">
+            PLAY
+          </span>
+        </div>
+      </Link>
     </div>
   );
 }
