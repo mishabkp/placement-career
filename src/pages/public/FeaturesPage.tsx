@@ -4,69 +4,7 @@ import {
 } from 'lucide-react';
 import { PublicNavbar } from '../../components/layouts/PublicNavbar';
 import { PublicFooter } from '../../components/layouts/PublicFooter';
-
-const featureCards = [
-  {
-    title: 'RESUME AI',
-    tag: 'DISCOVER',
-    subtitle: 'ATS Scanner & Score Boost',
-    link: '/resume',
-    image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=800&auto=format&fit=crop',
-    accent: 'amber',
-    glow: 'group-hover:shadow-[0_0_35px_rgba(245,158,11,0.4)]',
-    border: 'group-hover:border-amber-400',
-  },
-  {
-    title: 'AI INTERVIEW',
-    tag: 'DISCOVER',
-    subtitle: 'Real-time Mock Simulator',
-    link: '/interview',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop',
-    accent: 'teal',
-    glow: 'group-hover:shadow-[0_0_35px_rgba(20,184,166,0.4)]',
-    border: 'group-hover:border-teal-400',
-  },
-  {
-    title: 'SKILL GAP',
-    tag: 'DISCOVER',
-    subtitle: 'Target Role Benchmark',
-    link: '/skill-gap',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop',
-    accent: 'amber',
-    glow: 'group-hover:shadow-[0_0_35px_rgba(245,158,11,0.4)]',
-    border: 'group-hover:border-amber-400',
-  },
-  {
-    title: 'ROADMAP',
-    tag: 'DISCOVER',
-    subtitle: 'Personalized Pathway',
-    link: '/career-roadmap',
-    image: 'https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?q=80&w=800&auto=format&fit=crop',
-    accent: 'green',
-    glow: 'group-hover:shadow-[0_0_35px_rgba(34,197,94,0.4)]',
-    border: 'group-hover:border-green-400',
-  },
-  {
-    title: 'CODING COACH',
-    tag: 'DISCOVER',
-    subtitle: 'DSA & Question Bank',
-    link: '/coding',
-    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop',
-    accent: 'amber',
-    glow: 'group-hover:shadow-[0_0_35px_rgba(245,158,11,0.4)]',
-    border: 'group-hover:border-amber-400',
-  },
-  {
-    title: 'ASSESSMENT ENGINE',
-    tag: 'NEW MODULE',
-    subtitle: 'Aptitude & Timed MCQ Suite',
-    link: '/assessment',
-    image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=800&auto=format&fit=crop',
-    accent: 'teal',
-    glow: 'group-hover:shadow-[0_0_35px_rgba(20,184,166,0.4)]',
-    border: 'group-hover:border-teal-400',
-  },
-];
+import { FeatureCubesClaw } from '../../components/sections/FeatureCubesClaw';
 
 export default function FeaturesPage() {
   return (
@@ -92,51 +30,8 @@ export default function FeaturesPage() {
             </p>
           </div>
 
-          {/* ─── 6 IMAGE-BACKED MINIMAL CARDS (MATCHING REFERENCE DESIGN) ─── */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-24">
-            {featureCards.map((card) => (
-              <Link
-                key={card.title}
-                to={card.link}
-                className="group relative block h-[380px] sm:h-[420px] lg:h-[460px] rounded-[2rem] overflow-hidden border border-white/10 hover:border-amber-400/80 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(0,0,0,0.85),0_0_35px_rgba(245,158,11,0.35)]"
-              >
-                {/* Background Image with Zoom on Hover */}
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
-                />
-
-                {/* Dark Gradient Overlay for optimal contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070A0E] via-[#070A0E]/50 to-black/20 opacity-85 group-hover:opacity-75 transition-opacity duration-500" />
-
-                {/* Subtle gold glow sweep on hover */}
-                <div className="absolute inset-0 bg-gradient-to-t from-amber-950/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-                {/* Top Subtle Status Tag */}
-                <div className="absolute top-5 right-5 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/60 backdrop-blur-md text-amber-300 border border-amber-500/30">
-                    Open <ArrowRight className="h-3 w-3" />
-                  </span>
-                </div>
-
-                {/* Centered Bottom Typography */}
-                <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col items-center justify-end text-center z-10">
-                  <span className="text-[11px] font-bold tracking-[0.25em] text-gray-300/90 uppercase mb-1.5 transition-colors duration-300 group-hover:text-amber-400">
-                    {card.tag}
-                  </span>
-
-                  <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight uppercase group-hover:text-amber-300 transition-colors duration-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
-                    {card.title}
-                  </h3>
-
-                  <p className="text-xs text-gray-400 font-medium mt-1.5 max-w-[180px] line-clamp-1 opacity-80 group-hover:opacity-100 group-hover:text-gray-200 transition-all duration-300">
-                    {card.subtitle}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {/* ─── INTERACTIVE 3D CLAW MACHINE FEATURE CUBES ─── */}
+          <FeatureCubesClaw />
 
           {/* ─── CATEGORIZED PLATFORM MODULES (CAREER, PREPARATION, ANALYSIS, OPPORTUNITIES) ─── */}
           <div className="mb-24 space-y-20">

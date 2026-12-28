@@ -1,7 +1,12 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Button } from '../../components/ui/Button';
-import { Input } from '../../components/ui/Input';
-import { Eye, EyeOff, ShieldCheck, AlertCircle, Loader2 } from 'lucide-react';
+import {
+  AlertCircle,
+  Eye,
+  EyeOff,
+  Loader2,
+  Mail,
+  ShieldCheck,
+} from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -36,87 +41,88 @@ export default function FacultyLoginPage() {
   const displayError = localError || authError;
 
   return (
-    <div className="w-full max-w-md">
-      <div
-        className="bg-[#11151D] rounded-3xl border border-amber-500/30 p-8 space-y-6 shadow-[0_12px_40px_rgba(0,0,0,0.8),0_0_25px_rgba(245,158,11,0.12)]"
-      >
-        {/* Header */}
-        <div className="text-center space-y-1.5">
-          <div
-            className="mx-auto w-14 h-14 bg-amber-500 border border-amber-400 rounded-2xl flex items-center justify-center mb-4 shadow-glow-sm"
-          >
-            <ShieldCheck className="h-7 w-7 text-black" />
-          </div>
-          <span className="inline-block px-3 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[11px] font-bold uppercase tracking-wider">
-            Authorized Personnel Only
-          </span>
-          <h2 className="text-3xl font-extrabold text-white">Faculty / TPO Portal</h2>
-          <p className="text-sm font-medium text-gray-400">
-            Institutional Placement Cell &amp; Admin Access
-          </p>
+    <div className="w-full flex flex-col items-center text-center">
+      {/* Minimal Emblem */}
+      <div className="w-11 h-11 rounded-2xl bg-[#0A3D36] text-[#FFE600] flex items-center justify-center shadow-sm mb-4">
+        <ShieldCheck className="h-5 w-5" />
+      </div>
+
+      <h1 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-[#1E1C10] leading-tight">
+        Faculty portal
+      </h1>
+      <p className="text-xs sm:text-[13px] text-neutral-500 mt-1.5 mb-7">
+        Institutional placement cell access.
+      </p>
+
+      {/* Error */}
+      {displayError && (
+        <div className="w-full mb-4 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium text-left">
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{displayError}</span>
         </div>
+      )}
 
-        {/* Error Message */}
-        {displayError && (
-          <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-medium">
-            <AlertCircle className="h-4 w-4 flex-shrink-0" />
-            <span>{displayError}</span>
-          </div>
-        )}
-
-        <form className="space-y-4" onSubmit={handleLogin}>
-          <Input
-            label="Institutional Email"
+      {/* Pill-Input Form */}
+      <form className="w-full space-y-3.5" onSubmit={handleLogin}>
+        <div className="relative">
+          <input
             type="email"
-            placeholder="tpo.officer@college.edu"
+            placeholder="Institutional email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
+            className="w-full pl-5 pr-11 py-3 rounded-full bg-white border border-neutral-200 text-sm text-[#1E1C10] placeholder-neutral-400 focus:outline-none focus:border-[#0A3D36] focus:ring-2 focus:ring-[#0A3D36]/15 transition-all"
           />
-          <Input
-            label="Password"
+          <Mail className="h-4 w-4 text-neutral-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+        </div>
+
+        <div className="relative">
+          <input
             type={showPassword ? 'text' : 'password'}
-            placeholder="••••••••"
+            placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            rightIcon={
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="text-gray-400 hover:text-amber-400 focus:outline-none"
-              >
-                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
-            }
+            className="w-full pl-5 pr-11 py-3 rounded-full bg-white border border-neutral-200 text-sm text-[#1E1C10] placeholder-neutral-400 focus:outline-none focus:border-[#0A3D36] focus:ring-2 focus:ring-[#0A3D36]/15 transition-all"
           />
-
-          <div className="block pt-2">
-            <Button type="submit" fullWidth size="lg" disabled={isLoading}>
-              {isLoading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Verifying credentials...
-                </span>
-              ) : (
-                'Login to Faculty / TPO Portal'
-              )}
-            </Button>
-          </div>
-        </form>
-
-        <div className="text-center space-y-2 pt-3 border-t border-gray-800">
-          <p className="text-xs text-gray-500">
-            Faculty / TPO accounts are provisioned by institution administrators.
-          </p>
-          <p className="text-sm font-medium text-gray-400">
-            Are you a student?{' '}
-            <Link to="/login" className="font-bold text-amber-400 hover:underline">
-              Student Login →
-            </Link>
-          </p>
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#0A3D36] transition-colors cursor-pointer"
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+          >
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
         </div>
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full mt-2 py-3 rounded-full bg-[#0A3D36] hover:bg-[#062C27] text-white font-semibold text-sm shadow-[0_10px_28px_-8px_rgba(10,61,54,0.65)] flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+        >
+          {isLoading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Verifying...</span>
+            </>
+          ) : (
+            'Login to Portal'
+          )}
+        </button>
+      </form>
+
+      <div className="w-full flex items-center gap-3 my-6">
+        <div className="flex-1 h-px bg-neutral-100" />
+        <span className="text-[11px] text-neutral-400">or</span>
+        <div className="flex-1 h-px bg-neutral-100" />
       </div>
+
+      <p className="text-xs text-neutral-500">
+        Are you a student?{' '}
+        <Link to="/login" className="text-[#0A3D36] font-semibold hover:underline">
+          Student Login
+        </Link>
+      </p>
     </div>
   );
 }

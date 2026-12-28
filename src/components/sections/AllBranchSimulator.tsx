@@ -175,7 +175,7 @@ export function AllBranchSimulator() {
 
   const tierLabel =
     readinessScore >= 88
-      ? 'Core + Tech Elite Ready'
+      ? 'Engineering Elite Ready'
       : readinessScore >= 76
       ? 'Interview Shortlist Ready'
       : 'Foundation Builder';
@@ -190,35 +190,36 @@ export function AllBranchSimulator() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#9C6644]/15 rounded-full blur-[110px] pointer-events-none" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E6CCB2]/50 to-transparent pointer-events-none" />
 
-        {/* Top Header Row */}
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E6CCB2]/15">
-          <div className="space-y-2.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#E6CCB2]/25 text-[11px] font-black uppercase tracking-wider text-[#E6CCB2]">
-              <Coffee className="h-3.5 w-3.5 text-[#D4A373]" />
-              <span>All-Branch Core + IT Placement Simulator</span>
-            </div>
-            <h2 className="font-heading text-2xl sm:text-4xl font-black tracking-tight text-white">
-              Simulate Your <span className="text-[#E6CCB2]">Core &amp; Tech</span> Readiness
+        {/* Top Centered Minimal Header */}
+        <div className="relative z-10 flex flex-col items-center text-center gap-4 pb-8 border-b border-[#E6CCB2]/15">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#E6CCB2]/20 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#E6CCB2]">
+            <Coffee className="h-3.5 w-3.5 text-[#D4A373]" />
+            <span>All-Branch Placement Simulator</span>
+          </div>
+
+          <div className="space-y-2 max-w-2xl">
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white">
+              Simulate Your <span className="text-[#E6CCB2]">Total Engineering</span> Readiness
             </h2>
-            <p className="text-xs sm:text-sm text-[#D5C3B3] font-medium">
-              Built for <strong className="text-white">CSE/IT, ECE, EEE, Mechanical &amp; Civil</strong> — pick your branch, core focus, and target track in 3 clicks.
+            <p className="text-xs sm:text-sm text-[#D5C3B3]/90 font-normal">
+              CSE/IT · ECE · EEE · Mechanical · Civil — pick your branch, focus &amp; target track in 3 steps.
             </p>
           </div>
 
-          {/* 3-Step Glass Pill Switcher */}
-          <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-black/30 backdrop-blur-xl border border-[#E6CCB2]/20 self-start lg:self-auto">
+          {/* Centered Minimal 3-Step Glass Pill Switcher */}
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-black/30 backdrop-blur-xl border border-[#E6CCB2]/20 mt-1">
             {[
               { n: 1 as const, label: '1. Branch' },
-              { n: 2 as const, label: '2. Core Focus' },
+              { n: 2 as const, label: '2. Focus' },
               { n: 3 as const, label: '3. Track' },
             ].map((s) => (
               <button
                 key={s.n}
                 type="button"
                 onClick={() => setStep(s.n)}
-                className={`px-4 py-2 rounded-full text-xs font-black transition-all cursor-pointer ${
+                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                   step === s.n
-                    ? 'bg-[#E6CCB2] text-[#231712] shadow-md'
+                    ? 'bg-[#E6CCB2] text-[#231712] font-semibold shadow-sm'
                     : 'text-[#D5C3B3] hover:text-white hover:bg-white/10'
                 }`}
               >

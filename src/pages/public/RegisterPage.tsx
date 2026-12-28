@@ -1,18 +1,16 @@
 import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
-  ArrowRight,
   Building2,
-  CheckCircle2,
   Eye,
   EyeOff,
   Loader2,
-  Lock,
   Mail,
   User,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { SmartToy } from '../../components/icons/StitchIcons';
 
 const BRANCHES = ['CSE', 'ECE', 'EEE', 'MECH', 'CIVIL'];
 
@@ -55,186 +53,133 @@ export default function RegisterPage() {
   };
 
   const displayError = localError || authError;
-  const lenOk = password.length >= 6;
-  const matchOk = password === confirm && confirm.length > 0;
 
   return (
-    <div className="w-full space-y-4">
-      {/* Compact Heading */}
-      <div className="space-y-0.5">
-        <h2 className="text-2xl sm:text-[26px] font-semibold tracking-tight text-white">
-          Create student account
-        </h2>
-        <p className="text-xs text-[#9A9484]">
-          Get your personalized roadmap, ATS checks &amp; AI mocks — all on one screen.
-        </p>
+    <div className="w-full flex flex-col items-center text-center">
+      {/* Minimal Emblem */}
+      <div className="w-10 h-10 rounded-2xl bg-[#FFE600] text-[#1A1A1A] flex items-center justify-center shadow-sm mb-3">
+        <SmartToy className="h-5 w-5 text-[#1A1A1A]" />
       </div>
+
+      <h1 className="text-[25px] sm:text-[28px] font-bold tracking-tight text-[#1E1C10] leading-tight">
+        Create account
+      </h1>
+      <p className="text-xs text-neutral-500 mt-1 mb-5">
+        Start your placement journey in seconds.
+      </p>
 
       {/* Error */}
       {displayError && (
-        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-medium">
+        <div className="w-full mb-3 flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-[11px] font-medium text-left">
           <AlertCircle className="h-3.5 w-3.5 shrink-0" />
           <span>{displayError}</span>
         </div>
       )}
 
-      {/* Compact 2-Column Zero-Scroll Form */}
-      <form className="space-y-3" onSubmit={handleRegister}>
-        {/* Row 1: Name | Email */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="space-y-1">
-            <label className="block text-[11px] font-medium text-[#CFC8B6]">
-              Full Name
-            </label>
-            <div className="relative">
-              <User className="h-3.5 w-3.5 text-[#7D7768] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                placeholder="Arjun Menon"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <label className="block text-[11px] font-medium text-[#CFC8B6]">
-              Email Address
-            </label>
-            <div className="relative">
-              <Mail className="h-3.5 w-3.5 text-[#7D7768] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="email"
-                placeholder="arjun@college.edu"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
-              />
-            </div>
-          </div>
+      {/* Zero-Scroll Minimal Pill Form */}
+      <form className="w-full space-y-2.5" onSubmit={handleRegister}>
+        {/* Full Name */}
+        <div className="relative">
+          <input
+            type="text"
+            placeholder="Full name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+            className="w-full pl-5 pr-10 py-2.5 rounded-full bg-white border border-neutral-200 text-xs sm:text-[13px] text-[#1E1C10] placeholder-neutral-400 focus:outline-none focus:border-[#0A3D36] focus:ring-2 focus:ring-[#0A3D36]/15 transition-all"
+          />
+          <User className="h-4 w-4 text-neutral-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
 
-        {/* Row 2: College Name */}
-        <div className="space-y-1">
-          <label className="block text-[11px] font-medium text-[#CFC8B6]">
-            College Name
-          </label>
+        {/* Email */}
+        <div className="relative">
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            className="w-full pl-5 pr-10 py-2.5 rounded-full bg-white border border-neutral-200 text-xs sm:text-[13px] text-[#1E1C10] placeholder-neutral-400 focus:outline-none focus:border-[#0A3D36] focus:ring-2 focus:ring-[#0A3D36]/15 transition-all"
+          />
+          <Mail className="h-4 w-4 text-neutral-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+        </div>
+
+        {/* College */}
+        <div className="relative">
+          <input
+            type="text"
+            placeholder="College name"
+            value={college}
+            onChange={(e) => setCollege(e.target.value)}
+            className="w-full pl-5 pr-10 py-2.5 rounded-full bg-white border border-neutral-200 text-xs sm:text-[13px] text-[#1E1C10] placeholder-neutral-400 focus:outline-none focus:border-[#0A3D36] focus:ring-2 focus:ring-[#0A3D36]/15 transition-all"
+          />
+          <Building2 className="h-4 w-4 text-neutral-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+        </div>
+
+        {/* Compact Branch Pill Row */}
+        <div className="grid grid-cols-5 gap-1.5 py-0.5">
+          {BRANCHES.map((b) => (
+            <button
+              key={b}
+              type="button"
+              onClick={() => setBranch(b)}
+              className={`py-1.5 rounded-full text-[10px] font-semibold border transition-all cursor-pointer ${
+                branch === b
+                  ? 'bg-[#0A3D36] text-white border-[#0A3D36]'
+                  : 'bg-neutral-50 text-neutral-500 border-neutral-200 hover:border-[#0A3D36]/40 hover:text-[#0A3D36]'
+              }`}
+            >
+              {b}
+            </button>
+          ))}
+        </div>
+
+        {/* Password & Confirm Side by Side */}
+        <div className="grid grid-cols-2 gap-2">
           <div className="relative">
-            <Building2 className="h-3.5 w-3.5 text-[#7D7768] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
-              type="text"
-              placeholder="MGM College of Engineering"
-              value={college}
-              onChange={(e) => setCollege(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
+              type={showPassword ? 'text' : 'password'}
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full pl-4 pr-9 py-2.5 rounded-full bg-white border border-neutral-200 text-xs sm:text-[13px] text-[#1E1C10] placeholder-neutral-400 focus:outline-none focus:border-[#0A3D36] focus:ring-2 focus:ring-[#0A3D36]/15 transition-all"
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#0A3D36] cursor-pointer"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+            </button>
+          </div>
+
+          <div className="relative">
+            <input
+              type={showConfirm ? 'text' : 'password'}
+              placeholder="Confirm"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              required
+              className="w-full pl-4 pr-9 py-2.5 rounded-full bg-white border border-neutral-200 text-xs sm:text-[13px] text-[#1E1C10] placeholder-neutral-400 focus:outline-none focus:border-[#0A3D36] focus:ring-2 focus:ring-[#0A3D36]/15 transition-all"
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirm(!showConfirm)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#0A3D36] cursor-pointer"
+              aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+            >
+              {showConfirm ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+            </button>
           </div>
         </div>
 
-        {/* Row 3: Branch Selector */}
-        <div className="space-y-1.5">
-          <label className="block text-[11px] font-medium text-[#CFC8B6]">
-            Engineering Branch
-          </label>
-          <div className="grid grid-cols-5 gap-1.5">
-            {BRANCHES.map((b) => (
-              <button
-                key={b}
-                type="button"
-                onClick={() => setBranch(b)}
-                className={`py-1.5 rounded-xl text-[11px] font-semibold border transition-all cursor-pointer ${
-                  branch === b
-                    ? 'bg-[#FFE600] text-[#1A1A1A] border-[#FFE600] shadow-sm'
-                    : 'bg-white/[0.03] border-white/10 text-[#9A9484] hover:border-[#FFE600]/40 hover:text-white'
-                }`}
-              >
-                {b}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Row 4: Password | Confirm Password */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="space-y-1">
-            <label className="block text-[11px] font-medium text-[#CFC8B6]">
-              Password
-            </label>
-            <div className="relative">
-              <Lock className="h-3.5 w-3.5 text-[#7D7768] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Min. 6 chars"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="w-full pl-9 pr-9 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7D7768] hover:text-[#FFE600] cursor-pointer"
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-              >
-                {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-              </button>
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <label className="block text-[11px] font-medium text-[#CFC8B6]">
-              Confirm Password
-            </label>
-            <div className="relative">
-              <Lock className="h-3.5 w-3.5 text-[#7D7768] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type={showConfirm ? 'text' : 'password'}
-                placeholder="Re-enter password"
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-                required
-                className="w-full pl-9 pr-9 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white placeholder-[#6D685A] focus:outline-none focus:border-[#FFE600] focus:ring-2 focus:ring-[#FFE600]/20 transition-all"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirm(!showConfirm)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7D7768] hover:text-[#FFE600] cursor-pointer"
-                aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
-              >
-                {showConfirm ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Slim Password Validation Strip */}
-        <div className="flex flex-wrap items-center gap-4 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.07]">
-          <span
-            className={`inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
-              lenOk ? 'text-[#00F5D4]' : 'text-[#8F8978]'
-            }`}
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            <span>6+ characters</span>
-          </span>
-          <span
-            className={`inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
-              matchOk ? 'text-[#00F5D4]' : 'text-[#8F8978]'
-            }`}
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            <span>Passwords match</span>
-          </span>
-        </div>
-
-        {/* Primary CTA */}
+        {/* Primary Pill CTA */}
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-2.5 sm:py-3 rounded-xl bg-[#FFE600] hover:bg-[#DEC800] text-[#1A1A1A] font-semibold text-sm shadow-[0_10px_30px_rgba(255,230,0,0.22)] flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+          className="w-full mt-1.5 py-2.5 sm:py-3 rounded-full bg-[#0A3D36] hover:bg-[#062C27] text-white font-semibold text-sm shadow-[0_10px_28px_-8px_rgba(10,61,54,0.65)] flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer"
         >
           {isLoading ? (
             <>
@@ -242,24 +187,24 @@ export default function RegisterPage() {
               <span>Creating account...</span>
             </>
           ) : (
-            <>
-              <span>Create Free Account</span>
-              <ArrowRight className="h-4 w-4" />
-            </>
+            'Sign Up'
           )}
         </button>
       </form>
 
-      {/* Bottom Switch */}
-      <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#9A9484]">
-        <span>
-          Already have an account?{' '}
-          <Link to="/login" className="text-[#FFE600] font-medium hover:underline">
-            Sign in here
-          </Link>
-        </span>
-        <span className="text-[10px] text-[#7D7768]">No credit card required</span>
+      {/* Clean Minimal Divider */}
+      <div className="w-full flex items-center gap-3 my-4">
+        <div className="flex-1 h-px bg-neutral-100" />
+        <span className="text-[11px] text-neutral-400">or</span>
+        <div className="flex-1 h-px bg-neutral-100" />
       </div>
+
+      <p className="text-xs text-neutral-500">
+        Already have an account?{' '}
+        <Link to="/login" className="text-[#0A3D36] font-semibold hover:underline">
+          Login
+        </Link>
+      </p>
     </div>
   );
 }
